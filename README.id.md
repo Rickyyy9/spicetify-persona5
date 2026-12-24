@@ -1,0 +1,207 @@
+# Persona 5 — Tema Spicetify
+
+[English](README.md) · **Bahasa Indonesia**
+
+Tema **Spicetify** orisinal bergaya *Persona 5* untuk Spotify desktop: merah crimson, hitam tinta, dan kertas gading dengan sudut miring, kartu bergaya *calling card*, kalender Phantom, dan banner **TAKE YOUR HEART**.
+
+> Tema ini adalah implementasi orisinal yang dibuat dari nol. Inspirasinya datang dari [mfayaadh/spicetify-persona](https://github.com/mfayaadh/spicetify-persona) (tema Persona 4 Golden), tetapi **tidak ada kode maupun aset dari repositori tersebut yang disalin**. Repositori itu tidak memiliki berkas lisensi, jadi semuanya ditulis ulang dan seluruh wallpaper dibuat sendiri. Lihat [Kredit & lisensi](#kredit--lisensi).
+
+![Pratinjau tema Persona 5](preview.png)
+
+*Pratinjau di atas adalah render mock lokal dengan data contoh, bukan tangkapan layar akun Spotify sungguhan.*
+
+## Fitur
+
+- **Kalender Phantom di top bar** — tanggal, hari, waktu (LATE NIGHT sampai EVENING), dan fase bulan. Klik kalender untuk memutar wallpaper. Di jendela sempit, label menyusut otomatis; di bawah 860 px kalender disembunyikan agar top bar tidak penuh.
+- **Tiga wallpaper SVG orisinal** yang berfungsi offline:
+  - **Shibuya Scramble** (`p5-bg-shibuya.svg`) — kota merah/hitam dengan halftone dan bintang.
+  - **Velvet Blue** (`p5-bg-velvet.svg`) — biru gelap, hitam, dan crimson.
+  - **Calling Card** (`p5-bg-heist.svg`) — kolase kertas, merah, dan hitam.
+- **Menu profil → Persona 5** — pilih wallpaper, **Background off**, **Calling card transition**, **Angular frame**, **Album colors**, dan **What's new**. Semua pilihan disimpan.
+- **Player bar bergaya kotak dialog** — nama artis di *nameplate* miring di tepi atas, judul lagu diketik seperti dialog, sampul album menjadi kartu *calling card* yang sedikit miring, dan tombol kontrol berbentuk ubin.
+- **Banner TAKE YOUR HEART / NOW PLAYING** setiap ganti lagu, lengkap dengan judul dan artis.
+- **Album colors (opsional)** — warna aksen mengikuti sampul lagu lewat `Spicetify.colorExtractor` (dengan cadangan GraphQL). Warna yang terlalu gelap atau abu-abu diterangkan/diabaikan supaya ikon di atasnya tetap terbaca; jika gagal, aksen kembali ke crimson.
+- **Detail P5 di seluruh UI** — kartu album dengan sudut terpotong dan garis crimson, chip filter kotak, baris lagu yang berubah menjadi kertas gading saat hover, sidebar dengan blok crimson dan kursor bintang saat hover, menu konteks, notifikasi, tombol play, progress bar, header entity, dan panel Now Playing.
+- **Easter egg bulan purnama** — saat bulan purnama tepat pukul 00.xx, muncul overlay bintang raksasa dan tulisan **FULL MOON**.
+- **Menghormati `prefers-reduced-motion`** — banner, efek ketik, dan animasi besar dimatikan otomatis.
+- **Palet cadangan di `theme.js`** — tema tetap berwarna benar meskipun skema warna Spicetify gagal dimuat.
+
+## Tangkapan layar
+
+| Velvet Blue | Calling Card |
+| --- | --- |
+| ![Wallpaper Velvet Blue](docs/screenshots/velvet-blue.png) | ![Wallpaper Calling Card](docs/screenshots/calling-card.png) |
+
+| Banner TAKE YOUR HEART + Album colors | Dialog What's new |
+| --- | --- |
+| ![Banner TAKE YOUR HEART](docs/screenshots/take-your-heart.png) | ![Dialog What's new](docs/screenshots/whats-new.png) |
+
+## Persyaratan
+
+- **Spotify desktop** dari [spotify.com](https://www.spotify.com/download/) — versi Microsoft Store tidak bisa ditambal. Tema dikembangkan sambil mencocokkan selektor dengan Spotify `1.3.14.3042` di Windows.
+- **Spicetify** 2.x (di mesin pengembang: `2.46.7`). Instalasi Spicetify ada di [spicetify.app](https://spicetify.app).
+- Koneksi internet untuk memuat Google Fonts (Anton, Barlow Condensed, Space Grotesk). Tanpa internet, tema tetap memakai font cadangan (Impact, Arial Narrow, Segoe UI).
+- Tema ini **hanya untuk instalasi lokal** dan belum dipublikasikan ke Spicetify Marketplace.
+
+## Instalasi
+
+Tutup Spotify sebelum menjalankan pemasang jika kamu ingin proses `apply` berjalan mulus. Skrip pemasang akan mencadangkan konfigurasi Spicetify lebih dulu dan mencetak perintah untuk kembali ke tema sebelumnya.
+
+### Windows (PowerShell)
+
+Jalankan dari folder `spicetify-persona5`:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install.ps1
+```
+
+Atau, jika hanya ingin menyalin dan mengatur konfigurasi tanpa menyentuh Spotify:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -NoApply
+```
+
+Yang dilakukan `install.ps1`:
+
+1. Mencari `spicetify` (di PATH atau `%LOCALAPPDATA%\spicetify\spicetify.exe`).
+2. Mencadangkan konfigurasi ke `config-xpui.persona5-backup-<tanggal>.ini` di folder konfigurasi Spicetify.
+3. Menyalin folder `Persona5` ke `<folder konfigurasi>\Themes\Persona5`.
+4. Mengatur `current_theme = Persona5`, `color_scheme = phantom`, `inject_css = 1`, `replace_colors = 1`, `overwrite_assets = 1`, dan `inject_theme_js = 1`.
+5. Menjalankan `spicetify apply`, lalu mencoba `spicetify backup apply` bila gagal.
+
+> `overwrite_assets = 1` wajib aktif. Spicetify menyalin isi `Persona5/assets/` ke folder `xpui` supaya `url("p5-bg-shibuya.svg")` di `user.css` menemukan berkasnya.
+
+### Linux / macOS
+
+```bash
+chmod +x install.sh
+./install.sh
+```
+
+Tanpa `apply`:
+
+```bash
+./install.sh --no-apply
+```
+
+Skrip memakai `spicetify -c` untuk menemukan folder konfigurasi, jadi lokasinya bisa berbeda antar distribusi. Di macOS, pastikan Spotify dan Spicetify sudah terpasang lebih dulu.
+
+### Instalasi manual
+
+1. Cari lokasi konfigurasi dengan `spicetify -c`, lalu salin folder tema ke subfolder `Themes` di sebelah berkas itu:
+   - Windows: `%APPDATA%\spicetify\Themes\Persona5`
+   - Linux: biasanya `~/.config/spicetify/Themes/Persona5`
+   - macOS: gunakan folder yang ditunjukkan `spicetify -c` (biasanya di bawah `~/.config/spicetify/`)
+2. Atur konfigurasi:
+
+   ```bash
+   spicetify config current_theme Persona5 color_scheme phantom
+   spicetify config inject_css 1 replace_colors 1 overwrite_assets 1 inject_theme_js 1
+   spicetify backup apply
+   ```
+
+   Pada pemasangan berikutnya cukup `spicetify apply`.
+
+3. Buka Spotify. Saat pertama kali dijalankan (atau setelah versi tema naik), dialog **What's new** akan muncul sekali.
+
+## Cara pakai
+
+- **Klik kalender Phantom** di kanan atas untuk memutar wallpaper: Shibuya → Velvet → Calling Card. Jika background sedang dimatikan, klik kalender akan menyalakannya kembali dengan wallpaper terakhir.
+- **Menu profil (avatar) → Persona 5**:
+  - `Shibuya Scramble`, `Velvet Blue`, `Calling Card` — pilih wallpaper.
+  - `Background off` — matikan wallpaper, panel kembali gelap polos.
+  - `Calling card transition` — nyalakan/matikan banner saat ganti lagu.
+  - `Angular frame` — nyalakan/matikan sudut miring, kartu terpotong, dan kalender miring.
+  - `Album colors` — aksen mengikuti warna sampul lagu yang sedang diputar.
+  - `What's new` — buka lagi catatan rilis.
+
+### Kunci penyimpanan
+
+Pilihan disimpan di `localStorage` Spotify:
+
+| Kunci | Nilai |
+| --- | --- |
+| `persona5:wallpaper` | `shibuya`, `velvet`, atau `heist` |
+| `persona5:bg` | `on` atau `off` |
+| `persona5:transition` | `on` atau `off` |
+| `persona5:angular` | `on` atau `off` |
+| `persona5:album-colors` | `on` atau `off` |
+| `persona5:seen-version` | versi tema yang catatan rilisnya sudah ditutup |
+| `persona5:moon-seen` | tanggal notifikasi bulan purnama terakhir |
+
+## Kustomisasi
+
+Semua token warna, font, dan transparansi ada di bagian atas `Persona5/user.css`:
+
+```css
+:root {
+  --p5-red: #e60012;
+  --p5-paper: #f5efe2;
+  --p5-ink: #0b0a0c;
+  --p5-panel-alpha: 0.82;   /* transparansi panel di atas wallpaper */
+  --p5-bg-dim: 0.5;         /* lapisan gelap di atas wallpaper */
+  --p5-font-display: "Anton", Impact, "Arial Black", sans-serif;
+}
+```
+
+- **Skema warna** diatur di `Persona5/color.ini` pada bagian `[phantom]`. Nilai `button`, `button-active`, `notification`, dan kawan-kawan juga dipakai sebagai aksen CSS. `theme.js` menimpa `--spice-*` dengan palet cadangan saat tema dimuat, jadi ubah keduanya jika mengganti warna dasar.
+- **Menambah wallpaper**: taruh SVG baru di `Persona5/assets/`, tambahkan `body.p5-wall-namabaru { --p5-bg-image: url("p5-bg-namabaru.svg"); }` di `user.css`, lalu daftarkan `{ key: "namabaru", label: "Nama Baru" }` di array `WALLPAPERS` pada `theme.js`. Ikon dan kelas `p5-wall-namabaru` akan mengikuti otomatis.
+- **Menggeser posisi nameplate** atau ukuran dock pemutar: lihat bagian `10. Player bar` di `user.css` (`#p5-nameplate`, `.Root__now-playing-bar`, `.main-nowPlayingBar-container`).
+
+## Pemecahan masalah
+
+- **Wallpaper tidak muncul (latar belakang hitam polos).** Pastikan `overwrite_assets` bernilai `1` (`spicetify config overwrite_assets 1`), lalu jalankan `spicetify apply`. Cek juga bahwa `p5-bg-shibuya.svg`, `p5-bg-velvet.svg`, dan `p5-bg-heist.svg` ada di folder `xpui` Spotify.
+- **Font terlihat seperti Impact/Arial.** Google Fonts tidak termuat (offline atau diblokir). Tema tetap berfungsi dengan font cadangan; tidak ada yang rusak.
+- **Tema tidak berubah setelah `spicetify apply`.** Tutup Spotify sepenuhnya, pastikan yang terpasang adalah versi dari spotify.com, lalu jalankan `spicetify backup apply`. Setelah pembaruan Spotify, jalankan `spicetify backup apply` lagi.
+- **`spicetify apply` gagal di Windows.** Pastikan Spotify tidak sedang berjalan, lalu ulangi `spicetify backup apply` dari PowerShell biasa (bukan Administrator).
+- **Di Linux `apply` gagal karena izin.** Beri akses tulis ke folder instalasi Spotify, misalnya `sudo chmod a+wr /opt/spotify && sudo chmod a+wr -R /opt/spotify/Apps`.
+- **Menu Persona 5 tidak muncul di profil.** Pastikan `theme.js` termuat (`inject_theme_js = 1`), lalu mulai ulang Spotify.
+- **Ingin mengembalikan pengaturan tema ke awal.** Matikan pilihan lewat menu profil, atau hapus kunci `persona5:*` lewat DevTools Spotify (`Ctrl+Shift+I`, tab Application → Local Storage).
+
+## Menghapus atau kembali ke tema sebelumnya
+
+Skrip pemasang mencadangkan konfigurasi lama dan mencetak perintah seperti ini di akhir proses:
+
+```bash
+spicetify config current_theme marketplace color_scheme Deep; spicetify apply
+```
+
+Ganti `marketplace` dan `Deep` dengan tema serta skema milikmu. Untuk menghapus berkas tema, hapus folder `Themes/Persona5` di folder konfigurasi Spicetify. Jika pernah muncul `config-xpui.persona5-backup-*.ini`, berkas itu bisa dipakai untuk memulihkan konfigurasi lama.
+
+## Struktur berkas
+
+```text
+spicetify-persona5/
+├── Persona5/                 # folder tema yang disalin ke Spicetify
+│   ├── color.ini             # skema [phantom]
+│   ├── user.css              # seluruh tampilan
+│   ├── theme.js              # kalender, menu, banner, album colors, easter egg
+│   └── assets/
+│       ├── p5-bg-shibuya.svg
+│       ├── p5-bg-velvet.svg
+│       └── p5-bg-heist.svg
+├── docs/screenshots/         # render pratinjau
+├── install.ps1               # pemasang Windows
+├── install.sh                # pemasang Linux / macOS
+├── preview.png               # gambar pratinjau utama
+├── LICENSE
+└── README.md
+```
+
+## Catatan verifikasi
+
+Yang sudah diverifikasi saat pengembangan:
+
+- `node --check Persona5/theme.js`, validasi XML ketiga SVG, serta pemeriksaan kurung `user.css`.
+- Harness DOM dengan `Spicetify` tiruan di Chromium headless: palet cadangan, pemasangan kalender/nameplate/banner, klik kalender, semua toggle menu, album colors beserta pemulihannya, ganti lagu, hover sidebar dan baris lagu, serta `prefers-reduced-motion`.
+- Pemasang `install.ps1` dan `install.sh` diuji memakai `spicetify` tiruan dan folder konfigurasi sementara (`-NoApply` / `--no-apply`), termasuk pencadangan konfigurasi.
+- Pratinjau visual dirender dari mock layout Spotify, bukan dari aplikasi Spotify asli.
+
+Yang **belum** diverifikasi: tampilan di dalam aplikasi Spotify yang sedang berjalan dan akun Spotify sungguhan, termasuk perilaku persis markup Spotify setelah pembaruan di masa depan. Jika ada bagian yang bergeser di versimu, selektor di `user.css` bisa disesuaikan; laporkan detail versi Spotify dan Spicetify agar mudah ditelusuri.
+
+## Kredit & lisensi
+
+- **Inspirasi**: [mfayaadh/spicetify-persona](https://github.com/mfayaadh/spicetify-persona) oleh `mfayaadh` — tema Persona 4 Golden yang menunjukkan ide kalender, dialog player bar, kartu album, dan menu profil. Proyek tersebut tidak menyertakan berkas lisensi, sehingga proyek ini tidak menyalin kode, CSS, atau asetnya; struktur, teks, gambar, dan implementasinya ditulis serta dibuat ulang dari nol.
+- **Persona 5** adalah karya ATLUS / SEGA. Tema ini adalah karya penggemar yang tidak berafiliasi dengan ATLUS, SEGA, atau Spotify, dan tidak memuat karakter, logo, atau seni resmi dari game.
+- **Font**: Anton, Barlow Condensed, dan Space Grotesk dari Google Fonts, masing-masing di bawah SIL Open Font License.
+- **Kode dan aset SVG tema ini**: © 2026 kontributor `spicetify-persona5`, dirilis di bawah [MIT License](LICENSE).
