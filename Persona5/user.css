@@ -758,33 +758,61 @@ body.p5-moon-midnight .p5-moon-glyph {
 
 .main-playButton-PlayButton button,
 button.main-playButton-PlayButton,
+.main-playPauseButton-button,
 [data-testid="play-button"] {
-  color: var(--p5-ink) !important;
+  color: var(--p5-on-accent) !important;
   background-color: var(--p5-accent) !important;
   border-radius: 2px !important;
   box-shadow: 4px 4px 0 var(--p5-ink), inset 0 0 0 2px var(--p5-ink) !important;
   transition: transform 0.15s var(--p5-ease), box-shadow 0.15s ease, background-color 0.25s ease !important;
 }
 
-[data-testid="play-button"] > span {
-  color: var(--p5-ink) !important;
+/* Encore wraps icons in <span> layers that paint their own circle background.
+   Strip every layer so the square tile and ink glyph stay clean. */
+.main-playButton-PlayButton button span,
+button.main-playButton-PlayButton span,
+.main-playPauseButton-button span,
+[data-testid="play-button"] span {
+  color: var(--p5-on-accent) !important;
+  background: transparent !important;
   background-color: transparent !important;
+  border-radius: 0 !important;
   box-shadow: none !important;
 }
 
 .main-playButton-PlayButton button svg,
 button.main-playButton-PlayButton svg,
+.main-playPauseButton-button svg,
 [data-testid="play-button"] svg {
-  color: var(--p5-ink) !important;
-  fill: var(--p5-ink) !important;
+  color: var(--p5-on-accent) !important;
+  fill: currentColor !important;
 }
 
 .main-playButton-PlayButton button:hover,
 button.main-playButton-PlayButton:hover,
+.main-playPauseButton-button:hover,
 [data-testid="play-button"]:hover {
+  color: var(--p5-on-accent) !important;
   background-color: var(--spice-button-active, #ff2b3a) !important;
   transform: translate(-2px, -2px) !important;
   box-shadow: 6px 6px 0 var(--p5-ink), inset 0 0 0 2px var(--p5-ink) !important;
+}
+
+.main-playButton-PlayButton button:hover span,
+button.main-playButton-PlayButton:hover span,
+.main-playPauseButton-button:hover span,
+[data-testid="play-button"]:hover span {
+  color: var(--p5-on-accent) !important;
+}
+
+.main-playButton-PlayButton button:active,
+button.main-playButton-PlayButton:active,
+.main-playPauseButton-button:active,
+[data-testid="play-button"]:active {
+  color: var(--p5-on-accent) !important;
+  background-color: var(--spice-button-active, #ff2b3a) !important;
+  transform: translate(1px, 1px) !important;
+  box-shadow: 2px 2px 0 var(--p5-ink), inset 0 0 0 2px var(--p5-ink) !important;
 }
 
 .main-actionBar-ActionBarPlayButtonContainer:hover {
@@ -1299,44 +1327,263 @@ button.main-playButton-PlayButton:hover,
   animation: p5-type 0.85s steps(26, end) both;
 }
 
-/* Player controls. */
+/* Player controls.
+   Real Spotify nests each icon in one or more <span> layers (Encore ButtonInner,
+   IconWrapper). Those layers can paint a circular white/grey disc over the red
+   play tile and dim "off" toggles. Reset the layers, keep every state readable,
+   and let the square button carry hover/pressed feedback instead. */
+.main-nowPlayingBar-center button,
+.main-nowPlayingBar-center button span,
+.main-nowPlayingBar-right button,
+.main-nowPlayingBar-right button span,
+.main-nowPlayingBar-extraControls button,
+.main-nowPlayingBar-extraControls button span {
+  color: var(--p5-fg-2) !important;
+  opacity: 1 !important;
+}
+
+.main-nowPlayingBar-center button:disabled,
+.main-nowPlayingBar-center button[aria-disabled="true"],
+.main-nowPlayingBar-right button:disabled,
+.main-nowPlayingBar-right button[aria-disabled="true"],
+.main-nowPlayingBar-extraControls button:disabled,
+.main-nowPlayingBar-extraControls button[aria-disabled="true"] {
+  opacity: 0.4 !important;
+}
+
 .main-nowPlayingBar-center button,
 .main-nowPlayingBar-right button,
 .main-nowPlayingBar-extraControls button {
-  color: var(--p5-fg-2) !important;
-  transition: color var(--p5-snap) ease, transform 0.15s var(--p5-ease);
+  border-radius: 2px !important;
+  transition:
+    color var(--p5-snap) var(--p5-ease-snap),
+    background-color var(--p5-snap) var(--p5-ease-snap),
+    transform var(--p5-snap) var(--p5-ease-snap),
+    box-shadow var(--p5-snap) var(--p5-ease-snap) !important;
+}
+
+.main-nowPlayingBar-center button span,
+.main-nowPlayingBar-right button span,
+.main-nowPlayingBar-extraControls button span {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.main-nowPlayingBar-center button svg,
+.main-nowPlayingBar-right button svg,
+.main-nowPlayingBar-extraControls button svg {
+  width: 16px !important;
+  height: 16px !important;
+  color: inherit !important;
+  fill: currentColor !important;
+  opacity: 1 !important;
 }
 
 .main-nowPlayingBar-center button:hover,
 .main-nowPlayingBar-right button:hover,
 .main-nowPlayingBar-extraControls button:hover {
   color: var(--p5-fg-1) !important;
+  background-color: rgba(var(--p5-paper-rgb), 0.1) !important;
+  transform: translateY(-1px);
+}
+
+.main-nowPlayingBar-center button:hover span,
+.main-nowPlayingBar-right button:hover span,
+.main-nowPlayingBar-extraControls button:hover span {
+  color: var(--p5-fg-1) !important;
+}
+
+.main-nowPlayingBar-center button:active,
+.main-nowPlayingBar-right button:active,
+.main-nowPlayingBar-extraControls button:active {
+  background-color: rgba(var(--p5-paper-rgb), 0.14) !important;
+  transform: translateY(0) scale(0.92);
+}
+
+.main-nowPlayingBar-center button:focus-visible,
+.main-nowPlayingBar-right button:focus-visible,
+.main-nowPlayingBar-extraControls button:focus-visible {
+  outline-offset: 2px !important;
+}
+
+/* Previous / next: primary transport, paper by default. */
+.main-nowPlayingBar-center [data-testid="control-button-skip-back"],
+.main-nowPlayingBar-center [data-testid="control-button-skip-forward"],
+.main-nowPlayingBar-center .main-skipBackButton-button,
+.main-nowPlayingBar-center .main-skipForwardButton-button,
+.main-nowPlayingBar-center [data-testid="control-button-skip-back"] span,
+.main-nowPlayingBar-center [data-testid="control-button-skip-forward"] span,
+.main-nowPlayingBar-center .main-skipBackButton-button span,
+.main-nowPlayingBar-center .main-skipForwardButton-button span {
+  color: var(--p5-fg-1) !important;
+}
+
+.main-nowPlayingBar-center [data-testid="control-button-skip-back"]:hover,
+.main-nowPlayingBar-center [data-testid="control-button-skip-forward"]:hover,
+.main-nowPlayingBar-center .main-skipBackButton-button:hover,
+.main-nowPlayingBar-center .main-skipForwardButton-button:hover,
+.main-nowPlayingBar-center [data-testid="control-button-skip-back"]:hover span,
+.main-nowPlayingBar-center [data-testid="control-button-skip-forward"]:hover span,
+.main-nowPlayingBar-center .main-skipBackButton-button:hover span,
+.main-nowPlayingBar-center .main-skipForwardButton-button:hover span {
+  color: var(--p5-accent-text) !important;
+}
+
+/* Shuffle / repeat: readable off state, hot-red on state with a small tick. */
+.main-nowPlayingBar-center [data-testid="control-button-shuffle"],
+.main-nowPlayingBar-center [data-testid="control-button-repeat"],
+.main-nowPlayingBar-center .main-shuffleButton-button,
+.main-nowPlayingBar-center .main-repeatButton-button {
+  position: relative !important;
+}
+
+.main-nowPlayingBar-center [data-testid="control-button-shuffle"],
+.main-nowPlayingBar-center [data-testid="control-button-repeat"],
+.main-nowPlayingBar-center .main-shuffleButton-button,
+.main-nowPlayingBar-center .main-repeatButton-button,
+.main-nowPlayingBar-center [data-testid="control-button-shuffle"] span,
+.main-nowPlayingBar-center [data-testid="control-button-repeat"] span,
+.main-nowPlayingBar-center .main-shuffleButton-button span,
+.main-nowPlayingBar-center .main-repeatButton-button span {
+  color: var(--p5-fg-2) !important;
+  opacity: 1 !important;
+}
+
+.main-nowPlayingBar-center [data-testid="control-button-shuffle"]:hover,
+.main-nowPlayingBar-center [data-testid="control-button-repeat"]:hover,
+.main-nowPlayingBar-center .main-shuffleButton-button:hover,
+.main-nowPlayingBar-center .main-repeatButton-button:hover,
+.main-nowPlayingBar-center [data-testid="control-button-shuffle"]:hover span,
+.main-nowPlayingBar-center [data-testid="control-button-repeat"]:hover span,
+.main-nowPlayingBar-center .main-shuffleButton-button:hover span,
+.main-nowPlayingBar-center .main-repeatButton-button:hover span {
+  color: var(--p5-fg-1) !important;
+}
+
+.main-nowPlayingBar-center [data-testid="control-button-shuffle"]:is([aria-checked="true"], [aria-pressed="true"], [data-active="true"]),
+.main-nowPlayingBar-center [data-testid="control-button-repeat"]:is([aria-checked="true"], [aria-pressed="true"], [data-active="true"]),
+.main-nowPlayingBar-center .main-shuffleButton-button:is([aria-checked="true"], [aria-pressed="true"], [data-active="true"]),
+.main-nowPlayingBar-center .main-repeatButton-button:is([aria-checked="true"], [aria-pressed="true"], [data-active="true"]),
+.main-nowPlayingBar-center [data-testid="control-button-shuffle"]:is([aria-checked="true"], [aria-pressed="true"], [data-active="true"]) span,
+.main-nowPlayingBar-center [data-testid="control-button-repeat"]:is([aria-checked="true"], [aria-pressed="true"], [data-active="true"]) span,
+.main-nowPlayingBar-center .main-shuffleButton-button:is([aria-checked="true"], [aria-pressed="true"], [data-active="true"]) span,
+.main-nowPlayingBar-center .main-repeatButton-button:is([aria-checked="true"], [aria-pressed="true"], [data-active="true"]) span {
+  color: var(--p5-accent-text) !important;
+}
+
+.main-nowPlayingBar-center [data-testid="control-button-shuffle"]::after,
+.main-nowPlayingBar-center [data-testid="control-button-repeat"]::after,
+.main-nowPlayingBar-center .main-shuffleButton-button::after,
+.main-nowPlayingBar-center .main-repeatButton-button::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 1px;
+  width: 5px;
+  height: 2px;
+  margin-left: -2.5px;
+  background: var(--p5-accent-text);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--p5-snap) var(--p5-ease-snap), opacity var(--p5-snap) ease;
+  pointer-events: none;
+}
+
+.main-nowPlayingBar-center [data-testid="control-button-shuffle"]:is([aria-checked="true"], [aria-pressed="true"], [data-active="true"])::after,
+.main-nowPlayingBar-center [data-testid="control-button-repeat"]:is([aria-checked="true"], [aria-pressed="true"], [data-active="true"])::after,
+.main-nowPlayingBar-center .main-shuffleButton-button:is([aria-checked="true"], [aria-pressed="true"], [data-active="true"])::after,
+.main-nowPlayingBar-center .main-repeatButton-button:is([aria-checked="true"], [aria-pressed="true"], [data-active="true"])::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+/* Play / pause: crimson square tile with an ink border and hard shadow. The
+   wrapper (a plain <div> on real Spotify) must stay neutral so the shadow is
+   never painted twice. */
+.main-nowPlayingBar-center .main-playButton-PlayButton:not(button) {
+  color: inherit !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
 }
 
 .main-nowPlayingBar-center .main-playButton-PlayButton button,
 .main-nowPlayingBar-center button.main-playButton-PlayButton,
-.main-nowPlayingBar-center .main-playButton-PlayButton,
-.main-nowPlayingBar-center [data-testid="control-button-playpause"] {
-  color: var(--p5-ink) !important;
+.main-nowPlayingBar-center .main-playPauseButton-button,
+.main-nowPlayingBar-center [data-testid="control-button-playpause"],
+.main-nowPlayingBar-center [data-testid="play-button"] {
+  color: var(--p5-on-accent) !important;
   background-color: var(--p5-accent) !important;
   border-radius: 2px !important;
+  padding: 0 !important;
+  opacity: 1 !important;
   box-shadow: 3px 3px 0 var(--p5-ink), inset 0 0 0 2px var(--p5-ink) !important;
   transition: transform 0.15s var(--p5-ease), box-shadow 0.15s ease, background-color 0.25s ease !important;
 }
 
+.main-nowPlayingBar-center .main-playButton-PlayButton button span,
+.main-nowPlayingBar-center button.main-playButton-PlayButton span,
+.main-nowPlayingBar-center .main-playPauseButton-button span,
+.main-nowPlayingBar-center [data-testid="control-button-playpause"] span,
+.main-nowPlayingBar-center [data-testid="play-button"] span {
+  color: var(--p5-on-accent) !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.main-nowPlayingBar-center .main-playButton-PlayButton button svg,
+.main-nowPlayingBar-center button.main-playButton-PlayButton svg,
+.main-nowPlayingBar-center .main-playPauseButton-button svg,
+.main-nowPlayingBar-center [data-testid="control-button-playpause"] svg,
+.main-nowPlayingBar-center [data-testid="play-button"] svg {
+  width: 18px !important;
+  height: 18px !important;
+  color: var(--p5-on-accent) !important;
+  fill: currentColor !important;
+}
+
 .main-nowPlayingBar-center .main-playButton-PlayButton button:hover,
 .main-nowPlayingBar-center button.main-playButton-PlayButton:hover,
-.main-nowPlayingBar-center [data-testid="control-button-playpause"]:hover {
+.main-nowPlayingBar-center .main-playPauseButton-button:hover,
+.main-nowPlayingBar-center [data-testid="control-button-playpause"]:hover,
+.main-nowPlayingBar-center [data-testid="play-button"]:hover {
+  color: var(--p5-on-accent) !important;
   background-color: var(--spice-button-active, #ff2b3a) !important;
   transform: translate(-1px, -1px) scale(1.04) !important;
   box-shadow: 4px 4px 0 var(--p5-ink), inset 0 0 0 2px var(--p5-ink) !important;
 }
 
-.main-nowPlayingBar-center .main-playButton-PlayButton button svg,
-.main-nowPlayingBar-center button.main-playButton-PlayButton svg,
-.main-nowPlayingBar-center [data-testid="control-button-playpause"] svg {
-  color: var(--p5-ink) !important;
-  fill: var(--p5-ink) !important;
+.main-nowPlayingBar-center .main-playButton-PlayButton button:hover span,
+.main-nowPlayingBar-center button.main-playButton-PlayButton:hover span,
+.main-nowPlayingBar-center .main-playPauseButton-button:hover span,
+.main-nowPlayingBar-center [data-testid="control-button-playpause"]:hover span,
+.main-nowPlayingBar-center [data-testid="play-button"]:hover span {
+  color: var(--p5-on-accent) !important;
+}
+
+.main-nowPlayingBar-center .main-playButton-PlayButton button:active,
+.main-nowPlayingBar-center button.main-playButton-PlayButton:active,
+.main-nowPlayingBar-center .main-playPauseButton-button:active,
+.main-nowPlayingBar-center [data-testid="control-button-playpause"]:active,
+.main-nowPlayingBar-center [data-testid="play-button"]:active {
+  color: var(--p5-on-accent) !important;
+  background-color: var(--spice-button-active, #ff2b3a) !important;
+  transform: translate(1px, 1px) scale(0.98) !important;
+  box-shadow: 2px 2px 0 var(--p5-ink), inset 0 0 0 2px var(--p5-ink) !important;
+}
+
+.main-nowPlayingBar-center .main-playButton-PlayButton button:active span,
+.main-nowPlayingBar-center button.main-playButton-PlayButton:active span,
+.main-nowPlayingBar-center .main-playPauseButton-button:active span,
+.main-nowPlayingBar-center [data-testid="control-button-playpause"]:active span,
+.main-nowPlayingBar-center [data-testid="play-button"]:active span {
+  color: var(--p5-on-accent) !important;
 }
 
 .main-nowPlayingBar-extraControls {
@@ -2019,9 +2266,25 @@ body.p5-comfort .main-card-cardContainer:focus-within .main-card-PlayButtonConta
 body.p5-comfort .main-playButton-PlayButton button:hover,
 body.p5-comfort button.main-playButton-PlayButton:hover,
 body.p5-comfort [data-testid="play-button"]:hover,
+body.p5-comfort .main-playPauseButton-button:hover,
 body.p5-comfort .main-nowPlayingBar-center .main-playButton-PlayButton button:hover,
 body.p5-comfort .main-nowPlayingBar-center button.main-playButton-PlayButton:hover,
 body.p5-comfort .main-nowPlayingBar-center [data-testid="control-button-playpause"]:hover,
+body.p5-comfort .main-nowPlayingBar-center [data-testid="play-button"]:hover,
+body.p5-comfort .main-nowPlayingBar-center button:active,
+body.p5-comfort .main-nowPlayingBar-center button:hover,
+body.p5-comfort .main-nowPlayingBar-right button:active,
+body.p5-comfort .main-nowPlayingBar-right button:hover,
+body.p5-comfort .main-nowPlayingBar-extraControls button:active,
+body.p5-comfort .main-nowPlayingBar-extraControls button:hover,
+body.p5-comfort .main-playButton-PlayButton button:active,
+body.p5-comfort button.main-playButton-PlayButton:active,
+body.p5-comfort [data-testid="play-button"]:active,
+body.p5-comfort .main-playPauseButton-button:active,
+body.p5-comfort .main-nowPlayingBar-center .main-playButton-PlayButton button:active,
+body.p5-comfort .main-nowPlayingBar-center button.main-playButton-PlayButton:active,
+body.p5-comfort .main-nowPlayingBar-center [data-testid="control-button-playpause"]:active,
+body.p5-comfort .main-nowPlayingBar-center [data-testid="play-button"]:active,
 body.p5-comfort .main-userWidget-box:hover,
 body.p5-comfort .main-userWidget-box:focus-visible,
 body.p5-comfort .main-actionBar-ActionBarPlayButtonContainer:hover,
@@ -2063,6 +2326,10 @@ body.p5-comfort .p5-easter-star {
   animation: none !important;
 }
 
+body.p5-comfort .main-nowPlayingBar-center button::after {
+  transition: none !important;
+}
+
 body.p5-comfort #p5-transition,
 body.p5-comfort #p5-guide-line {
   display: none !important;
@@ -2080,7 +2347,17 @@ body.p5-comfort #p5-guide-line {
   .main-cardImage-image,
   .main-playButton-PlayButton button,
   button.main-playButton-PlayButton,
+  .main-playPauseButton-button,
   [data-testid="play-button"],
+  .main-nowPlayingBar-center .main-playButton-PlayButton button,
+  .main-nowPlayingBar-center button.main-playButton-PlayButton,
+  .main-nowPlayingBar-center .main-playPauseButton-button,
+  .main-nowPlayingBar-center [data-testid="control-button-playpause"],
+  .main-nowPlayingBar-center [data-testid="play-button"],
+  .main-nowPlayingBar-center button,
+  .main-nowPlayingBar-center button::after,
+  .main-nowPlayingBar-right button,
+  .main-nowPlayingBar-extraControls button,
   .main-nowPlayingWidget-coverArtContainer,
   .main-coverSlotCollapsed-container,
   .p5-news-close,
@@ -2106,9 +2383,25 @@ body.p5-comfort #p5-guide-line {
   .main-playButton-PlayButton button:hover,
   button.main-playButton-PlayButton:hover,
   [data-testid="play-button"]:hover,
+  .main-playPauseButton-button:hover,
   .main-nowPlayingBar-center .main-playButton-PlayButton button:hover,
+  .main-nowPlayingBar-center .main-playButton-PlayButton button:active,
   .main-nowPlayingBar-center button.main-playButton-PlayButton:hover,
+  .main-nowPlayingBar-center button.main-playButton-PlayButton:active,
   .main-nowPlayingBar-center [data-testid="control-button-playpause"]:hover,
+  .main-nowPlayingBar-center [data-testid="control-button-playpause"]:active,
+  .main-nowPlayingBar-center [data-testid="play-button"]:hover,
+  .main-nowPlayingBar-center [data-testid="play-button"]:active,
+  .main-nowPlayingBar-center button:hover,
+  .main-nowPlayingBar-center button:active,
+  .main-nowPlayingBar-right button:hover,
+  .main-nowPlayingBar-right button:active,
+  .main-nowPlayingBar-extraControls button:hover,
+  .main-nowPlayingBar-extraControls button:active,
+  .main-playButton-PlayButton button:active,
+  button.main-playButton-PlayButton:active,
+  [data-testid="play-button"]:active,
+  .main-playPauseButton-button:active,
   .main-nowPlayingWidget-coverArtContainer:hover,
   .main-coverSlotCollapsed-container:hover,
   .main-userWidget-box:hover,

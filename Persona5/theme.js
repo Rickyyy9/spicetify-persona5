@@ -91,7 +91,7 @@
 
   /* ---------- Small helpers ---------- */
   const body = document.body;
-  const VERSION = "1.2.0";
+  const VERSION = "1.2.1";
   const LS = {
     wallpaper: "persona5:wallpaper",
     bg: "persona5:bg",
@@ -133,6 +133,7 @@
       calTitle: (part, phase) => `Click to change wallpaper · ${phase} · ${part}`,
       calAria: (date, month, weekday, part, phase) => `Date ${date} ${month}, ${weekday}, ${part}, moon phase ${phase}. Click to change wallpaper.`,
       changelog: [
+        "Player controls fixed for real Spotify: the play/pause tile is square again without the white inner circle, previous/next stay paper, shuffle/repeat remain readable with a red tick when on, and secondary buttons use square hover tiles.",
         "Official Style Guide crimson (#E52823) across the palette, cards, wallpapers, and cursor. Small accent text now uses a brighter hover red (#FF2B3A) and crimson blocks use black text to clear WCAG AA.",
         "Ransom-note titles: short shelf and page headings get one boxed, inverted letter per word plus cut-paper tilts. Long titles stay clean, and screen readers hear the original text.",
         "A white guide-line slash now sweeps across view changes, wallpaper switches, and calling-card banners.",
@@ -149,6 +150,7 @@
       calTitle: (part, phase) => `Klik untuk ganti wallpaper · ${phase} · ${part}`,
       calAria: (date, month, weekday, part, phase) => `Tanggal ${date} ${month}, hari ${weekday}, ${part}, fase bulan ${phase}. Klik untuk mengganti wallpaper.`,
       changelog: [
+        "Kontrol pemutar diperbaiki untuk Spotify asli: ubin play/pause kembali kotak tanpa lingkaran putih di dalamnya, sebelumnya/berikutnya tetap berwarna kertas, shuffle/repeat tetap terbaca dengan garis merah saat aktif, dan tombol sekunder memakai latar hover kotak.",
         "Merah panduan gaya resmi (#E52823) dipakai di palet, kartu, wallpaper, dan kursor. Teks aksen kecil kini memakai merah hover lebih terang (#FF2B3A) dan teks di blok merah menjadi hitam agar lolos WCAG AA.",
         "Judul surat tebusan: judul rak dan halaman yang pendek mendapat satu huruf terbalik dalam kotak per kata plus kemiringan potongan kertas. Judul panjang tetap polos, dan pembaca layar tetap mendengar teks aslinya.",
         "Garis pemandu putih melintas saat tampilan berganti, wallpaper diganti, dan banner calling card muncul.",
