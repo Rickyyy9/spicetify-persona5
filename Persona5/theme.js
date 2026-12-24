@@ -6,9 +6,11 @@
    Features:
    - P5 palette fallback (works even if the Spicetify colour scheme fails)
    - Profile menu > Persona 5: wallpapers, Background off, transition,
-     angular frame, album colours, What's new
+     angular frame, album colours, Comfort mode, What's new
    - Top-bar Phantom Calendar (date, weekday, time of day, moon phase)
    - Clicking the calendar cycles the original SVG wallpapers
+   - Ransom-note shelf titles: one boxed, inverted letter per word
+   - White guide-line slash on view changes, wallpaper switches and banners
    - Artist nameplate + typewriter title in the player bar
    - "TAKE YOUR HEART / NOW PLAYING" calling-card banner on song change
    - Full-moon-at-midnight easter egg, reduced-motion support
@@ -17,7 +19,9 @@
 (function persona5(paletteApplied = false) {
   if (window.__persona5ThemeLoaded) return;
 
-  /* ---------- Palette fallback (keep in sync with color.ini [phantom]) ---------- */
+  /* ---------- Palette fallback (keep in sync with color.ini [phantom]) ----------
+     Base crimson E52823 is sampled from the 2016 Persona 5 Style Guide.
+     button-active (FF2B3A) doubles as --p5-accent-text on dark surfaces. */
   const PALETTE = {
     text: "F5EFE2",
     subtext: "B9AEB0",
@@ -30,25 +34,25 @@
     card: "171318",
     shadow: "000000",
     "selected-row": "38141B",
-    button: "E60012",
-    "button-secondary": "A8000F",
+    button: "E52823",
+    "button-secondary": "A81A18",
     "button-active": "FF2B3A",
     "button-disabled": "4A3A3E",
     "tab-active": "2A1116",
-    notification: "E60012",
+    notification: "E52823",
     "notification-error": "FF5A66",
     misc: "8A7D82",
-    "nav-active": "E60012",
+    "nav-active": "E52823",
     "nav-active-text": "F5EFE2",
-    "play-button": "E60012",
-    "playback-bar": "E60012",
+    "play-button": "E52823",
+    "playback-bar": "E52823",
   };
 
   const root = document.documentElement;
 
   function hexToRgb(hex) {
     const clean = String(hex).replace(/^#/, "");
-    if (!/^[\da-f]{6}$/i.test(clean)) return [230, 0, 18];
+    if (!/^[\da-f]{6}$/i.test(clean)) return [229, 40, 35];
     return [0, 2, 4].map((i) => parseInt(clean.slice(i, i + 2), 16));
   }
 
@@ -87,16 +91,18 @@
 
   /* ---------- Small helpers ---------- */
   const body = document.body;
-  const VERSION = "1.0.0";
+  const VERSION = "1.2.0";
   const LS = {
     wallpaper: "persona5:wallpaper",
     bg: "persona5:bg",
     transition: "persona5:transition",
     angular: "persona5:angular",
     album: "persona5:album-colors",
+    comfort: "persona5:comfort",
     seen: "persona5:seen-version",
     moon: "persona5:moon-seen",
   };
+  const MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
   function readLocal(key) {
     try { return localStorage.getItem(key); } catch (_) { return null; }
@@ -119,7 +125,46 @@
     el.classList.add(className);
   }
 
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* ---------- Copy (follows Spotify's UI language: Indonesian or English) ---------- */
+  const LANG = /^id\b/i.test((typeof navigator !== "undefined" && navigator.language) || "") ? "id" : "en";
+  const TEXT = {
+    en: {
+      released: "Released",
+      calTitle: (part, phase) => `Click to change wallpaper · ${phase} · ${part}`,
+      calAria: (date, month, weekday, part, phase) => `Date ${date} ${month}, ${weekday}, ${part}, moon phase ${phase}. Click to change wallpaper.`,
+      changelog: [
+        "Official Style Guide crimson (#E52823) across the palette, cards, wallpapers, and cursor. Small accent text now uses a brighter hover red (#FF2B3A) and crimson blocks use black text to clear WCAG AA.",
+        "Ransom-note titles: short shelf and page headings get one boxed, inverted letter per word plus cut-paper tilts. Long titles stay clean, and screen readers hear the original text.",
+        "A white guide-line slash now sweeps across view changes, wallpaper switches, and calling-card banners.",
+        "Comfort mode in the Persona 5 menu: stops the slash, banner, typewriter, and tilted decorations, and brightens secondary text.",
+        "Phantom Calendar in the top bar: date, weekday, time of day, and moon phase. Click the calendar to cycle wallpapers.",
+        "Three original offline SVG wallpapers: Shibuya Scramble, Velvet Blue, and Calling Card.",
+        "Profile menu > Persona 5: wallpapers, Background off, Calling card transition, Angular frame, Album colors, Comfort mode, and What's new.",
+        "TAKE YOUR HEART banner on song changes, typewriter title, and the FULL MOON midnight easter egg.",
+        "Respects prefers-reduced-motion (including live changes): banner, slash, typewriter, and large animations switch off.",
+      ],
+    },
+    id: {
+      released: "Rilis",
+      calTitle: (part, phase) => `Klik untuk ganti wallpaper · ${phase} · ${part}`,
+      calAria: (date, month, weekday, part, phase) => `Tanggal ${date} ${month}, hari ${weekday}, ${part}, fase bulan ${phase}. Klik untuk mengganti wallpaper.`,
+      changelog: [
+        "Merah panduan gaya resmi (#E52823) dipakai di palet, kartu, wallpaper, dan kursor. Teks aksen kecil kini memakai merah hover lebih terang (#FF2B3A) dan teks di blok merah menjadi hitam agar lolos WCAG AA.",
+        "Judul surat tebusan: judul rak dan halaman yang pendek mendapat satu huruf terbalik dalam kotak per kata plus kemiringan potongan kertas. Judul panjang tetap polos, dan pembaca layar tetap mendengar teks aslinya.",
+        "Garis pemandu putih melintas saat tampilan berganti, wallpaper diganti, dan banner calling card muncul.",
+        "Mode Nyaman di menu Persona 5: menghentikan garis tebas, banner, efek ketik, dan hiasan miring, serta mencerahkan teks sekunder.",
+        "Kalender Phantom di top bar: tanggal, hari, waktu, dan fase bulan. Klik kalender untuk mengganti wallpaper.",
+        "Tiga wallpaper SVG orisinal yang berfungsi offline: Shibuya Scramble, Velvet Blue, dan Calling Card.",
+        "Menu profil > Persona 5: wallpaper, Background off, Calling card transition, Angular frame, Album colors, Comfort mode, dan What's new.",
+        "Banner TAKE YOUR HEART tiap ganti lagu, efek ketik pada judul, dan easter egg FULL MOON saat tengah malam.",
+        "Menghormati prefers-reduced-motion (termasuk perubahan langsung): banner, garis tebas, efek ketik, dan animasi besar dimatikan otomatis.",
+      ],
+    },
+  };
+  const COPY = TEXT[LANG];
+
+  const motionQuery = typeof window.matchMedia === "function" ? window.matchMedia(MOTION_QUERY) : { matches: false };
+  let reduceMotion = !!motionQuery.matches;
   const WALLPAPERS = [
     { key: "shibuya", label: "Shibuya Scramble" },
     { key: "velvet", label: "Velvet Blue" },
@@ -131,15 +176,18 @@
   let trOn = true;
   let angularOn = true;
   let albumColorsOn = false;
+  let comfortOn = false;
 
   if (WALLPAPERS.some((w) => w.key === readLocal(LS.wallpaper))) wall = readLocal(LS.wallpaper);
   bgOn = readLocal(LS.bg) !== "off";
   trOn = readLocal(LS.transition) !== "off";
   angularOn = readLocal(LS.angular) !== "off";
   albumColorsOn = readLocal(LS.album) === "on";
+  comfortOn = readLocal(LS.comfort) === "on";
 
   body.classList.add("p5-theme");
   body.classList.toggle("p5-angular", angularOn);
+  body.classList.toggle("p5-comfort", comfortOn);
 
   /* ---------- Album colours ---------- */
   const ACCENT_ROLES = ["button", "button-active", "notification"];
@@ -252,14 +300,7 @@
   const CHANGELOG = [{
     version: VERSION,
     date: "2026-12-24",
-    changes: [
-      "Palet Persona 5: crimson, ink, dan paper dengan frame miring, kartu album bergaya calling card, dan aksen bintang.",
-      "Kalender Phantom di top bar: tanggal, hari, waktu, dan fase bulan. Klik kalender untuk mengganti wallpaper.",
-      "Tiga wallpaper SVG orisinal: Shibuya Scramble, Velvet Blue, dan Calling Card. Semuanya berfungsi offline.",
-      "Menu Persona 5 di profil: pilih wallpaper, Background off, Calling card transition, Angular frame, Album colors, dan What's new.",
-      "Banner TAKE YOUR HEART setiap ganti lagu, efek ketik pada judul, dan easter egg FULL MOON saat tengah malam bulan purnama.",
-      "Menghormati prefers-reduced-motion: banner, efek ketik, dan animasi besar dimatikan otomatis.",
-    ],
+    changes: COPY.changelog,
   }];
 
   function showChangelog(markSeen = false) {
@@ -287,7 +328,7 @@
       "</footer>";
 
     dialog.querySelector("h2").textContent = `PERSONA 5 — v${VERSION}`;
-    dialog.querySelector(".p5-news-date").textContent = `Rilis ${CHANGELOG[0].date}`;
+    dialog.querySelector(".p5-news-date").textContent = `${COPY.released} ${CHANGELOG[0].date}`;
     const list = dialog.querySelector(".p5-news-list");
     for (const change of CHANGELOG[0].changes) {
       const li = document.createElement("li");
@@ -319,12 +360,187 @@
     });
 
     document.body.appendChild(dialog);
+    playSlash();
     if (typeof dialog.showModal === "function") {
       try { dialog.showModal(); } catch (_) { dialog.setAttribute("open", ""); }
     } else {
       dialog.setAttribute("open", "");
     }
     closeButton.focus();
+  }
+
+  /* ---------- White guide-line slash (view changes, wallpaper switches, banners) ---------- */
+  const slash = document.createElement("div");
+  slash.id = "p5-guide-line";
+  slash.setAttribute("aria-hidden", "true");
+  body.appendChild(slash);
+  slash.addEventListener("animationend", (event) => {
+    if (event.target === slash) slash.classList.remove("p5-cut");
+  });
+  let lastSlashAt = 0;
+
+  function playSlash() {
+    if (reduceMotion || comfortOn || document.hidden) return;
+    const now = Date.now();
+    if (now - lastSlashAt < 220) return;
+    lastSlashAt = now;
+    restartAnimation(slash, "p5-cut");
+  }
+
+  function handleRouteChange() {
+    playSlash();
+    scheduleRansom(80);
+  }
+
+  /* ---------- Ransom-note headings: one boxed, inverted letter per word ---------- */
+  const RANSOM_SELECTOR = ".main-shelf-title, .main-entityHeader-title, .main-entityHeader-title h1";
+  const RANSOM_MAX_LENGTH = 28;
+  const RANSOM_MAX_WORDS = 4;
+  let ransomTimer = 0;
+
+  function hashText(text) {
+    let hash = 2166136261;
+    for (let i = 0; i < text.length; i++) {
+      hash ^= text.charCodeAt(i);
+      hash = Math.imul(hash, 16777619);
+    }
+    return hash >>> 0;
+  }
+
+  function ransomText(el) {
+    return String(el.textContent || "").replace(/\s+/g, " ").trim();
+  }
+
+  function ransomWrapOf(el) {
+    const first = el.firstElementChild;
+    return first && first.classList && first.classList.contains("p5-ransom") ? first : null;
+  }
+
+  function canRansom(el) {
+    if (!el || el.getAttribute("data-p5-ransom") !== null) return false;
+    // Only touch plain text leaves: links, buttons and React-owned wrappers stay intact.
+    if (el.children.length > 0) return false;
+    const raw = ransomText(el);
+    if (!raw || raw.length > RANSOM_MAX_LENGTH) return false;
+    if (raw.split(" ").length > RANSOM_MAX_WORDS) return false;
+    if (!/[A-Za-z0-9]{2}/.test(raw)) return false;
+    if (/v?\d+\.\d+/i.test(raw)) return false;
+    return true;
+  }
+
+  function ransomize(el) {
+    if (!canRansom(el)) return false;
+    const raw = ransomText(el);
+    const words = raw.split(" ");
+    const wrap = document.createElement("span");
+    wrap.className = "p5-ransom";
+    wrap.setAttribute("aria-hidden", "true");
+
+    words.forEach((word, wordIndex) => {
+      if (wordIndex > 0) wrap.appendChild(document.createTextNode(" "));
+      const wordEl = document.createElement("span");
+      wordEl.className = "p5-rw";
+      const chars = Array.from(word);
+      const alpha = [];
+      chars.forEach((ch, i) => { if (/[A-Za-z0-9]/.test(ch)) alpha.push(i); });
+
+      const wordHash = hashText(`${word}:${wordIndex}`);
+      const boxIndex = alpha.length >= 2 ? alpha[1 + (wordHash % (alpha.length - 1))] : -1;
+      let serifIndex = -1;
+      if (alpha.length >= 4) {
+        serifIndex = alpha[1 + ((wordHash >>> 7) % (alpha.length - 2))];
+        if (serifIndex === boxIndex) serifIndex = alpha[1 + (((wordHash >>> 7) + 1) % (alpha.length - 2))];
+        if (serifIndex === boxIndex) serifIndex = -1;
+      }
+
+      chars.forEach((ch, i) => {
+        const span = document.createElement("span");
+        span.className = "p5-rl";
+        span.textContent = ch;
+        if (/[A-Za-z0-9]/.test(ch)) {
+          const h = hashText(`${word}:${i}:${ch}`);
+          const rot = (((h % 7) - 3) * 0.85).toFixed(2);
+          const y = ((((h >>> 3) % 5) - 2) * 0.018).toFixed(3);
+          const scale = (0.95 + ((h >>> 6) % 5) * 0.03).toFixed(2);
+          span.style.setProperty("--p5-rl-r", `${rot}deg`);
+          span.style.setProperty("--p5-rl-y", `${y}em`);
+          span.style.setProperty("--p5-rl-s", scale);
+          if (i === boxIndex) span.classList.add("p5-rl-box");
+          if (i === serifIndex) span.classList.add("p5-rl-serif");
+        } else {
+          span.classList.add("p5-rl-plain");
+        }
+        wordEl.appendChild(span);
+      });
+      wrap.appendChild(wordEl);
+    });
+
+    el.textContent = "";
+    el.appendChild(wrap);
+    el.setAttribute("data-p5-ransom", raw);
+    el.setAttribute("aria-label", raw);
+    return true;
+  }
+
+  function enhanceRansom(scope = document) {
+    if (reduceMotion || comfortOn) return;
+    const nodes = [];
+    if (scope.nodeType === 1 && scope.matches && scope.matches(RANSOM_SELECTOR)) nodes.push(scope);
+    if (scope.querySelectorAll) scope.querySelectorAll(RANSOM_SELECTOR).forEach((node) => nodes.push(node));
+    for (const el of nodes) {
+      if (el.closest("#p5-transition, [contenteditable='true']")) continue;
+      if (el.querySelector(RANSOM_SELECTOR)) continue;
+      // React can replace a heading's children while keeping the element and
+      // our data attribute. Only treat a heading as done if its wrapper is
+      // intact; otherwise clear the stale marker and treat the new text.
+      if (el.getAttribute("data-p5-ransom") !== null) {
+        const wrap = ransomWrapOf(el);
+        if (wrap && el.getAttribute("aria-label") === ransomText(wrap)) continue;
+        el.removeAttribute("data-p5-ransom");
+        el.removeAttribute("aria-label");
+      }
+      ransomize(el);
+    }
+  }
+
+  function restoreRansom(scope = document) {
+    scope.querySelectorAll("[data-p5-ransom]").forEach((el) => {
+      const raw = el.getAttribute("data-p5-ransom");
+      const wrap = ransomWrapOf(el);
+      // Never overwrite fresh React content with a stale stored title.
+      if (raw !== null && wrap && ransomText(wrap) === raw) el.textContent = raw;
+      el.removeAttribute("data-p5-ransom");
+      el.removeAttribute("aria-label");
+    });
+  }
+
+  function refreshRansom(scope = document) {
+    if (reduceMotion || comfortOn) restoreRansom(scope);
+    else enhanceRansom(scope);
+  }
+
+  function scheduleRansom(delay = 160) {
+    if (ransomTimer) clearTimeout(ransomTimer);
+    ransomTimer = setTimeout(() => {
+      ransomTimer = 0;
+      refreshRansom(document);
+    }, delay);
+  }
+
+  /* ---------- Comfort mode: calmer motion, stronger secondary text ---------- */
+  function setComfort(enabled, showNote) {
+    comfortOn = !!enabled;
+    body.classList.toggle("p5-comfort", comfortOn);
+    writeLocal(LS.comfort, comfortOn ? "on" : "off");
+    if (menuItems.comfort) menuItems.comfort.setState(comfortOn);
+    if (comfortOn) {
+      banner.classList.remove("p5-show");
+      slash.classList.remove("p5-cut");
+      nameplateText.classList.remove("p5-pop");
+      getTypingTarget().classList.remove("p5-typing");
+    }
+    refreshRansom();
+    if (showNote) notify(`Comfort mode ${comfortOn ? "ON" : "OFF"}`);
   }
 
   /* ---------- Wallpapers & Persona 5 profile menu ---------- */
@@ -348,6 +564,7 @@
     writeLocal(LS.bg, bgOn ? "on" : "off");
     refreshMenu();
     if (showNote) {
+      playSlash();
       const label = WALLPAPERS.find((w) => w.key === key).label;
       notify(enabled ? `Background — ${label}` : "Background OFF");
     }
@@ -411,9 +628,13 @@
         notify(`Album colors ${albumColorsOn ? "ON" : "OFF"}`);
       });
 
+      menuItems.comfort = new Spicetify.Menu.Item("Comfort mode", comfortOn, () => {
+        setComfort(!comfortOn, true);
+      });
+
       menuItems.news = new Spicetify.Menu.Item("What's new", false, () => showChangelog(false));
 
-      items.push(menuItems.off, menuItems.transition, menuItems.angular, menuItems.album, menuItems.news);
+      items.push(menuItems.off, menuItems.transition, menuItems.angular, menuItems.album, menuItems.comfort, menuItems.news);
       new Spicetify.Menu.SubMenu("Persona 5", items).register();
       refreshMenu();
     } catch (error) {
@@ -497,11 +718,8 @@
     calendar.querySelector(".p5-moon-glyph").textContent = phase.glyph;
     calendar.querySelector(".p5-moon-label").textContent = phase.name;
 
-    calendar.title = `Klik untuk ganti wallpaper · ${phase.name} · ${part}`;
-    calendar.setAttribute(
-      "aria-label",
-      `Tanggal ${now.getDate()} ${month}, hari ${day}, ${part}, fase bulan ${phase.name}. Klik untuk mengganti wallpaper.`
-    );
+    calendar.title = COPY.calTitle(part, phase.name);
+    calendar.setAttribute("aria-label", COPY.calAria(now.getDate(), month, day, part, phase.name));
 
     // Easter egg: a full moon at midnight lets the Phantom Thieves' star shine.
     const fullMoonMidnight = phase.index === 4 && hour === 0;
@@ -575,7 +793,7 @@
     nameplate.style.display = track.artist ? "" : "none";
     nameplateText.textContent = track.artist || "UNKNOWN ARTIST";
 
-    if (animate && !reduceMotion) {
+    if (animate && !reduceMotion && !comfortOn) {
       restartAnimation(nameplateText, "p5-pop");
       restartAnimation(getTypingTarget(), "p5-typing");
     }
@@ -602,10 +820,11 @@
   });
 
   function showBanner(track) {
-    if (!trOn || reduceMotion || document.hidden || !track) return;
+    if (!trOn || reduceMotion || comfortOn || document.hidden || !track) return;
     bannerTitle.textContent = track.title || "UNKNOWN TRACK";
     bannerArtist.textContent = track.artist || "";
     restartAnimation(banner, "p5-show");
+    playSlash();
   }
 
   /* ---------- Full-moon easter egg overlay ---------- */
@@ -625,10 +844,43 @@
   /* ---------- Wiring ---------- */
   setupMenu();
   setWallpaper(wall, false, bgOn);
+  refreshRansom(document);
 
   updateCalendar();
   setInterval(updateCalendar, 30000);
   setInterval(mountCalendar, 3000);
+
+  // Spotify re-renders shelves and headers as views change: re-run the
+  // ransom treatment only on the main view so player-bar ticks stay cheap.
+  const mainView = document.querySelector(".Root__main-view") || body;
+  const ransomObserver = new MutationObserver((mutations) => {
+    if (mutations.some((mutation) => mutation.type === "characterData" || mutation.addedNodes.length > 0)) {
+      scheduleRansom();
+    }
+  });
+  ransomObserver.observe(mainView, { childList: true, subtree: true, characterData: true });
+
+  // White guide-line on navigation (Spicetify's History API, plus browser fallbacks).
+  try {
+    const historyApi = Spicetify.Platform && Spicetify.Platform.History;
+    if (historyApi && typeof historyApi.listen === "function") historyApi.listen(() => handleRouteChange());
+  } catch (_) {}
+  window.addEventListener("hashchange", handleRouteChange);
+  window.addEventListener("popstate", handleRouteChange);
+
+  // Follow live OS reduced-motion changes instead of reading the flag once.
+  const onMotionPreferenceChange = (event) => {
+    reduceMotion = !!event.matches;
+    if (reduceMotion) {
+      banner.classList.remove("p5-show");
+      slash.classList.remove("p5-cut");
+      nameplateText.classList.remove("p5-pop");
+      getTypingTarget().classList.remove("p5-typing");
+    }
+    refreshRansom();
+  };
+  if (typeof motionQuery.addEventListener === "function") motionQuery.addEventListener("change", onMotionPreferenceChange);
+  else if (typeof motionQuery.addListener === "function") motionQuery.addListener(onMotionPreferenceChange);
 
   let lastUri = null;
   let songChangePending = false;

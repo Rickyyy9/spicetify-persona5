@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" preserveAspectRatio="xMidYMid slice">
   <defs>
     <pattern id="dotsRed" width="18" height="18" patternUnits="userSpaceOnUse">
-      <circle cx="9" cy="9" r="3" fill="#E60012" opacity="0.36"/>
+      <circle cx="9" cy="9" r="3" fill="#E52823" opacity="0.36"/>
     </pattern>
     <pattern id="dotsPaper" width="17" height="17" patternUnits="userSpaceOnUse">
       <circle cx="8.5" cy="8.5" r="2.8" fill="#F6F0E3" opacity="0.38"/>
@@ -16,8 +16,8 @@
     <pattern id="bldg" width="28" height="36" patternUnits="userSpaceOnUse">
       <rect width="28" height="36" fill="#0A090B"/>
       <rect x="5" y="7" width="8" height="13" fill="#F6F0E3" opacity="0.8"/>
-      <rect x="19" y="7" width="4" height="13" fill="#E60012" opacity="0.85"/>
-      <rect x="5" y="25" width="8" height="4" fill="#E60012" opacity="0.65"/>
+      <rect x="19" y="7" width="4" height="13" fill="#E52823" opacity="0.85"/>
+      <rect x="5" y="25" width="8" height="4" fill="#E52823" opacity="0.65"/>
     </pattern>
     <clipPath id="redBand">
       <polygon points="520,0 1260,0 990,1000 250,1000"/>
@@ -33,7 +33,7 @@
   <rect width="1600" height="1000" fill="url(#dotsRed)" opacity="0.75"/>
 
   <!-- red diagonal band -->
-  <polygon points="520,0 1260,0 990,1000 250,1000" fill="#E60012"/>
+  <polygon points="520,0 1260,0 990,1000 250,1000" fill="#E52823"/>
   <g clip-path="url(#redBand)">
     <rect x="200" y="0" width="1100" height="1000" fill="url(#dotsPaper)" opacity="0.82"/>
     <path d="M260 850 1260 180v100L320 1000Z" fill="#0A090B" opacity="0.16"/>
@@ -41,10 +41,10 @@
 
   <!-- right paper poster area: sun + skyline -->
   <g>
-    <circle cx="1360" cy="280" r="188" fill="#E60012"/>
+    <circle cx="1360" cy="280" r="188" fill="#E52823"/>
     <circle cx="1360" cy="280" r="188" fill="url(#dotsInk)" opacity="0.7"/>
     <circle cx="1360" cy="280" r="206" fill="none" stroke="#0A090B" stroke-width="10"/>
-    <circle cx="1360" cy="280" r="230" fill="none" stroke="#E60012" stroke-width="4" stroke-dasharray="16 14"/>
+    <circle cx="1360" cy="280" r="230" fill="none" stroke="#E52823" stroke-width="4" stroke-dasharray="16 14"/>
     <g>
       <rect x="1090" y="700" width="110" height="300" fill="url(#bldg)"/>
       <polygon points="1200,1000 1200,560 1246,560 1246,500 1298,500 1298,610 1348,610 1348,1000" fill="url(#bldg)"/>
@@ -58,10 +58,10 @@
   <g clip-path="url(#blackPanel)">
     <rect x="0" y="0" width="600" height="1000" fill="#0A090B"/>
     <rect x="0" y="0" width="600" height="1000" fill="url(#dotsPaper)" opacity="0.45"/>
-    <path d="M-40 710 600 380v70L-40 800Z" fill="#E60012"/>
+    <path d="M-40 710 600 380v70L-40 800Z" fill="#E52823"/>
     <g transform="translate(246 360) rotate(-14)">
-      <polygon points="0,-236 71,-73 246,-72 105,34 167,196 0,100 -167,196 -105,34 -246,-72 -71,-73" fill="#F6F0E3" stroke="#E60012" stroke-width="16" stroke-linejoin="miter"/>
-      <polygon points="0,-122 37,-38 128,-37 54,19 86,101 0,52 -86,101 -54,19 -128,-37 -37,-38" fill="#E60012"/>
+      <polygon points="0,-236 71,-73 246,-72 105,34 167,196 0,100 -167,196 -105,34 -246,-72 -71,-73" fill="#F6F0E3" stroke="#E52823" stroke-width="16" stroke-linejoin="miter"/>
+      <polygon points="0,-122 37,-38 128,-37 54,19 86,101 0,52 -86,101 -54,19 -128,-37 -37,-38" fill="#E52823"/>
       <circle r="20" fill="#0A090B"/>
     </g>
     <g fill="#F6F0E3">
@@ -70,7 +70,7 @@
       <use href="#star" transform="translate(488 704) scale(1.1) rotate(20)"/>
     </g>
     <text x="74" y="884" font-family="Impact, 'Arial Black', sans-serif" font-size="72" font-style="italic" fill="#F6F0E3" letter-spacing="2">PHANTOM</text>
-    <text x="74" y="952" font-family="Impact, 'Arial Black', sans-serif" font-size="40" font-style="italic" fill="#E60012" letter-spacing="8">THIEVES</text>
+    <text x="74" y="952" font-family="Impact, 'Arial Black', sans-serif" font-size="40" font-style="italic" fill="#E52823" letter-spacing="8">THIEVES</text>
   </g>
   <path d="M560 0 300 1000" stroke="#F6F0E3" stroke-width="14"/>
   <path d="M578 0 318 1000" stroke="#0A090B" stroke-width="8"/>
@@ -104,7 +104,7 @@
   <g fill="#F6F0E3">
     <use href="#star" transform="translate(1068 160) scale(1.8) rotate(14)"/>
     <use href="#star" transform="translate(686 590) scale(1.15) rotate(-16)"/>
-    <use href="#star" transform="translate(1008 836) scale(1.1) rotate(22)" fill="#E60012"/>
+    <use href="#star" transform="translate(1008 836) scale(1.1) rotate(22)" fill="#E52823"/>
   </g>
 
   <!-- corner stamp -->

@@ -79,7 +79,7 @@
     <circle r="318" fill="#050813" opacity="0.72"/>
     <circle r="318" fill="none" stroke="#5A7BFF" stroke-width="4" opacity="0.85"/>
     <circle r="290" fill="none" stroke="#F6F0E3" stroke-width="2" stroke-dasharray="6 18" opacity="0.65"/>
-    <circle r="236" fill="none" stroke="#E60012" stroke-width="8" opacity="0.9"/>
+    <circle r="236" fill="none" stroke="#E52823" stroke-width="8" opacity="0.9"/>
     <circle r="218" fill="none" stroke="#F6F0E3" stroke-width="2" opacity="0.38"/>
 
     <!-- four long points -->
@@ -89,7 +89,7 @@
       <polygon points="-398,0 -46,26 0,0 -46,-26"/>
       <polygon points="398,0 46,26 0,0 46,-26"/>
     </g>
-    <g fill="#E60012" opacity="0.92">
+    <g fill="#E52823" opacity="0.92">
       <polygon points="280,-280 26,-48 0,0 -48,-26"/>
       <polygon points="280,280 36,58 0,0 58,36"/>
       <polygon points="-280,280 -36,58 0,0 -58,36"/>
@@ -98,7 +98,7 @@
 
     <!-- eight-point crimson star -->
     <g transform="rotate(22.5)">
-      <polygon points="0,-198 38,-74 190,-190 74,-38 198,0 74,38 190,190 38,74 0,198 -38,74 -190,190 -74,38 -198,0 -74,-38 -190,-190 -38,-74" fill="#E60012" stroke="#0A090B" stroke-width="12" stroke-linejoin="miter"/>
+      <polygon points="0,-198 38,-74 190,-190 74,-38 198,0 74,38 190,190 38,74 0,198 -38,74 -190,190 -74,38 -198,0 -74,-38 -190,-190 -38,-74" fill="#E52823" stroke="#0A090B" stroke-width="12" stroke-linejoin="miter"/>
       <polygon points="0,-198 38,-74 190,-190 74,-38 198,0 74,38 190,190 38,74 0,198 -38,74 -190,190 -74,38 -198,0 -74,-38 -190,-190 -38,-74" fill="none" stroke="#F6F0E3" stroke-width="4" stroke-linejoin="miter"/>
     </g>
     <g transform="rotate(-22.5)">
@@ -106,7 +106,7 @@
     </g>
     <circle r="64" fill="#0A090B" stroke="#F6F0E3" stroke-width="5"/>
     <use href="#star" transform="scale(4.2)" fill="#F6F0E3"/>
-    <circle r="12" fill="#E60012"/>
+    <circle r="12" fill="#E52823"/>
   </g>
 
   <!-- floating stars -->
@@ -118,7 +118,7 @@
     <use href="#star" transform="translate(1458 600) scale(1.5) rotate(-8)"/>
     <use href="#star" transform="translate(120 690) scale(1.4) rotate(10)"/>
   </g>
-  <g fill="#E60012">
+  <g fill="#E52823">
     <use href="#star" transform="translate(560 250) scale(1.2) rotate(10)"/>
     <use href="#star" transform="translate(980 150) scale(1.6) rotate(-14)"/>
     <use href="#star" transform="translate(1470 372) scale(1.1) rotate(20)"/>
@@ -140,6 +140,6 @@
 
   <!-- bottom crimson strip and vignette -->
   <path d="M0 1000V966l1600-90v124Z" fill="#0A090B"/>
-  <path d="M0 966 1600 876v14L0 980Z" fill="#E60012"/>
+  <path d="M0 966 1600 876v14L0 980Z" fill="#E52823"/>
   <rect width="1600" height="1000" fill="url(#dotsPaper)" opacity="0.06"/>
 </svg>

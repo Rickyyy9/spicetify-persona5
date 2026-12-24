@@ -17,14 +17,22 @@ Tema **Spicetify** orisinal bergaya *Persona 5* untuk Spotify desktop: merah cri
   - **Shibuya Scramble** (`p5-bg-shibuya.svg`) — kota merah/hitam dengan halftone dan bintang.
   - **Velvet Blue** (`p5-bg-velvet.svg`) — biru gelap, hitam, dan crimson.
   - **Calling Card** (`p5-bg-heist.svg`) — kolase kertas, merah, dan hitam.
-- **Menu profil → Persona 5** — pilih wallpaper, **Background off**, **Calling card transition**, **Angular frame**, **Album colors**, dan **What's new**. Semua pilihan disimpan.
+- **Menu profil → Persona 5** — pilih wallpaper, nyalakan/matikan **Background off**, **Calling card transition**, **Angular frame**, **Album colors**, dan **Comfort mode**, serta buka **What's new**. Semua pilihan disimpan.
+- **Judul bergaya surat tebusan** — judul rak dan halaman yang pendek (maksimal empat kata dan 28 karakter) mendapat satu huruf terbalik di dalam kotak untuk tiap kata, dengan kemiringan kecil seperti potongan kertas serta campuran potongan huruf grotesk dan serif. Judul panjang tetap polos, pembaca layar mendengar teks aslinya, dan mode Comfort atau pengurangan gerak mengembalikan judul polos.
+- **Garis pemandu putih** — garis diagonal putih dengan blok aksen crimson kecil melintas cepat selama 240 ms saat tampilan berganti, wallpaper diganti, dan banner *calling card* muncul. Hanya memakai `transform`/`opacity` dan tidak pernah menghalangi klik; dilewati saat mode Comfort atau pengurangan gerak aktif.
 - **Player bar bergaya kotak dialog** — nama artis di *nameplate* miring di tepi atas, judul lagu diketik seperti dialog, sampul album menjadi kartu *calling card* yang sedikit miring, dan tombol kontrol berbentuk ubin.
 - **Banner TAKE YOUR HEART / NOW PLAYING** setiap ganti lagu, lengkap dengan judul dan artis.
-- **Album colors (opsional)** — warna aksen mengikuti sampul lagu lewat `Spicetify.colorExtractor` (dengan cadangan GraphQL). Warna yang terlalu gelap atau abu-abu diterangkan/diabaikan supaya ikon di atasnya tetap terbaca; jika gagal, aksen kembali ke crimson.
-- **Detail P5 di seluruh UI** — kartu album dengan sudut terpotong dan garis crimson, chip filter kotak, baris lagu yang berubah menjadi kertas gading saat hover, sidebar dengan blok crimson dan kursor bintang saat hover, menu konteks, notifikasi, tombol play, progress bar, header entity, dan panel Now Playing.
+- **Album colors (opsional)** — warna aksen mengikuti sampul lagu lewat `Spicetify.colorExtractor` (dengan cadangan GraphQL). Warna yang terlalu gelap atau abu-abu diterangkan/diabaikan supaya ikon di atasnya tetap terbaca; aksen yang diterangkan juga dipakai untuk teks aksen kecil lewat nada hover yang lebih terang, dan jika ekstraksi gagal aksen kembali ke crimson.
+- **Palet Style Guide dan kontras** — warna dasar crimson adalah `#E52823` dari *Persona 5* Style Guide 2016, disinkronkan di `color.ini`, `theme.js`, `user.css`, semua wallpaper, dan kursor bintang. Teks aksen kecil di permukaan gelap memakai merah lebih terang `#FF2B3A` (minimal 4,5:1), teks di blok crimson memakai hitam, teks merah di atas kertas memakai crimson gelap `#A81A18` (6,49:1), dan judul lagu aktif tetap berwarna kertas dengan garis tulang crimson serta ikon pemutar merah terang alih-alih teks merah.
+- **Detail P5 di seluruh UI** — kartu album dengan sudut terpotong dan garis crimson, chip filter kotak, baris lagu yang berubah menjadi kertas gading saat hover, sidebar dengan blok crimson dan kursor bintang saat hover, menu konteks yang langsung terbuka tanpa animasi masuk, notifikasi, tombol play, progress bar, header entity, dan panel Now Playing.
 - **Easter egg bulan purnama** — saat bulan purnama tepat pukul 00.xx, muncul overlay bintang raksasa dan tulisan **FULL MOON**.
-- **Menghormati `prefers-reduced-motion`** — banner, efek ketik, dan animasi besar dimatikan otomatis.
-- **Palet cadangan di `theme.js`** — tema tetap berwarna benar meskipun skema warna Spicetify gagal dimuat.
+- **Menghormati `prefers-reduced-motion`** — banner, garis pemandu, efek ketik, judul surat tebusan, dan animasi besar dimatikan otomatis, termasuk saat preferensi OS berubah ketika Spotify sedang terbuka.
+- **Teks Inggris dan Indonesia** — tooltip/label ARIA kalender serta catatan rilis mengikuti bahasa antarmuka Spotify (`en` atau `id`); label menunya sendiri tetap berbahasa Inggris.
+- **Palet cadangan di `theme.js`** — tema tetap berwarna benar meskipun skema warna Spicetify gagal dimuat; palet cadangannya disinkronkan dengan `color.ini` dan token di `user.css`.
+
+## Riset desain
+
+Palet, peran tipografi, judul surat tebusan, garis pemandu, dan mode Comfort berpijak pada laporan riset bersumber (dalam bahasa Indonesia): [Tata bahasa visual UI Persona 5 dan penerapannya pada tema Spicetify](docs/research/persona5-ui-research.id.md). Laporan itu memuat label bukti, perhitungan kontras, dan audit sebelum implementasi; tema ini mewujudkan item P0 dan P1 laporannya ditambah mode Comfort ringkas.
 
 ## Tangkapan layar
 
@@ -32,9 +40,13 @@ Tema **Spicetify** orisinal bergaya *Persona 5* untuk Spotify desktop: merah cri
 | --- | --- |
 | ![Wallpaper Velvet Blue](docs/screenshots/velvet-blue.png) | ![Wallpaper Calling Card](docs/screenshots/calling-card.png) |
 
-| Banner TAKE YOUR HEART + Album colors | Dialog What's new |
+| Banner TAKE YOUR HEART | Dialog What's new |
 | --- | --- |
 | ![Banner TAKE YOUR HEART](docs/screenshots/take-your-heart.png) | ![Dialog What's new](docs/screenshots/whats-new.png) |
+
+| Mode Comfort |
+| --- |
+| ![Mode Comfort dengan judul tegak dan teks sekunder lebih terang](docs/screenshots/comfort-mode.png) |
 
 ## Persyaratan
 
@@ -113,6 +125,7 @@ Skrip memakai `spicetify -c` untuk menemukan folder konfigurasi, jadi lokasinya 
   - `Calling card transition` — nyalakan/matikan banner saat ganti lagu.
   - `Angular frame` — nyalakan/matikan sudut miring, kartu terpotong, dan kalender miring.
   - `Album colors` — aksen mengikuti warna sampul lagu yang sedang diputar.
+  - `Comfort mode` — mode baca yang lebih tenang: menghentikan banner, garis pemandu, efek ketik, judul surat tebusan, dan hiasan miring, serta mencerahkan teks sekunder. Palet crimson/tinta/kertas tidak berubah.
   - `What's new` — buka lagi catatan rilis.
 
 ### Kunci penyimpanan
@@ -126,6 +139,7 @@ Pilihan disimpan di `localStorage` Spotify:
 | `persona5:transition` | `on` atau `off` |
 | `persona5:angular` | `on` atau `off` |
 | `persona5:album-colors` | `on` atau `off` |
+| `persona5:comfort` | `on` atau `off` |
 | `persona5:seen-version` | versi tema yang catatan rilisnya sudah ditutup |
 | `persona5:moon-seen` | tanggal notifikasi bulan purnama terakhir |
 
@@ -135,7 +149,11 @@ Semua token warna, font, dan transparansi ada di bagian atas `Persona5/user.css`
 
 ```css
 :root {
-  --p5-red: #e60012;
+  --p5-red: #e52823;        /* crimson Style Guide 2016: isian, garis tepi, ikon */
+  --p5-red-hot: #ff2b3a;    /* teks aksen kecil dan hover di permukaan gelap */
+  --p5-red-deep: #a81a18;   /* teks merah di atas permukaan kertas */
+  --p5-accent-text: var(--spice-button-active, #ff2b3a);
+  --p5-on-accent: #000000;  /* teks kecil di atas blok crimson */
   --p5-paper: #f5efe2;
   --p5-ink: #0b0a0c;
   --p5-panel-alpha: 0.82;   /* transparansi panel di atas wallpaper */
@@ -144,7 +162,8 @@ Semua token warna, font, dan transparansi ada di bagian atas `Persona5/user.css`
 }
 ```
 
-- **Skema warna** diatur di `Persona5/color.ini` pada bagian `[phantom]`. Nilai `button`, `button-active`, `notification`, dan kawan-kawan juga dipakai sebagai aksen CSS. `theme.js` menimpa `--spice-*` dengan palet cadangan saat tema dimuat, jadi ubah keduanya jika mengganti warna dasar.
+- **Skema warna** diatur di `Persona5/color.ini` pada bagian `[phantom]`. Nilai `button`, `button-active`, `notification`, dan kawan-kawan juga dipakai sebagai aksen CSS. Jaga agar crimson dasar `E52823` tetap sama di `color.ini`, `PALETTE`/`hexToRgb` di `theme.js`, dan token di bagian atas `user.css`; `theme.js` menimpa `--spice-*` dengan palet cadangan saat tema dimuat. Untuk kontras, pakai `--p5-accent-text` (`#FF2B3A`, atau `button-active` yang diterangkan saat Album colors aktif) hanya di permukaan gelap, `--p5-red-deep` untuk teks merah di atas kertas, dan `--p5-on-accent` untuk teks kecil di atas blok crimson.
+- **Token gerak dan tipografi** — `--p5-snap` (hover/seleksi), `--p5-slash` (tebasan ganti tampilan), dan `--p5-ambient` (rotasi latar lambat) mengatur durasi; `--p5-font-display`, `--p5-font-condensed`, dan `--p5-font-body` memisahkan judul dekoratif, label, serta nilai/teks isi.
 - **Menambah wallpaper**: taruh SVG baru di `Persona5/assets/`, tambahkan `body.p5-wall-namabaru { --p5-bg-image: url("p5-bg-namabaru.svg"); }` di `user.css`, lalu daftarkan `{ key: "namabaru", label: "Nama Baru" }` di array `WALLPAPERS` pada `theme.js`. Ikon dan kelas `p5-wall-namabaru` akan mengikuti otomatis.
 - **Menggeser posisi nameplate** atau ukuran dock pemutar: lihat bagian `10. Player bar` di `user.css` (`#p5-nameplate`, `.Root__now-playing-bar`, `.main-nowPlayingBar-container`).
 
@@ -156,6 +175,7 @@ Semua token warna, font, dan transparansi ada di bagian atas `Persona5/user.css`
 - **`spicetify apply` gagal di Windows.** Pastikan Spotify tidak sedang berjalan, lalu ulangi `spicetify backup apply` dari PowerShell biasa (bukan Administrator).
 - **Di Linux `apply` gagal karena izin.** Beri akses tulis ke folder instalasi Spotify, misalnya `sudo chmod a+wr /opt/spotify && sudo chmod a+wr -R /opt/spotify/Apps`.
 - **Menu Persona 5 tidak muncul di profil.** Pastikan `theme.js` termuat (`inject_theme_js = 1`), lalu mulai ulang Spotify.
+- **Judul surat tebusan tidak muncul di sebagian judul.** Hanya judul pendek berteks polos (maksimal empat kata dan 28 karakter) yang dihias; judul panjang, nomor versi, serta judul dengan tautan atau tombol di dalamnya dibiarkan polos. Mode Comfort dan pengurangan gerak juga mengembalikan judul polos.
 - **Ingin mengembalikan pengaturan tema ke awal.** Matikan pilihan lewat menu profil, atau hapus kunci `persona5:*` lewat DevTools Spotify (`Ctrl+Shift+I`, tab Application → Local Storage).
 
 ## Menghapus atau kembali ke tema sebelumnya
@@ -175,12 +195,14 @@ spicetify-persona5/
 ├── Persona5/                 # folder tema yang disalin ke Spicetify
 │   ├── color.ini             # skema [phantom]
 │   ├── user.css              # seluruh tampilan
-│   ├── theme.js              # kalender, menu, banner, album colors, easter egg
+│   ├── theme.js              # kalender, menu, judul surat tebusan, garis pemandu, banner, album colors, mode Comfort
 │   └── assets/
 │       ├── p5-bg-shibuya.svg
 │       ├── p5-bg-velvet.svg
 │       └── p5-bg-heist.svg
-├── docs/screenshots/         # render pratinjau
+├── docs/
+│   ├── screenshots/          # render pratinjau
+│   └── research/persona5-ui-research.id.md  # laporan riset desain
 ├── install.ps1               # pemasang Windows
 ├── install.sh                # pemasang Linux / macOS
 ├── preview.png               # gambar pratinjau utama
@@ -193,9 +215,9 @@ spicetify-persona5/
 Yang sudah diverifikasi saat pengembangan:
 
 - `node --check Persona5/theme.js`, validasi XML ketiga SVG, serta pemeriksaan kurung `user.css`.
-- Harness DOM dengan `Spicetify` tiruan di Chromium headless: palet cadangan, pemasangan kalender/nameplate/banner, klik kalender, semua toggle menu, album colors beserta pemulihannya, ganti lagu, hover sidebar dan baris lagu, serta `prefers-reduced-motion`.
+- Harness DOM dengan `Spicetify` tiruan di Chromium headless: palet cadangan resmi `#E52823`, pemasangan kalender/nameplate/banner/garis pemandu, klik kalender, semua toggle menu (termasuk Comfort mode), judul surat tebusan (satu kotak per kata, label ARIA, judul panjang/versi dilewati, penggantian teks ala React, dan fallback saat Comfort/reduced motion), garis pemandu pada perubahan history/hash, ganti wallpaper, banner, dan changelog, album colors beserta pemulihannya, ganti lagu, hover sidebar dan baris lagu, perubahan `prefers-reduced-motion` secara langsung, serta teks Inggris/Indonesia termasuk dialog pertama.
 - Pemasang `install.ps1` dan `install.sh` diuji memakai `spicetify` tiruan dan folder konfigurasi sementara (`-NoApply` / `--no-apply`), termasuk pencadangan konfigurasi.
-- Pratinjau visual dirender dari mock layout Spotify, bukan dari aplikasi Spotify asli.
+- Pratinjau visual dirender dari mock layout Spotify pada 1440×900 ditambah render ringkas dan mode Comfort, bukan dari aplikasi Spotify asli.
 
 Yang **belum** diverifikasi: tampilan di dalam aplikasi Spotify yang sedang berjalan dan akun Spotify sungguhan, termasuk perilaku persis markup Spotify setelah pembaruan di masa depan. Jika ada bagian yang bergeser di versimu, selektor di `user.css` bisa disesuaikan; laporkan detail versi Spotify dan Spicetify agar mudah ditelusuri.
 

@@ -15,8 +15,8 @@
    09. Entity header, home & now playing view
    10. Player bar (nameplate, calling card art, typewriter title)
    11. Menus, notifications & What's new dialog
-   12. Song-change banner & full-moon easter egg
-   13. Angular-frame toggle & reduced motion
+   12. Song-change banner, guide-line slash & full-moon easter egg
+   13. Angular-frame toggle, Comfort mode & reduced motion
    ========================================================================== */
 
 @import url("https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,600;1,700;1,800&family=Space+Grotesk:wght@400;500;600;700&display=swap");
@@ -26,32 +26,51 @@
    ========================================================================== */
 
 :root {
-  --p5-red: #e60012;
-  --p5-red-hot: #ff2b3a;
-  --p5-red-deep: #9e0010;
+  /* Palette: base crimson sampled from the 2016 Persona 5 Style Guide (#E52823).
+     Keep these tokens in sync with color.ini [phantom] and theme.js PALETTE. */
+  --p5-red: #e52823;        /* fills, borders, icons, selected blocks */
+  --p5-red-hot: #ff2b3a;    /* small accent text and hovers on dark surfaces (>= 4.5:1) */
+  --p5-red-deep: #a81a18;   /* red text on paper surfaces (6.49:1) */
+  --p5-on-accent: #000000;  /* small text on crimson blocks (4.66:1) */
   --p5-ink: #0b0a0c;
   --p5-ink-2: #151216;
   --p5-ink-3: #1e181d;
   --p5-paper: #f5efe2;
   --p5-paper-dim: #b9aeb0;
+  /* Lighting hierarchy: active/primary > secondary > tertiary. */
+  --p5-fg-1: var(--p5-paper);
+  --p5-fg-2: var(--p5-paper-dim);
+  --p5-fg-3: #8a7d82;
   --p5-paper-rgb: 245, 239, 226;
   --p5-ink-rgb: 11, 10, 12;
-  --p5-accent: var(--spice-button, #e60012);
-  --p5-accent-rgb: var(--spice-rgb-button, 230, 0, 18);
+  --p5-accent: var(--spice-button, #e52823);
+  --p5-accent-rgb: var(--spice-rgb-button, 229, 40, 35);
+  /* Accent text stays brighter than the base red: button-active follows hover
+     and album-colour accents. Never use it for text on paper surfaces. */
+  --p5-accent-text: var(--spice-button-active, #ff2b3a);
   --p5-main-rgb: var(--spice-rgb-main, 11, 10, 12);
+  /* Typography contract: display = short decorative headings (>= 18px bold);
+     condensed = labels/meta and compact readouts; body = variable values,
+     durations, counts, tooltips, track titles and all body copy. */
   --p5-font-display: "Anton", Impact, "Arial Black", sans-serif;
   --p5-font-condensed: "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;
   --p5-font-body: "Space Grotesk", "Segoe UI", Arial, sans-serif;
+  /* Motion contract: snap = hover/selection, slash = view wipe, ambient = backgrounds. */
   --p5-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --p5-ease-snap: cubic-bezier(0.2, 0.9, 0.2, 1);
+  --p5-ease-cut: cubic-bezier(0.7, 0, 0.2, 1);
+  --p5-snap: 120ms;
+  --p5-slash: 240ms;
+  --p5-ambient: 42s;
   --p5-panel-alpha: 0.82;
   --p5-bg-dim: 0.5;
   --p5-bg-image: url("p5-bg-shibuya.svg");
-  --p5-cursor-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpolygon points='12,1.5 15,8.2 22.2,9 16.8,13.8 18.4,21 12,17.2 5.6,21 7.2,13.8 1.8,9 9,8.2' fill='%23E60012' stroke='%23F5EFE2' stroke-width='1.8' stroke-linejoin='miter'/%3E%3C/svg%3E");
+  --p5-cursor-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpolygon points='12,1.5 15,8.2 22.2,9 16.8,13.8 18.4,21 12,17.2 5.6,21 7.2,13.8 1.8,9 9,8.2' fill='%23E52823' stroke='%23F5EFE2' stroke-width='1.8' stroke-linejoin='miter'/%3E%3C/svg%3E");
 }
 
 ::selection {
   background: var(--p5-accent);
-  color: var(--p5-ink);
+  color: var(--p5-on-accent);
 }
 
 html {
@@ -66,7 +85,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--p5-accent) !important;
+  outline: 2px solid var(--p5-accent-text) !important;
   outline-offset: 3px !important;
 }
 
@@ -240,7 +259,7 @@ body.p5-bg .main-home-filterChipsSection {
   justify-content: center;
   min-width: 48px;
   padding: 0 10px 0 15px;
-  color: var(--p5-ink);
+  color: var(--p5-on-accent);
   background: var(--p5-accent);
   clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
 }
@@ -251,6 +270,7 @@ body.p5-bg .main-home-filterChipsSection {
   font-weight: 400;
   line-height: 0.9;
   letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
 }
 
 .p5-cal-date small {
@@ -286,7 +306,7 @@ body.p5-bg .main-home-filterChipsSection {
   line-height: 1;
   letter-spacing: 0.1em;
   white-space: nowrap;
-  color: rgba(11, 10, 12, 0.68);
+  color: rgba(11, 10, 12, 0.74);
 }
 
 .p5-cal-moon {
@@ -304,7 +324,7 @@ body.p5-bg .main-home-filterChipsSection {
   font-family: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols", sans-serif;
   font-size: 15px;
   line-height: 1;
-  color: var(--p5-accent);
+  color: var(--p5-red-deep);
 }
 
 .p5-moon-label {
@@ -313,7 +333,7 @@ body.p5-bg .main-home-filterChipsSection {
   line-height: 1;
   letter-spacing: 0.07em;
   white-space: nowrap;
-  color: rgba(11, 10, 12, 0.66);
+  color: rgba(11, 10, 12, 0.78);
 }
 
 body.p5-moon-midnight #p5-calendar {
@@ -345,7 +365,7 @@ body.p5-moon-midnight .p5-moon-glyph {
 
 .Root__globalNav .main-globalNav-navLinkActive,
 .Root__globalNav .main-globalNav-navLinkActive:hover {
-  color: var(--p5-ink) !important;
+  color: var(--p5-on-accent) !important;
   background-color: var(--p5-accent) !important;
   border-color: var(--p5-ink) !important;
   box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.85);
@@ -396,12 +416,17 @@ body.p5-moon-midnight .p5-moon-glyph {
 }
 
 .main-userWidget-box {
+  color: var(--p5-on-accent) !important;
   border: 2px solid var(--p5-ink) !important;
   border-radius: 2px !important;
   background-color: var(--p5-accent) !important;
   box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.85) !important;
   overflow: hidden;
   transition: transform 0.15s var(--p5-ease), box-shadow 0.15s ease, background-color 0.15s ease !important;
+}
+
+.main-userWidget-box * {
+  color: var(--p5-on-accent) !important;
 }
 
 .main-userWidget-box:hover,
@@ -473,8 +498,8 @@ body.p5-moon-midnight .p5-moon-glyph {
 .main-yourLibraryX-listItem:focus-within *,
 .main-rootlist-rootlistItem:hover *,
 .main-rootlist-rootlistItem:focus-within * {
-  color: var(--p5-ink) !important;
-  fill: var(--p5-ink);
+  color: var(--p5-on-accent) !important;
+  fill: var(--p5-on-accent);
   cursor: var(--p5-cursor-star) 4 4, pointer !important;
 }
 
@@ -533,14 +558,49 @@ body.p5-moon-midnight .p5-moon-glyph {
   text-shadow: 4px 4px 0 rgba(0, 0, 0, 0.45);
 }
 
+/* Ransom-note titles (theme.js): one boxed, inverted letter per word.
+   Only short plain-text headings are enhanced; long titles stay untouched. */
+.p5-ransom {
+  display: inline;
+}
+
+.p5-ransom .p5-rw {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.p5-ransom .p5-rl {
+  display: inline-block;
+  line-height: inherit;
+  transform: translateY(var(--p5-rl-y, 0em)) rotate(var(--p5-rl-r, 0deg)) scale(var(--p5-rl-s, 1));
+  transform-origin: 50% 62%;
+}
+
+.p5-ransom .p5-rl-box {
+  margin: 0 0.08em;
+  padding: 0 0.12em;
+  color: var(--p5-ink) !important;
+  -webkit-text-fill-color: var(--p5-ink) !important;
+  background: var(--p5-paper);
+  box-shadow: 0.07em 0.07em 0 var(--p5-accent);
+  text-shadow: none;
+}
+
+.p5-ransom .p5-rl-serif {
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-style: italic !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+}
+
 .main-shelf-header {
   margin-bottom: 4px;
 }
 
 .main-shelf-title::before {
   content: "// ";
-  color: var(--p5-accent);
-  -webkit-text-fill-color: var(--p5-accent);
+  color: var(--p5-accent-text);
+  -webkit-text-fill-color: var(--p5-accent-text);
 }
 
 .main-shelf-seeAll,
@@ -556,7 +616,7 @@ body.p5-moon-midnight .p5-moon-glyph {
 
 .main-shelf-seeAll:hover,
 .main-shelf-showAll:hover {
-  color: var(--p5-accent) !important;
+  color: var(--p5-accent-text) !important;
 }
 
 /* Cards: ink file folders with a clipped top-right corner and paper cut. */
@@ -654,11 +714,11 @@ body.p5-moon-midnight .p5-moon-glyph {
 
 .main-card-cardTitle a:hover,
 .main-card-cardTitleLink:hover {
-  color: var(--p5-accent) !important;
+  color: var(--p5-accent-text) !important;
 }
 
 .main-card-cardMetadata {
-  color: var(--p5-paper-dim) !important;
+  color: var(--p5-fg-2) !important;
   font-family: var(--p5-font-body);
   font-size: 13px;
   line-height: 1.4;
@@ -739,7 +799,7 @@ button.main-playButton-PlayButton:hover,
 
 .main-addButton-button:hover,
 .main-addButton-button.main-addButton-active {
-  color: var(--p5-accent) !important;
+  color: var(--p5-accent-text) !important;
   transform: translateY(-1px);
 }
 
@@ -750,7 +810,7 @@ button.main-playButton-PlayButton:hover,
 }
 
 .main-actionBar-shuffleButton:hover {
-  color: var(--p5-accent) !important;
+  color: var(--p5-accent-text) !important;
 }
 
 /* Filter chips: squared, condensed, red when selected. */
@@ -774,7 +834,7 @@ button.main-playButton-PlayButton:hover,
 [data-encore-id="chip"] > [class*="legacy-chip__inner--selected"],
 [data-encore-id="chip"]:has([class*="legacy-chip__inner--selected"]),
 .main-home-filterChipsSectionActive {
-  color: var(--p5-ink) !important;
+  color: var(--p5-on-accent) !important;
   background: var(--p5-accent) !important;
   border-color: var(--p5-ink) !important;
   box-shadow: 2px 2px 0 var(--p5-paper) !important;
@@ -782,8 +842,8 @@ button.main-playButton-PlayButton:hover,
 
 [data-encore-id="chip"]:is([aria-checked="true"], [aria-selected="true"], [aria-pressed="true"]) *,
 [data-encore-id="chip"] > [class*="legacy-chip__inner--selected"] * {
-  color: var(--p5-ink) !important;
-  fill: var(--p5-ink) !important;
+  color: var(--p5-on-accent) !important;
+  fill: var(--p5-on-accent) !important;
 }
 
 /* Progress & volume bars. */
@@ -825,7 +885,7 @@ button.main-playButton-PlayButton:hover,
   font-weight: 600 !important;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.05em;
-  color: var(--p5-paper-dim) !important;
+  color: var(--p5-fg-2) !important;
 }
 
 .playback-bar {
@@ -853,7 +913,7 @@ button.main-playButton-PlayButton:hover,
   font-weight: 700 !important;
   letter-spacing: 0.13em !important;
   text-transform: uppercase !important;
-  color: var(--p5-paper-dim) !important;
+  color: var(--p5-fg-2) !important;
   background-color: transparent !important;
   border-bottom: 2px solid var(--p5-accent) !important;
   border-radius: 0 !important;
@@ -889,7 +949,7 @@ button.main-playButton-PlayButton:hover,
   line-height: 1.35 !important;
   letter-spacing: 0 !important;
   text-transform: none !important;
-  color: var(--p5-paper-dim) !important;
+  color: var(--p5-fg-2) !important;
 }
 
 .main-trackList-rowSectionIndex,
@@ -899,7 +959,12 @@ button.main-playButton-PlayButton:hover,
   font-weight: 600 !important;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.04em;
-  color: var(--p5-paper-dim) !important;
+  color: var(--p5-fg-2) !important;
+}
+
+/* Row numbers are tertiary information: dimmer than durations (5.02:1). */
+.main-trackList-rowSectionIndex {
+  color: var(--p5-fg-3) !important;
 }
 
 .main-trackList-rowImage {
@@ -914,11 +979,13 @@ button.main-playButton-PlayButton:hover,
   box-shadow: inset 4px 0 0 var(--p5-accent) !important;
 }
 
+/* The active row keeps paper text (15:1 on the tinted ground); the crimson
+   spine and a brighter playing icon carry the accent instead of red text. */
 .main-trackList-trackListRow.main-trackList-active .main-trackList-rowMainContentTitle,
 .main-trackList-trackListRow[aria-selected="true"] .main-trackList-rowMainContentTitle,
 .main-trackList-trackListRow.main-trackList-active .main-trackList-rowMainContentTitle *,
 .main-trackList-trackListRow[aria-selected="true"] .main-trackList-rowMainContentTitle * {
-  color: var(--p5-accent) !important;
+  color: var(--p5-paper) !important;
 }
 
 /* Hover: paper highlight with ink text and a crimson spine. */
@@ -943,7 +1010,7 @@ button.main-playButton-PlayButton:hover,
 }
 
 .main-trackList-playingIcon {
-  color: var(--p5-accent) !important;
+  color: var(--p5-accent-text) !important;
 }
 
 /* ==========================================================================
@@ -996,7 +1063,7 @@ button.main-playButton-PlayButton:hover,
 
 .main-entityHeader-creatorButton:hover,
 .main-entityHeader-creatorWrapper a:hover {
-  color: var(--p5-accent) !important;
+  color: var(--p5-accent-text) !important;
 }
 
 .main-home-filterChipsContainer {
@@ -1211,7 +1278,7 @@ button.main-playButton-PlayButton:hover,
 .main-nowPlayingWidget-nowPlaying .main-trackInfo-artists,
 .main-nowPlayingWidget-nowPlaying .main-trackInfo-artists a,
 .main-nowPlayingWidget-nowPlaying .main-trackInfo-artists a * {
-  color: var(--p5-paper-dim) !important;
+  color: var(--p5-fg-2) !important;
   font-family: var(--p5-font-condensed) !important;
   font-size: 13px !important;
   font-weight: 600 !important;
@@ -1224,7 +1291,7 @@ button.main-playButton-PlayButton:hover,
 .main-nowPlayingWidget-nowPlaying .main-trackInfo-artists a:hover *,
 .main-nowPlayingWidget-trackInfo .main-trackInfo-artists a:hover,
 .main-nowPlayingWidget-trackInfo .main-trackInfo-artists a:hover * {
-  color: var(--p5-accent) !important;
+  color: var(--p5-accent-text) !important;
 }
 
 /* Typewriter reveal applied on song change. */
@@ -1236,14 +1303,14 @@ button.main-playButton-PlayButton:hover,
 .main-nowPlayingBar-center button,
 .main-nowPlayingBar-right button,
 .main-nowPlayingBar-extraControls button {
-  color: var(--p5-paper-dim) !important;
-  transition: color 0.15s ease, transform 0.15s var(--p5-ease);
+  color: var(--p5-fg-2) !important;
+  transition: color var(--p5-snap) ease, transform 0.15s var(--p5-ease);
 }
 
 .main-nowPlayingBar-center button:hover,
 .main-nowPlayingBar-right button:hover,
 .main-nowPlayingBar-extraControls button:hover {
-  color: var(--p5-paper) !important;
+  color: var(--p5-fg-1) !important;
 }
 
 .main-nowPlayingBar-center .main-playButton-PlayButton button,
@@ -1288,12 +1355,13 @@ button.main-playButton-PlayButton:hover,
 #context-menu ul,
 .main-userWidget-dropDownMenu {
   padding: 4px !important;
-  color: var(--p5-paper) !important;
+  color: var(--p5-fg-1) !important;
   font-family: var(--p5-font-condensed) !important;
   background-color: #121014 !important;
   border: 2px solid var(--p5-accent) !important;
   border-radius: 0 !important;
   box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.9) !important;
+  animation: none !important; /* Menus appear instantly: no entrance delay. */
 }
 
 .main-contextMenu-menuItemButton,
@@ -1306,7 +1374,7 @@ button.main-playButton-PlayButton:hover,
   font-size: 15px !important;
   font-weight: 600 !important;
   letter-spacing: 0.035em !important;
-  transition: background-color 0.12s ease, color 0.12s ease, box-shadow 0.12s ease;
+  transition: background-color var(--p5-snap) var(--p5-ease-snap), color var(--p5-snap) var(--p5-ease-snap), box-shadow var(--p5-snap) var(--p5-ease-snap);
 }
 
 .main-contextMenu-menuItemButton:hover,
@@ -1415,7 +1483,7 @@ button.main-playButton-PlayButton:hover,
   display: inline-block;
   margin-bottom: 8px;
   padding: 4px 9px;
-  color: var(--p5-ink);
+  color: var(--p5-on-accent);
   background: var(--p5-accent);
   font-family: var(--p5-font-condensed);
   font-size: 12px;
@@ -1443,7 +1511,7 @@ button.main-playButton-PlayButton:hover,
 
 .p5-news-date {
   margin: 0 0 12px;
-  color: rgba(11, 10, 12, 0.62);
+  color: rgba(11, 10, 12, 0.74);
   font-family: var(--p5-font-condensed);
   font-size: 13px;
   font-weight: 700;
@@ -1487,7 +1555,7 @@ button.main-playButton-PlayButton:hover,
 }
 
 .p5-news-foot > span {
-  color: var(--p5-accent);
+  color: var(--p5-red-deep);
   font-family: var(--p5-font-display);
   font-size: 18px;
   font-style: italic;
@@ -1519,15 +1587,72 @@ button.main-playButton-PlayButton:hover,
   transform: skewX(-8deg) translate(-2px, -2px);
 }
 
-/* Keyboard focus should not get lost against the dialog footer. */
+/* Keyboard focus on paper: deep crimson keeps the ring visible (6.49:1). */
 .p5-news-close:focus-visible {
-  outline: 2px solid var(--p5-accent) !important;
+  outline: 2px solid var(--p5-red-deep) !important;
   outline-offset: 3px !important;
 }
 
 /* ==========================================================================
-   12. Song-change banner & full-moon easter egg
+   12. Song-change banner, guide-line slash & full-moon easter egg
    ========================================================================== */
+
+/* White guide-line slash (theme.js): sweeps once per view change.
+   Fast, transform/opacity only, never interactive. */
+#p5-guide-line {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 2147482000;
+  width: 150vmax;
+  height: 2px;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+  background: var(--p5-paper);
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(-22deg) translateX(-120vmax);
+  will-change: transform, opacity;
+}
+
+#p5-guide-line::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 8%;
+  right: 16%;
+  height: 1px;
+  background: var(--p5-paper);
+  opacity: 0.55;
+}
+
+#p5-guide-line::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  right: 14%;
+  width: 170px;
+  height: 16px;
+  background: var(--p5-accent);
+  clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+}
+
+#p5-guide-line.p5-cut {
+  animation: p5-slash var(--p5-slash) var(--p5-ease-cut) both;
+}
+
+@keyframes p5-slash {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-22deg) translateX(-120vmax);
+  }
+  14% { opacity: 1; }
+  82% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-22deg) translateX(120vmax);
+  }
+}
 
 #p5-transition {
   position: fixed;
@@ -1571,7 +1696,7 @@ button.main-playButton-PlayButton:hover,
   display: inline-block;
   margin-bottom: 12px;
   padding: 7px 34px 7px 24px;
-  color: var(--p5-ink);
+  color: var(--p5-on-accent);
   background: var(--p5-accent);
   clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 100%, 0 100%);
   font-family: var(--p5-font-display);
@@ -1592,7 +1717,7 @@ button.main-playButton-PlayButton:hover,
 }
 
 .p5-tr-label {
-  color: var(--p5-accent);
+  color: var(--p5-accent-text);
   font-family: var(--p5-font-condensed);
   font-size: 12px;
   font-weight: 800;
@@ -1649,7 +1774,7 @@ body.p5-moon-midnight #p5-easter {
 .p5-easter-star {
   width: min(76vh, 76vw);
   height: min(76vh, 76vw);
-  animation: p5-moon-spin 42s linear infinite;
+  animation: p5-moon-spin var(--p5-ambient) linear infinite;
 }
 
 .p5-easter-star svg {
@@ -1860,12 +1985,97 @@ body:not(.p5-angular) .main-nowPlayingBar-container::after {
 }
 
 /* ==========================================================================
+   Comfort mode (Profile menu > Persona 5 > Comfort mode)
+   A calmer Royal-style reading mode: no tilts, no banner, no typewriter,
+   and brighter secondary text. The red/ink/paper palette is unchanged.
+   ========================================================================== */
+
+body.p5-comfort {
+  --p5-paper-dim: #d9d0cc; /* secondary text rises from 9.2:1 to 13:1 */
+  --p5-fg-2: #d9d0cc;
+}
+
+/* Decorative tilts, slides and cover-art rotation are removed on hover. */
+body.p5-comfort #p5-calendar:hover,
+body.p5-comfort #p5-calendar:focus-visible,
+body.p5-comfort #p5-nameplate,
+body.p5-comfort #p5-nameplate .p5-np-text,
+body.p5-comfort .p5-news-kicker,
+body.p5-comfort .p5-easter-word,
+body.p5-comfort .p5-news-close,
+body.p5-comfort .p5-news-close:hover,
+body.p5-comfort .p5-news-close:focus-visible,
+body.p5-comfort .main-nowPlayingWidget-coverArtContainer,
+body.p5-comfort .main-coverSlotCollapsed-container,
+body.p5-comfort .main-nowPlayingWidget-coverArtContainer:hover,
+body.p5-comfort .main-coverSlotCollapsed-container:hover,
+body.p5-comfort .main-card-card:hover,
+body.p5-comfort .main-card-card:focus-within,
+body.p5-comfort .main-card-cardContainer:hover .main-card-card,
+body.p5-comfort .main-card-cardContainer:focus-within .main-card-card,
+body.p5-comfort .main-card-PlayButtonContainer,
+body.p5-comfort .main-card-cardContainer:hover .main-card-PlayButtonContainer,
+body.p5-comfort .main-card-cardContainer:focus-within .main-card-PlayButtonContainer,
+body.p5-comfort .main-playButton-PlayButton button:hover,
+body.p5-comfort button.main-playButton-PlayButton:hover,
+body.p5-comfort [data-testid="play-button"]:hover,
+body.p5-comfort .main-nowPlayingBar-center .main-playButton-PlayButton button:hover,
+body.p5-comfort .main-nowPlayingBar-center button.main-playButton-PlayButton:hover,
+body.p5-comfort .main-nowPlayingBar-center [data-testid="control-button-playpause"]:hover,
+body.p5-comfort .main-userWidget-box:hover,
+body.p5-comfort .main-userWidget-box:focus-visible,
+body.p5-comfort .main-actionBar-ActionBarPlayButtonContainer:hover,
+body.p5-comfort .main-trackList-trackListRow:hover,
+body.p5-comfort .main-trackList-trackListRow:focus-within,
+body.p5-comfort .main-yourLibraryX-listItem:hover,
+body.p5-comfort .main-yourLibraryX-listItem:focus-within,
+body.p5-comfort .main-rootlist-rootlistItem:hover,
+body.p5-comfort .main-rootlist-rootlistItem:focus-within,
+body.p5-comfort [data-encore-id="chip"]:hover {
+  transform: none !important;
+}
+
+/* Upright headings without long shadows. */
+body.p5-comfort :is(
+  .Root__main-view h1,
+  .main-entityHeader-title,
+  .main-entityHeader-title h1,
+  .main-entityHeader-titleInner,
+  .main-shelf-title,
+  .Root__main-view .encore-text-title-large,
+  .Root__main-view .encore-text-headline-large,
+  .Root__main-view .encore-text-headline-medium,
+  .Root__right-sidebar .encore-text-title-large,
+  .main-nowPlayingView-headerText,
+  .main-nowPlayingView-sectionHeader,
+  .main-yourLibraryX-header h1,
+  .p5-easter-word,
+  #p5-whats-new .p5-news-head h2
+) {
+  font-style: normal !important;
+  text-shadow: none !important;
+}
+
+body.p5-comfort .p5-typing,
+body.p5-comfort #p5-nameplate .p5-np-text.p5-pop,
+body.p5-comfort .p5-moon-glyph,
+body.p5-comfort .p5-easter-star {
+  animation: none !important;
+}
+
+body.p5-comfort #p5-transition,
+body.p5-comfort #p5-guide-line {
+  display: none !important;
+}
+
+/* ==========================================================================
    Reduced motion
    ========================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
   #p5-calendar,
   #p5-calendar:hover,
+  #p5-guide-line,
   .main-card-card,
   .main-cardImage-image,
   .main-playButton-PlayButton button,
@@ -1923,8 +2133,16 @@ body:not(.p5-angular) .main-nowPlayingBar-container::after {
     animation: none !important;
   }
 
+  .p5-ransom .p5-rl {
+    transform: none !important;
+  }
+
   #p5-transition.p5-show {
     animation: none !important;
     visibility: hidden;
+  }
+
+  #p5-guide-line.p5-cut {
+    display: none !important;
   }
 }

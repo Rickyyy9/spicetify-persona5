@@ -4,13 +4,13 @@
       <stop offset="0" stop-color="#0B080C"/>
       <stop offset="0.32" stop-color="#36070E"/>
       <stop offset="0.56" stop-color="#A80017"/>
-      <stop offset="0.72" stop-color="#E60012"/>
+      <stop offset="0.72" stop-color="#E52823"/>
       <stop offset="1" stop-color="#190509"/>
     </linearGradient>
     <radialGradient id="skyGlow" cx="0.72" cy="0.3" r="0.62">
       <stop offset="0" stop-color="#FF4250" stop-opacity="0.55"/>
-      <stop offset="0.55" stop-color="#E60012" stop-opacity="0.18"/>
-      <stop offset="1" stop-color="#E60012" stop-opacity="0"/>
+      <stop offset="0.55" stop-color="#E52823" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#E52823" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#000000" stop-opacity="0"/>
@@ -21,7 +21,7 @@
       <circle cx="9" cy="9" r="3.2" fill="#0A090B" opacity="0.55"/>
     </pattern>
     <pattern id="dotsRed" width="16" height="16" patternUnits="userSpaceOnUse">
-      <circle cx="8" cy="8" r="2.7" fill="#E60012" opacity="0.55"/>
+      <circle cx="8" cy="8" r="2.7" fill="#E52823" opacity="0.55"/>
     </pattern>
     <pattern id="dotsInk" width="20" height="20" patternUnits="userSpaceOnUse">
       <rect width="20" height="20" fill="#0A090B"/>
@@ -31,11 +31,11 @@
       <rect width="26" height="34" fill="#09080A"/>
       <rect x="5" y="7" width="7" height="12" fill="#FF2B3A" opacity="0.62"/>
       <rect x="17" y="7" width="4" height="12" fill="#F6F0E3" opacity="0.22"/>
-      <rect x="5" y="25" width="7" height="4" fill="#E60012" opacity="0.45"/>
+      <rect x="5" y="25" width="7" height="4" fill="#E52823" opacity="0.45"/>
     </pattern>
     <pattern id="bldgDim" width="30" height="38" patternUnits="userSpaceOnUse">
       <rect width="30" height="38" fill="#09080A"/>
-      <rect x="6" y="8" width="6" height="11" fill="#E60012" opacity="0.32"/>
+      <rect x="6" y="8" width="6" height="11" fill="#E52823" opacity="0.32"/>
       <rect x="19" y="8" width="4" height="11" fill="#F6F0E3" opacity="0.14"/>
     </pattern>
     <pattern id="stripes" width="30" height="30" patternUnits="userSpaceOnUse">
@@ -55,7 +55,7 @@
   <!-- red halftone sweeps -->
   <path d="M0 0h620L260 1000H0Z" fill="#0A090B" opacity="0.62"/>
   <path d="M0 0h620L260 1000H0Z" fill="url(#dotsPaper)" opacity="0.2"/>
-  <path d="M0 160 1600 0v128L0 300Z" fill="#E60012" opacity="0.92"/>
+  <path d="M0 160 1600 0v128L0 300Z" fill="#E52823" opacity="0.92"/>
   <path d="M0 300 1600 128v14L0 318Z" fill="#F6F0E3" opacity="0.9"/>
   <path d="M0 328 1600 148v6L0 338Z" fill="#0A090B" opacity="0.9"/>
 
@@ -63,14 +63,14 @@
   <circle cx="1170" cy="330" r="286" fill="#F6F0E3"/>
   <g clip-path="url(#sunClip)">
     <rect x="860" y="30" width="640" height="620" fill="url(#dotsRed)" opacity="0.85"/>
-    <path d="M860 520 1500 140v90L900 610Z" fill="#E60012" opacity="0.8"/>
+    <path d="M860 520 1500 140v90L900 610Z" fill="#E52823" opacity="0.8"/>
   </g>
   <circle cx="1170" cy="330" r="286" fill="none" stroke="#0A090B" stroke-width="12"/>
   <circle cx="1170" cy="330" r="252" fill="none" stroke="#0A090B" stroke-width="3" stroke-dasharray="18 16" opacity="0.6"/>
 
   <!-- giant phantom star -->
   <g transform="translate(376 368) rotate(-12)">
-    <polygon points="0,-238 53.4,-73.4 226.3,-73.5 86.4,28 139.8,192.5 0,90.8 -139.8,192.5 -86.4,28 -226.3,-73.5 -53.4,-73.4" fill="#E60012" stroke="#0A090B" stroke-width="16" stroke-linejoin="miter"/>
+    <polygon points="0,-238 53.4,-73.4 226.3,-73.5 86.4,28 139.8,192.5 0,90.8 -139.8,192.5 -86.4,28 -226.3,-73.5 -53.4,-73.4" fill="#E52823" stroke="#0A090B" stroke-width="16" stroke-linejoin="miter"/>
     <polygon points="0,-238 53.4,-73.4 226.3,-73.5 86.4,28 139.8,192.5 0,90.8 -139.8,192.5 -86.4,28 -226.3,-73.5 -53.4,-73.4" fill="none" stroke="#F6F0E3" stroke-width="6" stroke-linejoin="miter"/>
     <polygon points="0,-126 28.3,-38.9 119.9,-39 46.2,14.5 74.2,102.1 0,48.2 -74.2,102.1 -46.2,14.5 -119.9,-39 -28.3,-38.9" fill="#0A090B"/>
     <circle r="18" fill="#F6F0E3"/>
@@ -135,7 +135,7 @@
   </g>
   <g font-family="Impact, 'Arial Black', sans-serif" font-size="34" letter-spacing="2" fill="#F6F0E3">
     <text x="192" y="686" transform="rotate(-8 182 654)">PHANTOM</text>
-    <text x="1012" y="511" transform="rotate(5 1000 470)" fill="#E60012">TAKE IT</text>
+    <text x="1012" y="511" transform="rotate(5 1000 470)" fill="#E52823">TAKE IT</text>
   </g>
 
   <!-- street slash and crosswalk -->
@@ -146,12 +146,12 @@
     <polygon points="288,1000 320,876 356,876 344,1000"/>
     <polygon points="420,1000 444,892 480,892 476,1000"/>
   </g>
-  <path d="M0 824 640 1000" stroke="#E60012" stroke-width="14"/>
+  <path d="M0 824 640 1000" stroke="#E52823" stroke-width="14"/>
   <path d="M0 812 660 994" stroke="#F6F0E3" stroke-width="4"/>
 
   <!-- headline ribbon -->
   <g transform="translate(870 906) rotate(-7)">
-    <rect x="-770" y="-92" width="1680" height="170" fill="#E60012"/>
+    <rect x="-770" y="-92" width="1680" height="170" fill="#E52823"/>
     <rect x="-770" y="-92" width="1680" height="170" fill="url(#dotsPaper)" opacity="0.16"/>
     <rect x="-770" y="-92" width="1680" height="10" fill="#0A090B"/>
     <rect x="-770" y="68" width="1680" height="10" fill="#0A090B"/>

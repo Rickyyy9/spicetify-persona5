@@ -346,3 +346,17 @@ Wong, A. (2017, 13 November). Atlus reveals the design secrets behind Persona 5'
 ## 11. Pengungkapan penggunaan AI
 
 Dokumen riset ini disusun oleh agen AI (DeepSeek V4.1 Flash melalui OpenCode) dengan bantuan pencarian web, pengambilan halaman, arsip Wayback, dan ekstraksi PDF. Semua sumber yang dikutip berasal dari materi publik yang dapat diakses pada 24 Desember 2026; tidak ada wawancara atau pengujian langsung terhadap gim. Ringkasan, sintesis, perhitungan rasio kontras, dan rekomendasi merupakan interpretasi AI atas sumber-sumber tersebut. Klaim yang ditandai [T1]/[T2] diverifikasi dari teks sumber; klaim yang hanya tersedia sebagai cuplikan ditandai di §3 dan §9. Pembaca yang membutuhkan kepastian untuk klaim desain resmi sebaiknya memeriksa sendiri tautan sumber primer.
+
+---
+
+## 12. Catatan status implementasi (pascariset)
+
+**Ditambahkan 24 Desember 2026.** Bagian 1–11 di atas dipertahankan sebagai potret riset dan audit sebelum implementasi; angka serta temuan lama (misalnya `#E60012` di §4.2 dan §6) sengaja tidak ditulis ulang. Perubahan berikut diterapkan pada tema versi `1.2.0`:
+
+- **P0 — palet dan kontras.** Crimson dasar diselaraskan ke `#E52823` (Style Guide 2016) di `color.ini`, `PALETTE`/`hexToRgb` pada `theme.js`, token `user.css`, ketiga SVG wallpaper, dan kursor bintang. Teks aksen kecil di permukaan gelap memakai `#FF2B3A` (atau `button-active` yang diterangkan saat Album colors aktif), teks kecil di atas blok crimson memakai hitam `#000000` (4,66:1), teks merah di atas kertas memakai `--p5-red-deep: #A81A18` (6,49:1), dan judul lagu aktif tetap berwarna kertas dengan tulang crimson serta ikon pemutar merah terang. Tanggal/kicker dialog dan label sekunder dicerahkan; kontrak tipografi, token hierarki (`--p5-fg-1/2/3`), token gerak (`--p5-snap`, `--p5-slash`, `--p5-ambient`), dan menu konteks tanpa animasi masuk ditambahkan.
+- **P1 — judul surat tebusan.** Judul rak/halaman pendek (maksimal empat kata dan 28 karakter, teks polos tanpa anak elemen) mendapat satu huruf terbalik dalam kotak per kata, kemiringan potongan kertas deterministik, dan campuran huruf serif; teks asli tetap tersedia lewat `aria-label`, sedangkan judul panjang, nomor versi, dan judul dengan elemen interaktif dilewati. Pengamat mutasi memproses ulang judul baru dan mendeteksi penanda basi bila React mengganti isi judul.
+- **P1 — garis pemandu putih.** Satu elemen `#p5-guide-line` (hanya `transform`/`opacity`, 240 ms, `pointer-events: none`) melintas saat navigasi (`Spicetify.Platform.History`, `hashchange`, `popstate`), ganti wallpaper, banner lagu, dan dialog What's new.
+- **P2-1 — Comfort mode.** Sakelar menu tersimpan di `persona5:comfort` (`body.p5-comfort`): mengembalikan judul polos, mematikan banner, efek ketik, garis pemandu, dan hiasan miring, serta mencerahkan teks sekunder (`#d9d0cc`, sekitar 13:1). Palet utama tidak berubah.
+- **Pemolesan kecil.** Preferensi `prefers-reduced-motion` dipantau langsung lewat `matchMedia`, teks kalender dan catatan rilis mengikuti bahasa antarmuka (`en`/`id`), versi naik ke `1.2.0`, dan README Inggris/Indonesia diperbarui.
+
+Validasi dilakukan dengan harness DOM tiruan di Chromium headless dan pratinjau mock, **bukan** aplikasi Spotify sungguhan; perilaku terhadap markup Spotify nyata dan pembaruan di masa depan masih belum terverifikasi.
