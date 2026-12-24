@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <pattern id="dotsRed" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="9" cy="9" r="3" fill="#E60012" opacity="0.36"/>
+    </pattern>
+    <pattern id="dotsPaper" width="17" height="17" patternUnits="userSpaceOnUse">
+      <circle cx="8.5" cy="8.5" r="2.8" fill="#F6F0E3" opacity="0.38"/>
+    </pattern>
+    <pattern id="dotsInk" width="19" height="19" patternUnits="userSpaceOnUse">
+      <circle cx="9.5" cy="9.5" r="2.6" fill="#0A090B" opacity="0.42"/>
+    </pattern>
+    <pattern id="stripes" width="34" height="34" patternUnits="userSpaceOnUse">
+      <rect width="34" height="34" fill="#0A090B"/>
+      <path d="M-8 10 10 -8M0 34 34 0M24 42 42 24" stroke="#F6F0E3" stroke-width="8"/>
+    </pattern>
+    <pattern id="bldg" width="28" height="36" patternUnits="userSpaceOnUse">
+      <rect width="28" height="36" fill="#0A090B"/>
+      <rect x="5" y="7" width="8" height="13" fill="#F6F0E3" opacity="0.8"/>
+      <rect x="19" y="7" width="4" height="13" fill="#E60012" opacity="0.85"/>
+      <rect x="5" y="25" width="8" height="4" fill="#E60012" opacity="0.65"/>
+    </pattern>
+    <clipPath id="redBand">
+      <polygon points="520,0 1260,0 990,1000 250,1000"/>
+    </clipPath>
+    <clipPath id="blackPanel">
+      <polygon points="0,0 560,0 300,1000 0,1000"/>
+    </clipPath>
+    <path id="star" d="M0 -12 3.5 -3.7 12 -3.7 5.2 2 7.4 10.2 0 5.4 -7.4 10.2 -5.4 2 -12 -3.7 -3.5 -3.7Z"/>
+  </defs>
+
+  <!-- paper base -->
+  <rect width="1600" height="1000" fill="#F1E8D8"/>
+  <rect width="1600" height="1000" fill="url(#dotsRed)" opacity="0.75"/>
+
+  <!-- red diagonal band -->
+  <polygon points="520,0 1260,0 990,1000 250,1000" fill="#E60012"/>
+  <g clip-path="url(#redBand)">
+    <rect x="200" y="0" width="1100" height="1000" fill="url(#dotsPaper)" opacity="0.82"/>
+    <path d="M260 850 1260 180v100L320 1000Z" fill="#0A090B" opacity="0.16"/>
+  </g>
+
+  <!-- right paper poster area: sun + skyline -->
+  <g>
+    <circle cx="1360" cy="280" r="188" fill="#E60012"/>
+    <circle cx="1360" cy="280" r="188" fill="url(#dotsInk)" opacity="0.7"/>
+    <circle cx="1360" cy="280" r="206" fill="none" stroke="#0A090B" stroke-width="10"/>
+    <circle cx="1360" cy="280" r="230" fill="none" stroke="#E60012" stroke-width="4" stroke-dasharray="16 14"/>
+    <g>
+      <rect x="1090" y="700" width="110" height="300" fill="url(#bldg)"/>
+      <polygon points="1200,1000 1200,560 1246,560 1246,500 1298,500 1298,610 1348,610 1348,1000" fill="url(#bldg)"/>
+      <rect x="1348" y="672" width="102" height="328" fill="url(#bldg)"/>
+      <polygon points="1450,1000 1450,536 1500,536 1500,472 1552,472 1552,590 1600,590 1600,1000" fill="url(#bldg)"/>
+    </g>
+    <path d="M1270 500V386M1270 420l36-24M1512 472V350M1512 388l40-24" stroke="#0A090B" stroke-width="8" fill="none"/>
+  </g>
+
+  <!-- left black panel with giant star -->
+  <g clip-path="url(#blackPanel)">
+    <rect x="0" y="0" width="600" height="1000" fill="#0A090B"/>
+    <rect x="0" y="0" width="600" height="1000" fill="url(#dotsPaper)" opacity="0.45"/>
+    <path d="M-40 710 600 380v70L-40 800Z" fill="#E60012"/>
+    <g transform="translate(246 360) rotate(-14)">
+      <polygon points="0,-236 71,-73 246,-72 105,34 167,196 0,100 -167,196 -105,34 -246,-72 -71,-73" fill="#F6F0E3" stroke="#E60012" stroke-width="16" stroke-linejoin="miter"/>
+      <polygon points="0,-122 37,-38 128,-37 54,19 86,101 0,52 -86,101 -54,19 -128,-37 -37,-38" fill="#E60012"/>
+      <circle r="20" fill="#0A090B"/>
+    </g>
+    <g fill="#F6F0E3">
+      <use href="#star" transform="translate(430 148) scale(1.8) rotate(16)"/>
+      <use href="#star" transform="translate(112 672) scale(2.2) rotate(-12)"/>
+      <use href="#star" transform="translate(488 704) scale(1.1) rotate(20)"/>
+    </g>
+    <text x="74" y="884" font-family="Impact, 'Arial Black', sans-serif" font-size="72" font-style="italic" fill="#F6F0E3" letter-spacing="2">PHANTOM</text>
+    <text x="74" y="952" font-family="Impact, 'Arial Black', sans-serif" font-size="40" font-style="italic" fill="#E60012" letter-spacing="8">THIEVES</text>
+  </g>
+  <path d="M560 0 300 1000" stroke="#F6F0E3" stroke-width="14"/>
+  <path d="M578 0 318 1000" stroke="#0A090B" stroke-width="8"/>
+
+  <!-- center headline on red band -->
+  <g transform="translate(790 430) rotate(-11)">
+    <g font-family="Impact, 'Arial Black', sans-serif" font-style="italic" text-anchor="middle" fill="#F6F0E3" stroke="#0A090B" stroke-width="12" paint-order="stroke" letter-spacing="3">
+      <text x="0" y="-30" font-size="166">TAKE YOUR</text>
+      <text x="0" y="128" font-size="194" fill="#0A090B" stroke="#F6F0E3" stroke-width="10">HEART</text>
+    </g>
+  </g>
+
+  <!-- diagonal stripe ribbons across -->
+  <g transform="rotate(-8 800 720)">
+    <rect x="-120" y="640" width="1840" height="64" fill="url(#stripes)"/>
+    <rect x="-120" y="628" width="1840" height="10" fill="#F6F0E3"/>
+    <rect x="-120" y="706" width="1840" height="10" fill="#0A090B"/>
+  </g>
+  <g transform="rotate(-8 800 160)">
+    <rect x="-120" y="144" width="1840" height="38" fill="#0A090B"/>
+    <rect x="-120" y="144" width="1840" height="10" fill="#F6F0E3" opacity="0.9"/>
+  </g>
+
+  <!-- loose stars and comic sparkles -->
+  <g fill="#0A090B">
+    <use href="#star" transform="translate(744 170) scale(2.4) rotate(-8)"/>
+    <use href="#star" transform="translate(920 742) scale(1.5) rotate(12)"/>
+    <use href="#star" transform="translate(612 860) scale(1.05) rotate(-20)"/>
+    <use href="#star" transform="translate(1020 920) scale(1.9) rotate(8)"/>
+  </g>
+  <g fill="#F6F0E3">
+    <use href="#star" transform="translate(1068 160) scale(1.8) rotate(14)"/>
+    <use href="#star" transform="translate(686 590) scale(1.15) rotate(-16)"/>
+    <use href="#star" transform="translate(1008 836) scale(1.1) rotate(22)" fill="#E60012"/>
+  </g>
+
+  <!-- corner stamp -->
+  <g transform="translate(1338 826) rotate(-7)">
+    <rect x="-116" y="-46" width="270" height="74" fill="#0A090B"/>
+    <rect x="-116" y="-46" width="270" height="74" fill="none" stroke="#F6F0E3" stroke-width="4"/>
+    <text x="16" y="8" text-anchor="middle" font-family="Impact, 'Arial Black', sans-serif" font-size="46" fill="#F6F0E3" letter-spacing="3">CALLING CARD</text>
+  </g>
+
+  <!-- edge frames -->
+  <rect x="18" y="18" width="1564" height="964" fill="none" stroke="#0A090B" stroke-width="6"/>
+  <path d="M1600 0v180L1420 0Z" fill="url(#stripes)"/>
+  <path d="M1600 180 1420 0h44l136 136Z" fill="#F6F0E3"/>
+</svg>

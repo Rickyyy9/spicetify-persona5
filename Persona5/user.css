@@ -1,0 +1,1930 @@
+/* ==========================================================================
+   Persona 5 — Spicetify theme
+   Original implementation inspired in spirit by mfayaadh/spicetify-persona.
+   No code or assets from that project are copied; see README.md.
+
+   Contents
+   01. Tokens, fonts & base
+   02. Wallpapers & panel layout
+   03. Phantom calendar (theme.js)
+   04. Global nav, search & top bar
+   05. Sidebar / Your Library
+   06. Headings, shelves & cards
+   07. Buttons, chips & progress bars
+   08. Track list
+   09. Entity header, home & now playing view
+   10. Player bar (nameplate, calling card art, typewriter title)
+   11. Menus, notifications & What's new dialog
+   12. Song-change banner & full-moon easter egg
+   13. Angular-frame toggle & reduced motion
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,600;1,700;1,800&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
+/* ==========================================================================
+   01. Tokens, fonts & base
+   ========================================================================== */
+
+:root {
+  --p5-red: #e60012;
+  --p5-red-hot: #ff2b3a;
+  --p5-red-deep: #9e0010;
+  --p5-ink: #0b0a0c;
+  --p5-ink-2: #151216;
+  --p5-ink-3: #1e181d;
+  --p5-paper: #f5efe2;
+  --p5-paper-dim: #b9aeb0;
+  --p5-paper-rgb: 245, 239, 226;
+  --p5-ink-rgb: 11, 10, 12;
+  --p5-accent: var(--spice-button, #e60012);
+  --p5-accent-rgb: var(--spice-rgb-button, 230, 0, 18);
+  --p5-main-rgb: var(--spice-rgb-main, 11, 10, 12);
+  --p5-font-display: "Anton", Impact, "Arial Black", sans-serif;
+  --p5-font-condensed: "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;
+  --p5-font-body: "Space Grotesk", "Segoe UI", Arial, sans-serif;
+  --p5-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --p5-panel-alpha: 0.82;
+  --p5-bg-dim: 0.5;
+  --p5-bg-image: url("p5-bg-shibuya.svg");
+  --p5-cursor-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpolygon points='12,1.5 15,8.2 22.2,9 16.8,13.8 18.4,21 12,17.2 5.6,21 7.2,13.8 1.8,9 9,8.2' fill='%23E60012' stroke='%23F5EFE2' stroke-width='1.8' stroke-linejoin='miter'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: var(--p5-accent);
+  color: var(--p5-ink);
+}
+
+html {
+  accent-color: var(--p5-accent);
+}
+
+body {
+  font-family: var(--p5-font-body);
+  color: var(--p5-paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+:focus-visible {
+  outline: 2px solid var(--p5-accent) !important;
+  outline-offset: 3px !important;
+}
+
+/* Scrollbars: thin ink rails with a crimson thumb. */
+* {
+  scrollbar-color: var(--p5-accent) rgba(var(--p5-paper-rgb), 0.08);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(var(--p5-paper-rgb), 0.06);
+  border-left: 1px solid rgba(var(--p5-paper-rgb), 0.08);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--p5-accent);
+  border: 2px solid var(--p5-ink);
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--spice-button-active, #ff2b3a);
+}
+
+input,
+textarea,
+select {
+  font-family: var(--p5-font-body);
+}
+
+/* ==========================================================================
+   02. Wallpapers & panel layout
+   ========================================================================== */
+
+body.p5-wall-shibuya {
+  --p5-bg-image: url("p5-bg-shibuya.svg");
+  --p5-bg-dim: 0.5;
+  --p5-panel-alpha: 0.8;
+}
+
+body.p5-wall-velvet {
+  --p5-bg-image: url("p5-bg-velvet.svg");
+  --p5-bg-dim: 0.26;
+  --p5-panel-alpha: 0.72;
+}
+
+body.p5-wall-heist {
+  --p5-bg-image: url("p5-bg-heist.svg");
+  --p5-bg-dim: 0.56;
+  --p5-panel-alpha: 0.86;
+}
+
+.Root__top-container {
+  background-color: #070608 !important;
+  background-image: radial-gradient(rgba(var(--p5-paper-rgb), 0.07) 1px, transparent 1.4px) !important;
+  background-size: 15px 15px !important;
+}
+
+/* Panels become square "file folders" instead of rounded Spotify cards. */
+.Root__nav-bar,
+.Root__main-view,
+.Root__right-sidebar {
+  border-radius: 0 !important;
+  box-shadow: inset 0 0 0 1px rgba(var(--p5-paper-rgb), 0.09);
+}
+
+.Root__nav-bar {
+  background-color: var(--spice-sidebar, #080708) !important;
+}
+
+.Root__main-view,
+.Root__right-sidebar {
+  background-color: var(--spice-main, #0b0a0c) !important;
+}
+
+.Root__globalNav,
+.Root__now-playing-bar {
+  background-color: transparent !important;
+}
+
+.Root__main-view {
+  overflow: hidden;
+}
+
+/* Wallpaper sits on the top container and glows through the panels. */
+body.p5-bg .Root__top-container {
+  background-color: #070608 !important;
+  background-image:
+    linear-gradient(180deg, rgba(5, 4, 6, var(--p5-bg-dim, 0.5)), rgba(5, 4, 6, calc(var(--p5-bg-dim, 0.5) + 0.16))),
+    var(--p5-bg-image) !important;
+  background-position: center, center !important;
+  background-size: auto, cover !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed, fixed !important;
+}
+
+body.p5-bg .Root__nav-bar,
+body.p5-bg .Root__main-view,
+body.p5-bg .Root__right-sidebar {
+  background-color: rgba(var(--p5-main-rgb), var(--p5-panel-alpha, 0.82)) !important;
+}
+
+body.p5-bg .main-view-container,
+body.p5-bg .main-view-container__scroll-node,
+body.p5-bg .main-view-container__scroll-node-child,
+body.p5-bg .main-yourLibraryX-library,
+body.p5-bg .main-yourLibraryX-libraryContainer,
+body.p5-bg .main-yourLibraryX-header,
+body.p5-bg .main-yourLibraryX-entryPoints,
+body.p5-bg .Root__right-sidebar > *,
+body.p5-bg .Root__nav-bar > *,
+body.p5-bg .main-buddyFeed-container,
+body.p5-bg .main-home-filterChipsSection {
+  background-color: transparent !important;
+}
+
+/* ==========================================================================
+   03. Phantom calendar (injected by theme.js)
+   ========================================================================== */
+
+#p5-calendar {
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  flex: 0 0 auto;
+  height: 42px;
+  margin: 0 2px 0 0;
+  padding: 0;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--p5-ink);
+  background: var(--p5-paper);
+  border: 2px solid var(--p5-ink);
+  border-radius: 0;
+  clip-path: polygon(9px 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
+  cursor: pointer;
+  font-family: var(--p5-font-condensed);
+  line-height: 1;
+  text-align: left;
+  -webkit-app-region: no-drag !important;
+  transition: transform 0.16s var(--p5-ease), filter 0.16s ease;
+}
+
+#p5-calendar:hover,
+#p5-calendar:focus-visible {
+  transform: translateY(-2px) rotate(-1.5deg);
+  filter: drop-shadow(4px 4px 0 var(--p5-accent));
+}
+
+#p5-calendar:active {
+  transform: translateY(0) rotate(0deg);
+}
+
+#p5-calendar.p5-floating {
+  position: fixed;
+  top: 14px;
+  right: 128px;
+  z-index: 2147482000;
+  border-color: var(--p5-paper);
+  filter: drop-shadow(4px 4px 0 var(--p5-ink));
+}
+
+.p5-cal-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  padding: 0 10px 0 15px;
+  color: var(--p5-ink);
+  background: var(--p5-accent);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
+}
+
+.p5-cal-date b {
+  font-family: var(--p5-font-display);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+}
+
+.p5-cal-date small {
+  margin-top: 1px;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.16em;
+}
+
+.p5-cal-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0 11px 0 10px;
+  line-height: 1;
+}
+
+.p5-cal-weekday {
+  font-family: var(--p5-font-display);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--p5-ink);
+}
+
+.p5-cal-time {
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  color: rgba(11, 10, 12, 0.68);
+}
+
+.p5-cal-moon {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  padding: 0 17px 0 10px;
+  border-left: 1px solid rgba(11, 10, 12, 0.22);
+  line-height: 1;
+}
+
+.p5-moon-glyph {
+  font-family: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols", sans-serif;
+  font-size: 15px;
+  line-height: 1;
+  color: var(--p5-accent);
+}
+
+.p5-moon-label {
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.07em;
+  white-space: nowrap;
+  color: rgba(11, 10, 12, 0.66);
+}
+
+body.p5-moon-midnight #p5-calendar {
+  filter: drop-shadow(0 0 10px var(--p5-accent));
+}
+
+body.p5-moon-midnight .p5-moon-glyph {
+  color: var(--p5-ink);
+  animation: p5-moon-pulse 1.8s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   04. Global nav, search & top bar
+   ========================================================================== */
+
+.Root__globalNav .main-globalNav-navLink {
+  border: 1px solid rgba(var(--p5-paper-rgb), 0.16);
+  border-radius: 2px !important;
+  color: var(--p5-paper-dim) !important;
+  background-color: rgba(11, 10, 12, 0.72) !important;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s var(--p5-ease);
+}
+
+.Root__globalNav .main-globalNav-navLink:hover {
+  color: var(--p5-ink) !important;
+  background-color: var(--p5-paper) !important;
+  transform: translate(-1px, -1px);
+}
+
+.Root__globalNav .main-globalNav-navLinkActive,
+.Root__globalNav .main-globalNav-navLinkActive:hover {
+  color: var(--p5-ink) !important;
+  background-color: var(--p5-accent) !important;
+  border-color: var(--p5-ink) !important;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.85);
+}
+
+.main-globalNav-searchInputContainer .main-topBar-searchBar,
+.main-globalNav-searchContainer .main-topBar-searchBar {
+  font-family: var(--p5-font-condensed) !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.035em !important;
+  color: var(--p5-paper) !important;
+  background-color: rgba(11, 10, 12, 0.9) !important;
+  border: 2px solid rgba(var(--p5-paper-rgb), 0.18) !important;
+  border-radius: 0 !important;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.85) !important;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease !important;
+}
+
+.main-globalNav-searchInputContainer:hover .main-topBar-searchBar,
+.main-globalNav-searchInputContainer:focus-within .main-topBar-searchBar {
+  background-color: #100d11 !important;
+  border-color: var(--p5-accent) !important;
+  box-shadow: 4px 4px 0 rgb(var(--p5-accent-rgb)) !important;
+}
+
+.main-globalNav-searchInputWrapper,
+.main-globalNav-searchInputSection {
+  font-family: var(--p5-font-condensed) !important;
+}
+
+.main-globalNav-searchSection [class*="searchInput"] svg {
+  color: var(--p5-accent) !important;
+}
+
+.main-topBar-container {
+  font-family: var(--p5-font-condensed);
+}
+
+.main-topBar-background {
+  background-color: rgba(11, 10, 12, 0.86) !important;
+  border-bottom: 1px solid rgba(var(--p5-paper-rgb), 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.main-topBar-overlay {
+  background-color: transparent !important;
+}
+
+.main-userWidget-box {
+  border: 2px solid var(--p5-ink) !important;
+  border-radius: 2px !important;
+  background-color: var(--p5-accent) !important;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.85) !important;
+  overflow: hidden;
+  transition: transform 0.15s var(--p5-ease), box-shadow 0.15s ease, background-color 0.15s ease !important;
+}
+
+.main-userWidget-box:hover,
+.main-userWidget-box:focus-visible {
+  background-color: var(--p5-accent) !important;
+  transform: translate(-2px, -2px) !important;
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.85) !important;
+}
+
+.main-userWidget-box img {
+  border-radius: 0 !important;
+}
+
+/* ==========================================================================
+   05. Sidebar / Your Library
+   ========================================================================== */
+
+.main-yourLibraryX-header {
+  padding: 14px 16px 8px !important;
+}
+
+.main-yourLibraryX-header h1,
+.main-yourLibraryX-header [class*="collapseButton"] span {
+  font-family: var(--p5-font-display) !important;
+  font-weight: 400 !important;
+  font-style: italic !important;
+  letter-spacing: 0.035em !important;
+  text-transform: uppercase !important;
+  color: var(--p5-paper) !important;
+}
+
+.main-yourLibraryX-entryPoints {
+  border-bottom: 1px solid rgba(var(--p5-paper-rgb), 0.14) !important;
+  border-radius: 0 !important;
+}
+
+.main-yourLibraryX-collapseButton svg {
+  color: var(--p5-accent);
+}
+
+.main-yourLibraryX-libraryItemContainer {
+  padding-right: 2px;
+}
+
+.main-yourLibraryX-listItem,
+.main-rootlist-rootlistItem {
+  position: relative;
+  border-radius: 0 !important;
+  transition: background-color 0.14s ease, box-shadow 0.14s ease, transform 0.15s var(--p5-ease) !important;
+}
+
+.main-yourLibraryX-listItem[aria-selected="true"],
+.main-rootlist-rootlistItem[aria-selected="true"] {
+  background-color: rgba(var(--p5-accent-rgb), 0.16) !important;
+  box-shadow: inset 4px 0 0 var(--p5-accent) !important;
+}
+
+.main-yourLibraryX-listItem:hover,
+.main-yourLibraryX-listItem:focus-within,
+.main-rootlist-rootlistItem:hover,
+.main-rootlist-rootlistItem:focus-within {
+  background: var(--p5-accent) !important;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.85) !important;
+  transform: translateX(5px);
+  cursor: var(--p5-cursor-star) 4 4, pointer !important;
+}
+
+.main-yourLibraryX-listItem:hover *,
+.main-yourLibraryX-listItem:focus-within *,
+.main-rootlist-rootlistItem:hover *,
+.main-rootlist-rootlistItem:focus-within * {
+  color: var(--p5-ink) !important;
+  fill: var(--p5-ink);
+  cursor: var(--p5-cursor-star) 4 4, pointer !important;
+}
+
+/* Hide Spotify's own hover overlay so the crimson block reads clearly. */
+.main-yourLibraryX-listItem:hover [class*="legacy-box"]::after,
+.main-yourLibraryX-listItem:hover [class*="legacy-box"]::before,
+.main-yourLibraryX-listItem:focus-within [class*="legacy-box"]::after,
+.main-yourLibraryX-listItem:focus-within [class*="legacy-box"]::before {
+  background: transparent !important;
+  opacity: 0 !important;
+}
+
+.main-yourLibraryX-filterArea,
+.main-yourLibraryX-libraryFilter {
+  font-family: var(--p5-font-condensed);
+}
+
+/* ==========================================================================
+   06. Headings, shelves & cards
+   ========================================================================== */
+
+.Root__main-view h1,
+.main-entityHeader-title,
+.main-entityHeader-title h1,
+.main-entityHeader-titleInner,
+.main-shelf-title,
+.Root__main-view .encore-text-title-large,
+.Root__main-view .encore-text-headline-large,
+.Root__main-view .encore-text-headline-medium,
+.Root__right-sidebar .encore-text-title-large,
+.main-nowPlayingView-headerText,
+.main-nowPlayingView-sectionHeader {
+  font-family: var(--p5-font-display) !important;
+  font-weight: 400 !important;
+  font-style: italic !important;
+  letter-spacing: 0.025em !important;
+  text-transform: uppercase !important;
+  line-height: 0.98 !important;
+  color: var(--p5-paper) !important;
+}
+
+/* Section headings built with Encore typography (newer Spotify builds). */
+.main-shelf-shelf .encore-text-title-large,
+.main-shelf-shelf .encore-text-title-medium,
+.main-shelf-shelf .encore-text-headline-large,
+.main-shelf-shelf .encore-text-headline-medium {
+  font-family: var(--p5-font-display) !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.025em !important;
+  text-transform: uppercase !important;
+}
+
+.main-entityHeader-title,
+.main-entityHeader-title h1 {
+  text-shadow: 4px 4px 0 rgba(0, 0, 0, 0.45);
+}
+
+.main-shelf-header {
+  margin-bottom: 4px;
+}
+
+.main-shelf-title::before {
+  content: "// ";
+  color: var(--p5-accent);
+  -webkit-text-fill-color: var(--p5-accent);
+}
+
+.main-shelf-seeAll,
+.main-shelf-showAll {
+  font-family: var(--p5-font-condensed) !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  color: var(--p5-paper-dim) !important;
+  transition: color 0.15s ease;
+}
+
+.main-shelf-seeAll:hover,
+.main-shelf-showAll:hover {
+  color: var(--p5-accent) !important;
+}
+
+/* Cards: ink file folders with a clipped top-right corner and paper cut. */
+.main-card-cardContainer {
+  border-radius: 0 !important;
+}
+
+.main-card-card {
+  position: relative;
+  isolation: isolate;
+  padding: 14px !important;
+  background: linear-gradient(180deg, #1b161c 0%, #121014 100%) !important;
+  border: 1px solid rgba(var(--p5-paper-rgb), 0.12) !important;
+  border-left: 3px solid transparent !important;
+  border-radius: 0 !important;
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+  transition: transform 0.18s var(--p5-ease), filter 0.18s ease, background-color 0.18s ease, border-color 0.18s ease !important;
+}
+
+.main-card-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: 46px;
+  height: 4px;
+  pointer-events: none;
+  background: var(--p5-accent);
+  transition: width 0.22s var(--p5-ease), background-color 0.25s ease;
+}
+
+.main-card-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  width: 26px;
+  height: 26px;
+  pointer-events: none;
+  background: linear-gradient(225deg, transparent 47%, var(--p5-accent) 50%);
+  transition: background-color 0.25s ease;
+}
+
+.main-card-card:hover,
+.main-card-card:focus-within,
+.main-card-cardContainer:hover .main-card-card,
+.main-card-cardContainer:focus-within .main-card-card {
+  background: linear-gradient(180deg, #241b21 0%, #151116 100%) !important;
+  border-color: rgba(var(--p5-accent-rgb), 0.5) !important;
+  border-left-color: var(--p5-accent) !important;
+  transform: translateY(-4px);
+  filter: drop-shadow(6px 6px 0 rgba(0, 0, 0, 0.86));
+}
+
+.main-card-card:hover::before,
+.main-card-card:focus-within::before,
+.main-card-cardContainer:hover .main-card-card::before {
+  width: 100%;
+}
+
+.main-cardImage-imageWrapper {
+  overflow: hidden;
+  border: 1px solid rgba(var(--p5-paper-rgb), 0.16) !important;
+  border-radius: 0 !important;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.55);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.main-card-card:hover .main-cardImage-imageWrapper {
+  border-color: var(--p5-accent) !important;
+  box-shadow: 4px 4px 0 rgb(var(--p5-accent-rgb));
+}
+
+.main-cardImage-image {
+  border-radius: 0 !important;
+  transition: transform 0.35s var(--p5-ease);
+}
+
+.main-card-card:hover .main-cardImage-image {
+  transform: scale(1.04);
+}
+
+.main-card-cardTitle,
+.main-card-cardTitle a,
+.main-card-cardTitleLink {
+  font-family: var(--p5-font-condensed) !important;
+  font-weight: 700 !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0.025em !important;
+  color: var(--p5-paper) !important;
+  transition: color 0.15s ease;
+}
+
+.main-card-cardTitle a:hover,
+.main-card-cardTitleLink:hover {
+  color: var(--p5-accent) !important;
+}
+
+.main-card-cardMetadata {
+  color: var(--p5-paper-dim) !important;
+  font-family: var(--p5-font-body);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.main-card-PlayButtonContainer {
+  border-radius: 0 !important;
+  background-color: var(--p5-accent) !important;
+  box-shadow: 4px 4px 0 var(--p5-ink) !important;
+  transform: translateY(8px) skewX(-6deg) !important;
+  transition: transform 0.2s var(--p5-ease), opacity 0.2s ease !important;
+}
+
+.main-card-cardContainer:hover .main-card-PlayButtonContainer,
+.main-card-cardContainer:focus-within .main-card-PlayButtonContainer {
+  transform: translateY(0) skewX(-6deg) !important;
+}
+
+.main-card-PlayButtonContainer button {
+  color: var(--p5-ink) !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+
+.main-card-PlayButtonContainer svg {
+  fill: var(--p5-ink) !important;
+  color: var(--p5-ink) !important;
+}
+
+/* ==========================================================================
+   07. Buttons, chips & progress bars
+   ========================================================================== */
+
+.main-actionBar-ActionBarPlayButtonContainer {
+  border-radius: 0 !important;
+}
+
+.main-playButton-PlayButton button,
+button.main-playButton-PlayButton,
+[data-testid="play-button"] {
+  color: var(--p5-ink) !important;
+  background-color: var(--p5-accent) !important;
+  border-radius: 2px !important;
+  box-shadow: 4px 4px 0 var(--p5-ink), inset 0 0 0 2px var(--p5-ink) !important;
+  transition: transform 0.15s var(--p5-ease), box-shadow 0.15s ease, background-color 0.25s ease !important;
+}
+
+[data-testid="play-button"] > span {
+  color: var(--p5-ink) !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.main-playButton-PlayButton button svg,
+button.main-playButton-PlayButton svg,
+[data-testid="play-button"] svg {
+  color: var(--p5-ink) !important;
+  fill: var(--p5-ink) !important;
+}
+
+.main-playButton-PlayButton button:hover,
+button.main-playButton-PlayButton:hover,
+[data-testid="play-button"]:hover {
+  background-color: var(--spice-button-active, #ff2b3a) !important;
+  transform: translate(-2px, -2px) !important;
+  box-shadow: 6px 6px 0 var(--p5-ink), inset 0 0 0 2px var(--p5-ink) !important;
+}
+
+.main-actionBar-ActionBarPlayButtonContainer:hover {
+  transform: scale(1.03) rotate(-2deg) !important;
+}
+
+.main-addButton-button {
+  color: var(--p5-paper-dim) !important;
+  border-radius: 0 !important;
+  transition: color 0.15s ease, transform 0.15s var(--p5-ease);
+}
+
+.main-addButton-button:hover,
+.main-addButton-button.main-addButton-active {
+  color: var(--p5-accent) !important;
+  transform: translateY(-1px);
+}
+
+.main-moreButton-button,
+.main-shuffleButton-button,
+.main-repeatButton-button {
+  transition: color 0.15s ease, transform 0.15s var(--p5-ease);
+}
+
+.main-actionBar-shuffleButton:hover {
+  color: var(--p5-accent) !important;
+}
+
+/* Filter chips: squared, condensed, red when selected. */
+[data-encore-id="chip"] {
+  font-family: var(--p5-font-condensed) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.055em !important;
+  text-transform: uppercase;
+  border-radius: 0 !important;
+  border: 1px solid rgba(var(--p5-paper-rgb), 0.22) !important;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.16s var(--p5-ease);
+}
+
+[data-encore-id="chip"]:hover {
+  border-color: var(--p5-accent) !important;
+  transform: translateY(-1px);
+}
+
+[data-encore-id="chip"]:is([aria-checked="true"], [aria-selected="true"], [aria-pressed="true"]),
+[data-encore-id="chip"] > [class*="legacy-chip__inner--selected"],
+[data-encore-id="chip"]:has([class*="legacy-chip__inner--selected"]),
+.main-home-filterChipsSectionActive {
+  color: var(--p5-ink) !important;
+  background: var(--p5-accent) !important;
+  border-color: var(--p5-ink) !important;
+  box-shadow: 2px 2px 0 var(--p5-paper) !important;
+}
+
+[data-encore-id="chip"]:is([aria-checked="true"], [aria-selected="true"], [aria-pressed="true"]) *,
+[data-encore-id="chip"] > [class*="legacy-chip__inner--selected"] * {
+  color: var(--p5-ink) !important;
+  fill: var(--p5-ink) !important;
+}
+
+/* Progress & volume bars. */
+.progress-bar,
+.x-progressBar-progressBar,
+.playback-bar .progress-bar,
+.volume-bar .progress-bar {
+  --fg-color: var(--p5-accent) !important;
+  --bg-color: rgba(var(--p5-paper-rgb), 0.18) !important;
+  --progress-bar-height: 6px;
+  --progress-bar-radius: 0px;
+}
+
+.x-progressBar-fillColor {
+  background-color: var(--p5-accent) !important;
+  border-radius: 0 !important;
+}
+
+.x-progressBar-background,
+.x-progressBar-progressBarBg,
+.x-progressBar-progressBarTrack {
+  background-color: rgba(var(--p5-paper-rgb), 0.16) !important;
+  border-radius: 0 !important;
+}
+
+.x-progressBar-handle {
+  width: 5px !important;
+  height: 12px !important;
+  background-color: var(--p5-paper) !important;
+  border-radius: 0 !important;
+  transform: translateX(-50%) skewX(-10deg);
+}
+
+.playback-bar__progress-time,
+.playback-bar__progress-time-elapsed,
+.main-playbackBarRemainingTime-container {
+  font-family: var(--p5-font-condensed) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.05em;
+  color: var(--p5-paper-dim) !important;
+}
+
+.playback-bar {
+  gap: 8px;
+}
+
+/* Toggle switches (settings, lyrics, etc.). */
+.x-toggle-indicator {
+  border-radius: 0 !important;
+}
+
+.x-toggle-input:checked + .x-toggle-indicatorWrapper .x-toggle-indicator,
+.x-toggle-input:checked ~ .x-toggle-indicatorWrapper .x-toggle-indicator {
+  background-color: var(--p5-accent) !important;
+}
+
+/* ==========================================================================
+   08. Track list
+   ========================================================================== */
+
+.main-trackList-trackListHeaderRow {
+  height: 36px;
+  font-family: var(--p5-font-condensed) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.13em !important;
+  text-transform: uppercase !important;
+  color: var(--p5-paper-dim) !important;
+  background-color: transparent !important;
+  border-bottom: 2px solid var(--p5-accent) !important;
+  border-radius: 0 !important;
+}
+
+.main-trackList-trackListHeaderRow:hover {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.main-trackList-trackListRow {
+  border-radius: 0 !important;
+  box-shadow: none;
+  transition: background-color 0.12s ease, box-shadow 0.12s ease, transform 0.12s var(--p5-ease) !important;
+}
+
+.main-trackList-rowMainContentTitle,
+.main-trackList-rowMainContentTitle * {
+  font-family: var(--p5-font-condensed) !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  letter-spacing: 0.025em !important;
+  text-transform: uppercase;
+  color: var(--p5-paper) !important;
+}
+
+.main-trackList-rowMainContentSubTitle,
+.main-trackList-rowMainContentSubTitle * {
+  font-family: var(--p5-font-body) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  color: var(--p5-paper-dim) !important;
+}
+
+.main-trackList-rowSectionIndex,
+.main-trackList-rowSectionEnd {
+  font-family: var(--p5-font-condensed) !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--p5-paper-dim) !important;
+}
+
+.main-trackList-rowImage {
+  border-radius: 0 !important;
+}
+
+/* Playing or selected row: a quiet crimson bar on the left. */
+.main-trackList-trackListRow.main-trackList-active,
+.main-trackList-trackListRow[aria-selected="true"],
+.main-trackList-selected {
+  background-color: rgba(var(--p5-accent-rgb), 0.16) !important;
+  box-shadow: inset 4px 0 0 var(--p5-accent) !important;
+}
+
+.main-trackList-trackListRow.main-trackList-active .main-trackList-rowMainContentTitle,
+.main-trackList-trackListRow[aria-selected="true"] .main-trackList-rowMainContentTitle,
+.main-trackList-trackListRow.main-trackList-active .main-trackList-rowMainContentTitle *,
+.main-trackList-trackListRow[aria-selected="true"] .main-trackList-rowMainContentTitle * {
+  color: var(--p5-accent) !important;
+}
+
+/* Hover: paper highlight with ink text and a crimson spine. */
+.main-trackList-trackListRow:hover,
+.main-trackList-trackListRow:focus-within {
+  background: var(--p5-paper) !important;
+  box-shadow: inset 4px 0 0 var(--p5-accent) !important;
+  transform: translateX(2px);
+}
+
+.main-trackList-trackListRow:hover *,
+.main-trackList-trackListRow:focus-within * {
+  color: var(--p5-ink) !important;
+  fill: var(--p5-ink);
+}
+
+.main-trackList-trackListRow:hover .main-trackList-rowMainContentTitle,
+.main-trackList-trackListRow:hover .main-trackList-rowMainContentTitle *,
+.main-trackList-trackListRow:focus-within .main-trackList-rowMainContentTitle,
+.main-trackList-trackListRow:focus-within .main-trackList-rowMainContentTitle * {
+  color: var(--p5-ink) !important;
+}
+
+.main-trackList-playingIcon {
+  color: var(--p5-accent) !important;
+}
+
+/* ==========================================================================
+   09. Entity header, home & now playing view
+   ========================================================================== */
+
+.main-actionBarBackground-background,
+.main-home-homeHeader,
+.main-entityHeader-backgroundColor,
+.main-entityHeader-background {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+.main-entityHeader-overlay,
+.main-entityHeader-gradient {
+  background: linear-gradient(180deg, rgba(11, 10, 12, 0) 0%, rgba(11, 10, 12, 0.28) 52%, rgba(11, 10, 12, 0.8) 100%) !important;
+}
+
+.main-entityHeader-shadow {
+  box-shadow: none !important;
+}
+
+.main-entityHeader-imageContainer,
+.main-entityHeader-imageContainerNew,
+.main-entityHeader-imageContainerClickable {
+  border: 3px solid var(--p5-paper) !important;
+  border-radius: 0 !important;
+  background: var(--p5-ink-2);
+  box-shadow: 8px 8px 0 var(--p5-accent) !important;
+}
+
+.main-entityHeader-image,
+.main-entityHeader-imageContainer img {
+  border-radius: 0 !important;
+}
+
+.main-entityHeader-creatorWrapper,
+.main-entityHeader-metaData,
+.main-entityHeader-detailsText {
+  font-family: var(--p5-font-condensed);
+  letter-spacing: 0.03em;
+}
+
+.main-entityHeader-creatorButton,
+.main-entityHeader-creatorWrapper a {
+  color: var(--p5-paper) !important;
+  font-weight: 700;
+}
+
+.main-entityHeader-creatorButton:hover,
+.main-entityHeader-creatorWrapper a:hover {
+  color: var(--p5-accent) !important;
+}
+
+.main-home-filterChipsContainer {
+  font-family: var(--p5-font-condensed);
+}
+
+.main-nowPlayingView-container,
+.main-nowPlayingView-mainContainer {
+  background-color: transparent !important;
+}
+
+.main-nowPlayingView-coverArtContainer {
+  overflow: visible !important;
+  border: 2px solid var(--p5-paper) !important;
+  border-radius: 0 !important;
+  box-shadow: 6px 6px 0 var(--p5-accent) !important;
+}
+
+.main-nowPlayingView-coverArtContainer img,
+.main-nowPlayingView-coverArtContainer > div {
+  border-radius: 0 !important;
+}
+
+.main-nowPlayingView-sectionHeader {
+  font-size: 18px !important;
+  letter-spacing: 0.05em !important;
+}
+
+.main-nowPlayingView-section {
+  border-top: 1px dashed rgba(var(--p5-paper-rgb), 0.2);
+  padding-top: 12px;
+}
+
+/* ==========================================================================
+   10. Player bar: angular calling-card dock
+   ========================================================================== */
+
+.Root__now-playing-bar {
+  position: relative;
+  z-index: 10;
+  margin: 0 !important;
+  padding: 16px 14px 8px !important;
+  overflow: visible !important;
+  background: transparent !important;
+}
+
+.main-nowPlayingBar-container {
+  position: relative;
+  overflow: visible !important;
+  min-height: 80px;
+  color: var(--p5-paper);
+  background-color: #0f0c10 !important;
+  background-image:
+    linear-gradient(110deg, rgba(var(--p5-accent-rgb), 0.13) 0%, transparent 32%),
+    repeating-linear-gradient(135deg, rgba(var(--p5-paper-rgb), 0.028) 0 6px, transparent 6px 12px) !important;
+  border: 2px solid rgba(var(--p5-paper-rgb), 0.2) !important;
+  border-left: 6px solid var(--p5-accent) !important;
+  border-radius: 0 !important;
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.9), inset 0 0 0 1px rgba(0, 0, 0, 0.8) !important;
+  transition: border-color 0.25s ease;
+}
+
+/* A crimson tab folded over the top-right corner. */
+.main-nowPlayingBar-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 4;
+  width: 150px;
+  height: 8px;
+  pointer-events: none;
+  background: var(--p5-accent);
+  clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* Diagonal ticker along the bottom edge. */
+.main-nowPlayingBar-container::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 0;
+  z-index: 3;
+  height: 3px;
+  pointer-events: none;
+  opacity: 0.75;
+  background: repeating-linear-gradient(90deg, var(--p5-accent) 0 14px, transparent 14px 22px);
+}
+
+.main-nowPlayingBar-nowPlayingBar {
+  height: 80px !important;
+  min-height: 80px !important;
+  padding: 0 8px !important;
+}
+
+/* Artist nameplate, injected by theme.js. */
+#p5-nameplate {
+  position: absolute;
+  top: -15px;
+  left: 22px;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  max-width: min(42%, 360px);
+  height: 24px;
+  margin: 0;
+  padding: 0 14px 0 10px;
+  overflow: hidden;
+  color: var(--p5-ink);
+  background: var(--p5-paper);
+  border: 2px solid var(--p5-ink);
+  box-shadow: 4px 4px 0 var(--p5-accent), 4px 4px 0 2px var(--p5-ink);
+  transform: skewX(-12deg);
+  pointer-events: none;
+}
+
+#p5-nameplate::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 4px;
+  height: 100%;
+  margin-right: 8px;
+  background: var(--p5-accent);
+}
+
+#p5-nameplate .p5-np-text {
+  display: inline-block;
+  flex: 0 1 auto;
+  min-width: 0;
+  padding-right: 2px;
+  overflow: hidden;
+  color: inherit;
+  font-family: var(--p5-font-condensed);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: skewX(12deg);
+}
+
+#p5-nameplate .p5-np-text.p5-pop {
+  animation: p5-name-pop 0.34s var(--p5-ease) both;
+}
+
+/* Album art = a crooked calling card in the dock. */
+.main-nowPlayingWidget-coverArtContainer,
+.main-coverSlotCollapsed-container {
+  border: 2px solid var(--p5-paper) !important;
+  border-radius: 0 !important;
+  background: var(--p5-ink-2);
+  box-shadow: 4px 4px 0 var(--p5-accent) !important;
+  transform: rotate(-2deg);
+  transition: transform 0.2s var(--p5-ease), box-shadow 0.2s ease, border-color 0.2s ease !important;
+}
+
+.main-nowPlayingWidget-coverArtContainer:hover,
+.main-coverSlotCollapsed-container:hover {
+  border-color: var(--p5-accent) !important;
+  box-shadow: 5px 5px 0 var(--p5-paper) !important;
+  transform: rotate(0deg) scale(1.05);
+}
+
+.main-nowPlayingWidget-coverArtContainer img,
+.main-coverSlotCollapsed-container img {
+  border-radius: 0 !important;
+}
+
+.main-nowPlayingWidget-coverArtButton {
+  border-radius: 0 !important;
+}
+
+/* Track title = typewriter line; artist = small byline under it. */
+.main-nowPlayingWidget-nowPlaying {
+  align-items: center;
+}
+
+.main-nowPlayingWidget-trackInfo {
+  min-width: 0;
+  margin-left: 14px !important;
+  margin-right: 12px !important;
+}
+
+.main-nowPlayingWidget-trackInfo .main-trackInfo-name,
+.main-nowPlayingWidget-nowPlaying .main-trackInfo-overlay:first-child,
+.main-nowPlayingWidget-nowPlaying > div:nth-child(2) > div:first-child {
+  color: var(--p5-paper) !important;
+  font-family: var(--p5-font-condensed) !important;
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  line-height: 1.1 !important;
+  letter-spacing: 0.035em !important;
+  text-transform: uppercase;
+}
+
+.main-nowPlayingWidget-nowPlaying > div:nth-child(2) > div:first-child a,
+.main-nowPlayingWidget-nowPlaying > div:nth-child(2) > div:first-child a *,
+.main-nowPlayingWidget-trackInfo .main-trackInfo-name a,
+.main-nowPlayingWidget-trackInfo .main-trackInfo-name a * {
+  color: inherit !important;
+  font-family: inherit !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+  line-height: inherit !important;
+  letter-spacing: inherit !important;
+}
+
+.main-nowPlayingWidget-trackInfo .main-trackInfo-artists,
+.main-nowPlayingWidget-nowPlaying .main-trackInfo-artists,
+.main-nowPlayingWidget-nowPlaying .main-trackInfo-artists a,
+.main-nowPlayingWidget-nowPlaying .main-trackInfo-artists a * {
+  color: var(--p5-paper-dim) !important;
+  font-family: var(--p5-font-condensed) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+}
+
+.main-nowPlayingWidget-nowPlaying .main-trackInfo-artists a:hover,
+.main-nowPlayingWidget-nowPlaying .main-trackInfo-artists a:hover *,
+.main-nowPlayingWidget-trackInfo .main-trackInfo-artists a:hover,
+.main-nowPlayingWidget-trackInfo .main-trackInfo-artists a:hover * {
+  color: var(--p5-accent) !important;
+}
+
+/* Typewriter reveal applied on song change. */
+.p5-typing {
+  animation: p5-type 0.85s steps(26, end) both;
+}
+
+/* Player controls. */
+.main-nowPlayingBar-center button,
+.main-nowPlayingBar-right button,
+.main-nowPlayingBar-extraControls button {
+  color: var(--p5-paper-dim) !important;
+  transition: color 0.15s ease, transform 0.15s var(--p5-ease);
+}
+
+.main-nowPlayingBar-center button:hover,
+.main-nowPlayingBar-right button:hover,
+.main-nowPlayingBar-extraControls button:hover {
+  color: var(--p5-paper) !important;
+}
+
+.main-nowPlayingBar-center .main-playButton-PlayButton button,
+.main-nowPlayingBar-center button.main-playButton-PlayButton,
+.main-nowPlayingBar-center .main-playButton-PlayButton,
+.main-nowPlayingBar-center [data-testid="control-button-playpause"] {
+  color: var(--p5-ink) !important;
+  background-color: var(--p5-accent) !important;
+  border-radius: 2px !important;
+  box-shadow: 3px 3px 0 var(--p5-ink), inset 0 0 0 2px var(--p5-ink) !important;
+  transition: transform 0.15s var(--p5-ease), box-shadow 0.15s ease, background-color 0.25s ease !important;
+}
+
+.main-nowPlayingBar-center .main-playButton-PlayButton button:hover,
+.main-nowPlayingBar-center button.main-playButton-PlayButton:hover,
+.main-nowPlayingBar-center [data-testid="control-button-playpause"]:hover {
+  background-color: var(--spice-button-active, #ff2b3a) !important;
+  transform: translate(-1px, -1px) scale(1.04) !important;
+  box-shadow: 4px 4px 0 var(--p5-ink), inset 0 0 0 2px var(--p5-ink) !important;
+}
+
+.main-nowPlayingBar-center .main-playButton-PlayButton button svg,
+.main-nowPlayingBar-center button.main-playButton-PlayButton svg,
+.main-nowPlayingBar-center [data-testid="control-button-playpause"] svg {
+  color: var(--p5-ink) !important;
+  fill: var(--p5-ink) !important;
+}
+
+.main-nowPlayingBar-extraControls {
+  gap: 2px;
+}
+
+.main-nowPlayingBar-volumeBar {
+  margin-right: 8px;
+}
+
+/* ==========================================================================
+   11. Menus, notifications & What's new dialog
+   ========================================================================== */
+
+.main-contextMenu-menu,
+#context-menu ul,
+.main-userWidget-dropDownMenu {
+  padding: 4px !important;
+  color: var(--p5-paper) !important;
+  font-family: var(--p5-font-condensed) !important;
+  background-color: #121014 !important;
+  border: 2px solid var(--p5-accent) !important;
+  border-radius: 0 !important;
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.9) !important;
+}
+
+.main-contextMenu-menuItemButton,
+.main-userWidget-dropDownMenu button,
+#context-menu li > button,
+[role="menuitem"] {
+  border-radius: 0 !important;
+  color: var(--p5-paper) !important;
+  font-family: var(--p5-font-condensed) !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.035em !important;
+  transition: background-color 0.12s ease, color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.main-contextMenu-menuItemButton:hover,
+.main-contextMenu-menuItemButton:focus,
+.main-userWidget-dropDownMenu button:hover,
+.main-userWidget-dropDownMenu button:focus,
+#context-menu li > button:hover,
+#context-menu li > button:focus,
+[role="menuitem"]:hover,
+[role="menuitem"]:focus {
+  color: var(--p5-ink) !important;
+  background: var(--p5-paper) !important;
+  box-shadow: inset 4px 0 0 var(--p5-accent) !important;
+}
+
+.main-contextMenu-menuItemButton:hover *,
+.main-contextMenu-menuItemButton:focus *,
+.main-userWidget-dropDownMenu button:hover *,
+.main-userWidget-dropDownMenu button:focus *,
+#context-menu li > button:hover *,
+#context-menu li > button:focus *,
+[role="menuitem"]:hover *,
+[role="menuitem"]:focus * {
+  color: var(--p5-ink) !important;
+  fill: var(--p5-ink) !important;
+}
+
+.main-contextMenu-dividerAfter,
+.main-contextMenu-dividerBefore {
+  border-color: rgba(var(--p5-paper-rgb), 0.14) !important;
+}
+
+.main-contextMenu-filterInput,
+.main-contextMenu-filterInputContainer input {
+  color: var(--p5-paper) !important;
+  background: rgba(var(--p5-paper-rgb), 0.06) !important;
+  border: 1px solid rgba(var(--p5-paper-rgb), 0.2) !important;
+  border-radius: 0 !important;
+  font-family: var(--p5-font-condensed) !important;
+}
+
+.main-contextMenu-filterInput:focus {
+  border-color: var(--p5-accent) !important;
+  outline: none !important;
+}
+
+/* Toasts / Spicetify notifications: paper slips with a red offset shadow. */
+.main-notificationBubble-NotificationBubble,
+.encore-announcement-set,
+[class*="Toast"],
+[class*="toast"] {
+  color: var(--p5-ink) !important;
+  font-family: var(--p5-font-condensed) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.045em !important;
+  text-transform: uppercase;
+  background: var(--p5-paper) !important;
+  border: 2px solid var(--p5-ink) !important;
+  border-radius: 0 !important;
+  box-shadow: 5px 5px 0 var(--p5-accent) !important;
+}
+
+.main-notificationBubble-NotificationBubble *,
+.encore-announcement-set *,
+[class*="Toast"] *,
+[class*="toast"] * {
+  color: var(--p5-ink) !important;
+}
+
+/* What's new dialog (built by theme.js). */
+#p5-whats-new {
+  box-sizing: border-box;
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  color: var(--p5-ink);
+  background: var(--p5-paper);
+  border: 3px solid var(--p5-ink);
+  border-radius: 0;
+  clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 0 100%);
+  box-shadow: 10px 10px 0 var(--p5-accent);
+  font-family: var(--p5-font-body);
+}
+
+#p5-whats-new::backdrop {
+  background:
+    radial-gradient(rgba(245, 239, 226, 0.08) 1px, transparent 1.4px) 0 0 / 14px 14px,
+    rgba(5, 4, 6, 0.84);
+  backdrop-filter: blur(3px);
+}
+
+.p5-news-head {
+  position: relative;
+  padding: 24px 26px 20px;
+  color: var(--p5-paper);
+  background: var(--p5-ink);
+  background-image:
+    radial-gradient(rgba(245, 239, 226, 0.12) 1px, transparent 1.4px),
+    linear-gradient(115deg, transparent 0 68%, var(--p5-accent) 68% 100%);
+  background-size: 13px 13px, auto;
+}
+
+.p5-news-kicker {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 4px 9px;
+  color: var(--p5-ink);
+  background: var(--p5-accent);
+  font-family: var(--p5-font-condensed);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  transform: skewX(-8deg);
+}
+
+#p5-whats-new .p5-news-head h2 {
+  margin: 0;
+  color: var(--p5-paper) !important;
+  font-family: var(--p5-font-display) !important;
+  font-size: clamp(32px, 7vw, 54px) !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+  line-height: 0.94 !important;
+  letter-spacing: 0.02em !important;
+  text-transform: uppercase;
+  text-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
+}
+
+.p5-news-body {
+  padding: 20px 26px 8px;
+}
+
+.p5-news-date {
+  margin: 0 0 12px;
+  color: rgba(11, 10, 12, 0.62);
+  font-family: var(--p5-font-condensed);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.p5-news-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.p5-news-list li {
+  position: relative;
+  margin: 0 0 10px;
+  padding: 0 0 0 26px;
+  color: var(--p5-ink);
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.p5-news-list li::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 2px;
+  width: 11px;
+  height: 11px;
+  background: var(--p5-accent);
+  clip-path: polygon(50% 0, 63% 37%, 100% 38%, 70% 59%, 81% 96%, 50% 74%, 19% 96%, 30% 59%, 0 38%, 37% 37%);
+}
+
+.p5-news-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 26px 20px;
+}
+
+.p5-news-foot > span {
+  color: var(--p5-accent);
+  font-family: var(--p5-font-display);
+  font-size: 18px;
+  font-style: italic;
+  letter-spacing: 0.06em;
+}
+
+.p5-news-close {
+  padding: 9px 22px;
+  color: var(--p5-paper);
+  background: var(--p5-ink);
+  border: 2px solid var(--p5-ink);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 var(--p5-accent);
+  cursor: pointer;
+  font-family: var(--p5-font-condensed);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  transform: skewX(-8deg);
+  transition: transform 0.15s var(--p5-ease), box-shadow 0.15s ease;
+}
+
+.p5-news-close:hover,
+.p5-news-close:focus-visible {
+  color: var(--p5-ink);
+  background: var(--p5-paper);
+  border-color: var(--p5-ink);
+  box-shadow: 6px 6px 0 var(--p5-accent);
+  transform: skewX(-8deg) translate(-2px, -2px);
+}
+
+/* Keyboard focus should not get lost against the dialog footer. */
+.p5-news-close:focus-visible {
+  outline: 2px solid var(--p5-accent) !important;
+  outline-offset: 3px !important;
+}
+
+/* ==========================================================================
+   12. Song-change banner & full-moon easter egg
+   ========================================================================== */
+
+#p5-transition {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  z-index: 2147483000;
+  box-sizing: border-box;
+  width: min(640px, 86vw);
+  padding: 0 0 14px;
+  overflow: hidden;
+  color: var(--p5-paper);
+  background: #121014;
+  border: 2px solid var(--p5-ink);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 24px) 100%, 0 100%);
+  filter: drop-shadow(8px 8px 0 rgba(0, 0, 0, 0.85));
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-50%) translateY(-18px) rotate(-1.5deg);
+}
+
+#p5-transition::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 210px;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.2;
+  background: radial-gradient(var(--p5-paper) 1.5px, transparent 1.8px) 0 0 / 12px 12px;
+}
+
+#p5-transition.p5-show {
+  visibility: visible;
+  animation: p5-banner 3.8s var(--p5-ease) both;
+}
+
+.p5-tr-kicker {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 7px 34px 7px 24px;
+  color: var(--p5-ink);
+  background: var(--p5-accent);
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 100%, 0 100%);
+  font-family: var(--p5-font-display);
+  font-size: 25px;
+  font-style: italic;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.p5-tr-main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 0 30px;
+}
+
+.p5-tr-label {
+  color: var(--p5-accent);
+  font-family: var(--p5-font-condensed);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.p5-tr-title {
+  overflow: hidden;
+  color: var(--p5-paper);
+  font-family: var(--p5-font-condensed);
+  font-size: clamp(24px, 3.6vw, 34px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: 0.025em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.p5-tr-artist {
+  overflow: hidden;
+  color: var(--p5-paper-dim);
+  font-family: var(--p5-font-condensed);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Full-moon-at-midnight overlay. */
+#p5-easter {
+  position: fixed;
+  inset: 0;
+  z-index: 2147482500;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+body.p5-moon-midnight #p5-easter {
+  opacity: 1;
+  visibility: visible;
+}
+
+.p5-easter-star {
+  width: min(76vh, 76vw);
+  height: min(76vh, 76vw);
+  animation: p5-moon-spin 42s linear infinite;
+}
+
+.p5-easter-star svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.p5-easter-star polygon {
+  fill: var(--p5-accent);
+  stroke: var(--p5-paper);
+  stroke-width: 2.5;
+  stroke-linejoin: miter;
+  opacity: 0.16;
+}
+
+.p5-easter-star circle {
+  fill: var(--p5-paper);
+  opacity: 0.22;
+}
+
+.p5-easter-word {
+  position: absolute;
+  right: 5vw;
+  bottom: 118px;
+  color: transparent;
+  font-family: var(--p5-font-display);
+  font-size: clamp(42px, 8vw, 112px);
+  font-style: italic;
+  line-height: 0.9;
+  letter-spacing: 0.03em;
+  -webkit-text-stroke: 2px var(--p5-accent);
+  opacity: 0.36;
+  transform: rotate(-6deg);
+}
+
+/* ==========================================================================
+   13. Angular-frame toggle & reduced motion
+   ========================================================================== */
+
+body:not(.p5-angular) .main-card-card {
+  clip-path: none !important;
+  border-radius: 12px !important;
+  border-left-width: 1px !important;
+}
+
+body:not(.p5-angular) .main-card-card::before,
+body:not(.p5-angular) .main-card-card::after {
+  display: none !important;
+}
+
+body:not(.p5-angular) .main-card-PlayButtonContainer {
+  transform: translateY(8px) !important;
+  border-radius: 10px !important;
+}
+
+body:not(.p5-angular) .main-card-cardContainer:hover .main-card-PlayButtonContainer,
+body:not(.p5-angular) .main-card-cardContainer:focus-within .main-card-PlayButtonContainer {
+  transform: translateY(0) !important;
+}
+
+body:not(.p5-angular) #p5-calendar,
+body:not(.p5-angular) #p5-transition,
+body:not(.p5-angular) #p5-whats-new,
+body:not(.p5-angular) .main-nowPlayingBar-container,
+body:not(.p5-angular) .main-playButton-PlayButton button,
+body:not(.p5-angular) button.main-playButton-PlayButton,
+body:not(.p5-angular) [data-testid="play-button"],
+body:not(.p5-angular) .main-entityHeader-imageContainer,
+body:not(.p5-angular) .main-nowPlayingView-coverArtContainer {
+  clip-path: none !important;
+}
+
+body:not(.p5-angular) #p5-calendar,
+body:not(.p5-angular) #p5-whats-new,
+body:not(.p5-angular) .main-nowPlayingBar-container,
+body:not(.p5-angular) .main-playButton-PlayButton button,
+body:not(.p5-angular) button.main-playButton-PlayButton,
+body:not(.p5-angular) [data-testid="play-button"] {
+  border-radius: 12px !important;
+}
+
+body:not(.p5-angular) #p5-calendar:hover,
+body:not(.p5-angular) #p5-nameplate,
+body:not(.p5-angular) #p5-nameplate .p5-np-text,
+body:not(.p5-angular) .main-nowPlayingWidget-coverArtContainer,
+body:not(.p5-angular) .main-coverSlotCollapsed-container,
+body:not(.p5-angular) .main-nowPlayingBar-container::before {
+  clip-path: none !important;
+  transform: none !important;
+}
+
+body:not(.p5-angular) #p5-nameplate {
+  border-radius: 9px !important;
+}
+
+body:not(.p5-angular) #p5-calendar {
+  border-radius: 12px !important;
+}
+
+body:not(.p5-angular) .p5-cal-date {
+  clip-path: none !important;
+  border-radius: 8px 0 0 8px;
+}
+
+body:not(.p5-angular) .main-nowPlayingBar-container::before {
+  display: none;
+}
+
+body:not(.p5-angular) .main-nowPlayingBar-container::after {
+  display: none;
+}
+
+@keyframes p5-type {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes p5-name-pop {
+  0% { transform: skewX(12deg) translateY(7px) scale(0.86); opacity: 0; }
+  100% { transform: skewX(12deg) translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes p5-banner {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    transform: translateX(-50%) translateY(-26px) rotate(-4deg) scale(0.96);
+  }
+  9% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: translateX(-50%) translateY(0) rotate(-1.5deg) scale(1);
+  }
+  84% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: translateX(-50%) translateY(0) rotate(-1.5deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    clip-path: inset(0 0 0 100%);
+    transform: translateX(-50%) translateY(-14px) rotate(1deg) scale(0.98);
+  }
+}
+
+@keyframes p5-moon-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(1.18); }
+}
+
+@keyframes p5-moon-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   Responsive tweaks
+   ========================================================================== */
+
+@media (max-width: 1280px) {
+  .p5-moon-label {
+    display: none;
+  }
+
+  .p5-cal-moon {
+    padding: 0 14px 0 8px;
+  }
+}
+
+@media (max-width: 1080px) {
+  .p5-cal-main {
+    display: none;
+  }
+
+  .p5-cal-moon {
+    border-left: 0;
+  }
+
+  .main-card-card {
+    padding: 12px !important;
+  }
+}
+
+@media (max-width: 860px) {
+  #p5-calendar {
+    display: none !important;
+  }
+
+  .main-nowPlayingWidget-trackInfo .main-trackInfo-name {
+    font-size: 15px !important;
+  }
+}
+
+@media (max-width: 720px) {
+  .Root__now-playing-bar {
+    padding: 14px 8px 6px !important;
+  }
+
+  #p5-nameplate {
+    display: none !important;
+  }
+
+  #p5-transition {
+    top: 56px;
+  }
+}
+
+/* ==========================================================================
+   Reduced motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  #p5-calendar,
+  #p5-calendar:hover,
+  .main-card-card,
+  .main-cardImage-image,
+  .main-playButton-PlayButton button,
+  button.main-playButton-PlayButton,
+  [data-testid="play-button"],
+  .main-nowPlayingWidget-coverArtContainer,
+  .main-coverSlotCollapsed-container,
+  .p5-news-close,
+  .main-shelf-seeAll,
+  .main-shelf-showAll,
+  [data-encore-id="chip"],
+  .main-yourLibraryX-listItem,
+  .main-trackList-trackListRow,
+  .main-userWidget-box,
+  .main-actionBar-ActionBarPlayButtonContainer,
+  #p5-easter,
+  .p5-easter-star,
+  .main-nowPlayingBar-container {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  #p5-calendar:hover,
+  .main-card-card:hover,
+  .main-card-card:focus-within,
+  .main-card-cardContainer:hover .main-card-card,
+  .main-card-cardContainer:focus-within .main-card-card,
+  .main-playButton-PlayButton button:hover,
+  button.main-playButton-PlayButton:hover,
+  [data-testid="play-button"]:hover,
+  .main-nowPlayingBar-center .main-playButton-PlayButton button:hover,
+  .main-nowPlayingBar-center button.main-playButton-PlayButton:hover,
+  .main-nowPlayingBar-center [data-testid="control-button-playpause"]:hover,
+  .main-nowPlayingWidget-coverArtContainer:hover,
+  .main-coverSlotCollapsed-container:hover,
+  .main-userWidget-box:hover,
+  .main-userWidget-box:focus-visible,
+  .main-actionBar-ActionBarPlayButtonContainer:hover,
+  .main-trackList-trackListRow:hover,
+  .main-trackList-trackListRow:focus-within,
+  .main-yourLibraryX-listItem:hover,
+  .main-yourLibraryX-listItem:focus-within,
+  .main-rootlist-rootlistItem:hover,
+  .main-rootlist-rootlistItem:focus-within,
+  .main-card-PlayButtonContainer,
+  .main-card-cardContainer:hover .main-card-PlayButtonContainer,
+  .main-card-cardContainer:focus-within .main-card-PlayButtonContainer {
+    transform: none !important;
+  }
+
+  .p5-typing,
+  #p5-nameplate .p5-np-text.p5-pop,
+  body.p5-moon-midnight .p5-moon-glyph,
+  .main-card-card:hover .main-cardImage-image {
+    animation: none !important;
+  }
+
+  #p5-transition.p5-show {
+    animation: none !important;
+    visibility: hidden;
+  }
+}

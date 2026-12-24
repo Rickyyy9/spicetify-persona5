@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="velvetBg" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#03050D"/>
+      <stop offset="0.42" stop-color="#0A1435"/>
+      <stop offset="0.78" stop-color="#141033"/>
+      <stop offset="1" stop-color="#2A0710"/>
+    </linearGradient>
+    <radialGradient id="blueGlow" cx="0.5" cy="0.38" r="0.58">
+      <stop offset="0" stop-color="#3560FF" stop-opacity="0.34"/>
+      <stop offset="0.55" stop-color="#1B3FA8" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#060A18" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="curtain" x1="0" y1="0" x2="1" y2="0.2">
+      <stop offset="0" stop-color="#070A1B"/>
+      <stop offset="0.45" stop-color="#1A2F82"/>
+      <stop offset="0.7" stop-color="#0B1440"/>
+      <stop offset="1" stop-color="#05060F"/>
+    </linearGradient>
+    <linearGradient id="crimsonDrape" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0" stop-color="#36060E"/>
+      <stop offset="0.55" stop-color="#B00018"/>
+      <stop offset="1" stop-color="#26050A"/>
+    </linearGradient>
+    <linearGradient id="floorFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#060A18" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#02030A" stop-opacity="0.96"/>
+    </linearGradient>
+    <pattern id="dotsBlue" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="2.6" fill="#7FA0FF" opacity="0.32"/>
+    </pattern>
+    <pattern id="dotsPaper" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="2.4" fill="#F6F0E3" opacity="0.38"/>
+    </pattern>
+    <path id="star" d="M0 -12 3.5 -3.7 12 -3.7 5.2 2 7.4 10.2 0 5.4 -7.4 10.2 -5.4 2 -12 -3.7 -3.5 -3.7Z"/>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#velvetBg)"/>
+  <rect width="1600" height="1000" fill="url(#blueGlow)"/>
+
+  <!-- velvet drapes -->
+  <path d="M0 0h360c-26 180-40 392-8 620 20 142 12 280-18 380H0Z" fill="url(#curtain)"/>
+  <path d="M0 0h150c-8 210 10 418 32 604 16 142 10 270-4 396H0Z" fill="url(#curtain)" opacity="0.85"/>
+  <path d="M360 0c-26 180-40 392-8 620 20 142 12 280-18 380" fill="none" stroke="#5A7BFF" stroke-width="5" opacity="0.55"/>
+  <path d="M150 0c-8 210 10 418 32 604 16 142 10 270-4 396" fill="none" stroke="#0A090B" stroke-width="10" opacity="0.7"/>
+
+  <path d="M1600 0h-300c24 150 32 354 4 566-18 134-12 292 22 434h274Z" fill="url(#crimsonDrape)"/>
+  <path d="M1600 0h-112c10 190-6 370-28 536-18 138-12 284 8 464h132Z" fill="#1A0408" opacity="0.5"/>
+  <path d="M1300 0c24 150 32 354 4 566-18 134-12 292 22 434" fill="none" stroke="#F6F0E3" stroke-width="4" opacity="0.55"/>
+
+  <!-- dotted halo behind emblem -->
+  <circle cx="800" cy="430" r="420" fill="url(#dotsBlue)" opacity="0.5"/>
+  <circle cx="800" cy="430" r="520" fill="url(#dotsBlue)" opacity="0.2"/>
+
+  <!-- checkered velvet floor in perspective -->
+  <path d="M0 1000V756L470 646h660l470 110v244Z" fill="#060A18"/>
+  <g opacity="0.86">
+    <polygon points="470,646 690,646 596,714 330,714" fill="#1B3FA8"/>
+    <polygon points="910,646 1130,646 1270,714 1004,714" fill="#1B3FA8"/>
+    <polygon points="200,752 494,752 430,806 40,806" fill="#1B3FA8"/>
+    <polygon points="702,752 898,752 952,806 648,806" fill="#1B3FA8"/>
+    <polygon points="1106,752 1400,752 1560,806 1168,806" fill="#1B3FA8"/>
+    <polygon points="0,848 238,848 170,916 0,916" fill="#1B3FA8"/>
+    <polygon points="462,848 626,848 676,916 404,916" fill="#1B3FA8"/>
+    <polygon points="974,848 1138,848 1196,916 924,916" fill="#1B3FA8"/>
+    <polygon points="1362,848 1600,848 1600,916 1444,916" fill="#1B3FA8"/>
+    <polygon points="170,916 404,916 338,1000 0,1000 0,954" fill="#0A1435"/>
+    <polygon points="676,916 924,916 962,1000 610,1000" fill="#0A1435"/>
+    <polygon points="1196,916 1444,916 1600,1000 1226,1000" fill="#0A1435"/>
+  </g>
+  <g stroke="#5A7BFF" stroke-width="2" opacity="0.42">
+    <path d="M800 610 0 756M800 610l800 146M800 610 190 1000M800 610 470 1000M800 610l330 390M800 610l610 390M800 610-120 960M800 610l920 350"/>
+    <path d="M0 714h1600M0 752h1600M0 806h1600M0 848h1600M0 916h1600M0 954h1600"/>
+  </g>
+  <rect x="0" y="720" width="1600" height="280" fill="url(#floorFade)"/>
+
+  <!-- grand emblem: compass star + rings -->
+  <g transform="translate(800 420)">
+    <circle r="318" fill="#050813" opacity="0.72"/>
+    <circle r="318" fill="none" stroke="#5A7BFF" stroke-width="4" opacity="0.85"/>
+    <circle r="290" fill="none" stroke="#F6F0E3" stroke-width="2" stroke-dasharray="6 18" opacity="0.65"/>
+    <circle r="236" fill="none" stroke="#E60012" stroke-width="8" opacity="0.9"/>
+    <circle r="218" fill="none" stroke="#F6F0E3" stroke-width="2" opacity="0.38"/>
+
+    <!-- four long points -->
+    <g fill="#F6F0E3">
+      <polygon points="0,-398 26,-46 0,0 -26,-46"/>
+      <polygon points="0,398 26,46 0,0 -26,46"/>
+      <polygon points="-398,0 -46,26 0,0 -46,-26"/>
+      <polygon points="398,0 46,26 0,0 46,-26"/>
+    </g>
+    <g fill="#E60012" opacity="0.92">
+      <polygon points="280,-280 26,-48 0,0 -48,-26"/>
+      <polygon points="280,280 36,58 0,0 58,36"/>
+      <polygon points="-280,280 -36,58 0,0 -58,36"/>
+      <polygon points="-280,-280 -26,-48 0,0 -48,-26"/>
+    </g>
+
+    <!-- eight-point crimson star -->
+    <g transform="rotate(22.5)">
+      <polygon points="0,-198 38,-74 190,-190 74,-38 198,0 74,38 190,190 38,74 0,198 -38,74 -190,190 -74,38 -198,0 -74,-38 -190,-190 -38,-74" fill="#E60012" stroke="#0A090B" stroke-width="12" stroke-linejoin="miter"/>
+      <polygon points="0,-198 38,-74 190,-190 74,-38 198,0 74,38 190,190 38,74 0,198 -38,74 -190,190 -74,38 -198,0 -74,-38 -190,-190 -38,-74" fill="none" stroke="#F6F0E3" stroke-width="4" stroke-linejoin="miter"/>
+    </g>
+    <g transform="rotate(-22.5)">
+      <polygon points="0,-142 28,-54 136,-136 54,-28 142,0 54,28 136,136 28,54 0,142 -28,54 -136,136 -54,28 -142,0 -54,-28 -136,-136 -28,-54" fill="#1B3FA8"/>
+    </g>
+    <circle r="64" fill="#0A090B" stroke="#F6F0E3" stroke-width="5"/>
+    <use href="#star" transform="scale(4.2)" fill="#F6F0E3"/>
+    <circle r="12" fill="#E60012"/>
+  </g>
+
+  <!-- floating stars -->
+  <g fill="#F6F0E3">
+    <use href="#star" transform="translate(220 226) scale(2.1) rotate(-12)"/>
+    <use href="#star" transform="translate(438 132) scale(1.1) rotate(18)" opacity="0.8"/>
+    <use href="#star" transform="translate(1350 196) scale(2.4) rotate(14)"/>
+    <use href="#star" transform="translate(1190 110) scale(1.05) rotate(-16)" opacity="0.75"/>
+    <use href="#star" transform="translate(1458 600) scale(1.5) rotate(-8)"/>
+    <use href="#star" transform="translate(120 690) scale(1.4) rotate(10)"/>
+  </g>
+  <g fill="#E60012">
+    <use href="#star" transform="translate(560 250) scale(1.2) rotate(10)"/>
+    <use href="#star" transform="translate(980 150) scale(1.6) rotate(-14)"/>
+    <use href="#star" transform="translate(1470 372) scale(1.1) rotate(20)"/>
+    <use href="#star" transform="translate(270 540) scale(1.7) rotate(-18)"/>
+  </g>
+
+  <!-- lantern halos -->
+  <g fill="#5A7BFF" opacity="0.55">
+    <circle cx="470" cy="760" r="7"/><circle cx="1130" cy="760" r="7"/>
+    <circle cx="390" cy="840" r="5"/><circle cx="1210" cy="840" r="5"/>
+    <circle cx="470" cy="760" r="28" opacity="0.18"/><circle cx="1130" cy="760" r="28" opacity="0.18"/>
+  </g>
+
+  <!-- side labels -->
+  <g font-family="Impact, 'Arial Black', sans-serif" letter-spacing="6">
+    <text x="86" y="520" font-size="58" fill="#F6F0E3" opacity="0.7" transform="rotate(-90 86 520)">VELVET</text>
+    <text x="1512" y="820" font-size="46" fill="#F6F0E3" opacity="0.62" transform="rotate(-90 1512 820)">TRICKSTER</text>
+  </g>
+
+  <!-- bottom crimson strip and vignette -->
+  <path d="M0 1000V966l1600-90v124Z" fill="#0A090B"/>
+  <path d="M0 966 1600 876v14L0 980Z" fill="#E60012"/>
+  <rect width="1600" height="1000" fill="url(#dotsPaper)" opacity="0.06"/>
+</svg>
