@@ -841,8 +841,12 @@ button.main-playButton-PlayButton:active,
   color: var(--p5-accent-text) !important;
 }
 
-/* Filter chips: squared, condensed, red when selected. */
+/* Filter chips: squared, condensed, red when selected.
+   Encore paints each chip's fill on an inner <span> pill; reset that layer so
+   the outer square carries the whole tile and no rounded shape shows through. */
 [data-encore-id="chip"] {
+  color: var(--p5-fg-1) !important;
+  background-color: rgba(var(--p5-paper-rgb), 0.06) !important;
   font-family: var(--p5-font-condensed) !important;
   font-size: 14px !important;
   font-weight: 700 !important;
@@ -853,14 +857,33 @@ button.main-playButton-PlayButton:active,
   transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.16s var(--p5-ease);
 }
 
+[data-encore-id="chip"] span,
+[data-encore-id="chip"] [class*="chip__inner"] {
+  color: inherit !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+[data-encore-id="chip"]:hover span,
+[data-encore-id="chip"]:is([aria-checked="true"], [aria-selected="true"], [aria-pressed="true"]) span,
+[data-encore-id="chip"]:has([class*="chip__inner--selected"]) span {
+  background: transparent !important;
+  background-color: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
 [data-encore-id="chip"]:hover {
+  background-color: rgba(var(--p5-paper-rgb), 0.11) !important;
   border-color: var(--p5-accent) !important;
   transform: translateY(-1px);
 }
 
 [data-encore-id="chip"]:is([aria-checked="true"], [aria-selected="true"], [aria-pressed="true"]),
-[data-encore-id="chip"] > [class*="legacy-chip__inner--selected"],
-[data-encore-id="chip"]:has([class*="legacy-chip__inner--selected"]),
+[data-encore-id="chip"]:has([class*="chip__inner--selected"]),
 .main-home-filterChipsSectionActive {
   color: var(--p5-on-accent) !important;
   background: var(--p5-accent) !important;
@@ -869,7 +892,7 @@ button.main-playButton-PlayButton:active,
 }
 
 [data-encore-id="chip"]:is([aria-checked="true"], [aria-selected="true"], [aria-pressed="true"]) *,
-[data-encore-id="chip"] > [class*="legacy-chip__inner--selected"] * {
+[data-encore-id="chip"]:has([class*="chip__inner--selected"]) * {
   color: var(--p5-on-accent) !important;
   fill: var(--p5-on-accent) !important;
 }
