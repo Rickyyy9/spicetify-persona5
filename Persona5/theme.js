@@ -13,6 +13,8 @@
    - White guide-line slash on view changes, wallpaper switches and banners
    - Artist nameplate + typewriter title in the player bar
    - "TAKE YOUR HEART / NOW PLAYING" calling-card banner on song change
+   - Click sparks, ransom-letter cascade, card hover glint, calendar tick
+   - Secret "TIME TO STEAL" cut-in when typing p5 (outside text fields)
    - Full-moon-at-midnight easter egg, reduced-motion support
    ========================================================================== */
 
@@ -91,7 +93,7 @@
 
   /* ---------- Small helpers ---------- */
   const body = document.body;
-  const VERSION = "1.2.2";
+  const VERSION = "1.3.0";
   const LS = {
     wallpaper: "persona5:wallpaper",
     bg: "persona5:bg",
@@ -133,17 +135,19 @@
       calTitle: (part, phase) => `Click to change wallpaper · ${phase} · ${part}`,
       calAria: (date, month, weekday, part, phase) => `Date ${date} ${month}, ${weekday}, ${part}, moon phase ${phase}. Click to change wallpaper.`,
       changelog: [
-        "Filter chips are square again: Spotify's inner rounded pill layer is cleared, so the selected crimson tile and unselected chips show no circular fill or stray inner shadow.",
+        "Filter chips are square again: sub-chips such as Following no longer tuck under their parent chip, the inner rounded pill layer stays transparent, and selected chips are detected from ARIA state or selected classes.",
+        "New gimmicks: click sparks burst into a star and slash, cover cards flash a crimson glint on hover, ransom-note letters pop in one by one, and the calendar time ticks on every minute.",
+        "Secret heist cut-in: type p5 anywhere outside a text field to slam a TIME TO STEAL / TAKE YOUR HEART band across the screen (play/pause also fires the guide-line slash).",
         "Player controls fixed for real Spotify: the play/pause tile is square again without the white inner circle, previous/next stay paper, shuffle/repeat remain readable with a red tick when on, and secondary buttons use square hover tiles.",
         "Official Style Guide crimson (#E52823) across the palette, cards, wallpapers, and cursor. Small accent text now uses a brighter hover red (#FF2B3A) and crimson blocks use black text to clear WCAG AA.",
         "Ransom-note titles: short shelf and page headings get one boxed, inverted letter per word plus cut-paper tilts. Long titles stay clean, and screen readers hear the original text.",
         "A white guide-line slash now sweeps across view changes, wallpaper switches, and calling-card banners.",
-        "Comfort mode in the Persona 5 menu: stops the slash, banner, typewriter, and tilted decorations, and brightens secondary text.",
+        "Comfort mode in the Persona 5 menu: stops the slash, banner, typewriter, click sparks, card glint, and tilted decorations, and brightens secondary text.",
         "Phantom Calendar in the top bar: date, weekday, time of day, and moon phase. Click the calendar to cycle wallpapers.",
         "Three original offline SVG wallpapers: Shibuya Scramble, Velvet Blue, and Calling Card.",
         "Profile menu > Persona 5: wallpapers, Background off, Calling card transition, Angular frame, Album colors, Comfort mode, and What's new.",
         "TAKE YOUR HEART banner on song changes, typewriter title, and the FULL MOON midnight easter egg.",
-        "Respects prefers-reduced-motion (including live changes): banner, slash, typewriter, and large animations switch off.",
+        "Respects prefers-reduced-motion (including live changes): banner, slash, typewriter, click sparks, the secret cut-in, and large animations switch off.",
       ],
     },
     id: {
@@ -151,17 +155,19 @@
       calTitle: (part, phase) => `Klik untuk ganti wallpaper · ${phase} · ${part}`,
       calAria: (date, month, weekday, part, phase) => `Tanggal ${date} ${month}, hari ${weekday}, ${part}, fase bulan ${phase}. Klik untuk mengganti wallpaper.`,
       changelog: [
-        "Chip filter kembali kotak: lapisan pill bulat di dalam tombol dibersihkan, sehingga chip terpilih berwarna crimson dan chip lain tampil kotak tanpa isi atau bayangan lingkaran.",
+        "Chip filter kembali kotak: sub-chip seperti Following tidak lagi terselip di bawah chip induknya, lapisan pill bulat di dalam tombol tetap transparan, dan chip terpilih dikenali dari status ARIA atau kelas selected.",
+        "Gimik baru: klik memicu percikan bintang dan tebasan, kartu sampul berkilat crimson saat hover, huruf judul surat tebusan muncul satu per satu, dan waktu di kalender berganti dengan sentakan kecil tiap menit.",
+        "Cut-in rahasia: ketik p5 di luar kolom teks untuk menampilkan pita TIME TO STEAL / TAKE YOUR HEART melintasi layar (tombol play/pause juga memicu garis pemandu).",
         "Kontrol pemutar diperbaiki untuk Spotify asli: ubin play/pause kembali kotak tanpa lingkaran putih di dalamnya, sebelumnya/berikutnya tetap berwarna kertas, shuffle/repeat tetap terbaca dengan garis merah saat aktif, dan tombol sekunder memakai latar hover kotak.",
         "Merah panduan gaya resmi (#E52823) dipakai di palet, kartu, wallpaper, dan kursor. Teks aksen kecil kini memakai merah hover lebih terang (#FF2B3A) dan teks di blok merah menjadi hitam agar lolos WCAG AA.",
         "Judul surat tebusan: judul rak dan halaman yang pendek mendapat satu huruf terbalik dalam kotak per kata plus kemiringan potongan kertas. Judul panjang tetap polos, dan pembaca layar tetap mendengar teks aslinya.",
         "Garis pemandu putih melintas saat tampilan berganti, wallpaper diganti, dan banner calling card muncul.",
-        "Mode Nyaman di menu Persona 5: menghentikan garis tebas, banner, efek ketik, dan hiasan miring, serta mencerahkan teks sekunder.",
+        "Mode Nyaman di menu Persona 5: menghentikan garis tebas, banner, efek ketik, percikan klik, kilau kartu, dan hiasan miring, serta mencerahkan teks sekunder.",
         "Kalender Phantom di top bar: tanggal, hari, waktu, dan fase bulan. Klik kalender untuk mengganti wallpaper.",
         "Tiga wallpaper SVG orisinal yang berfungsi offline: Shibuya Scramble, Velvet Blue, dan Calling Card.",
         "Menu profil > Persona 5: wallpaper, Background off, Calling card transition, Angular frame, Album colors, Comfort mode, dan What's new.",
         "Banner TAKE YOUR HEART tiap ganti lagu, efek ketik pada judul, dan easter egg FULL MOON saat tengah malam.",
-        "Menghormati prefers-reduced-motion (termasuk perubahan langsung): banner, garis tebas, efek ketik, dan animasi besar dimatikan otomatis.",
+        "Menghormati prefers-reduced-motion (termasuk perubahan langsung): banner, garis tebas, efek ketik, percikan klik, cut-in rahasia, dan animasi besar dimatikan otomatis.",
       ],
     },
   };
@@ -303,7 +309,7 @@
   /* ---------- What's new ---------- */
   const CHANGELOG = [{
     version: VERSION,
-    date: "2026-12-24",
+    date: "2026-12-26",
     changes: COPY.changelog,
   }];
 
@@ -370,7 +376,10 @@
     } else {
       dialog.setAttribute("open", "");
     }
-    closeButton.focus();
+    // Focus the close button for keyboard users without jumping past the notes.
+    dialog.scrollTop = 0;
+    try { closeButton.focus({ preventScroll: true }); } catch (_) { closeButton.focus(); }
+    dialog.scrollTop = 0;
   }
 
   /* ---------- White guide-line slash (view changes, wallpaper switches, banners) ---------- */
@@ -440,6 +449,7 @@
     wrap.className = "p5-ransom";
     wrap.setAttribute("aria-hidden", "true");
 
+    let charIndex = 0;
     words.forEach((word, wordIndex) => {
       if (wordIndex > 0) wrap.appendChild(document.createTextNode(" "));
       const wordEl = document.createElement("span");
@@ -461,6 +471,9 @@
         const span = document.createElement("span");
         span.className = "p5-rl";
         span.textContent = ch;
+        // Stagger the cut-out letters when a heading is first enhanced.
+        span.style.setProperty("--p5-rl-i", String(Math.min(charIndex, 18)));
+        charIndex++;
         if (/[A-Za-z0-9]/.test(ch)) {
           const h = hashText(`${word}:${i}:${ch}`);
           const rot = (((h % 7) - 3) * 0.85).toFixed(2);
@@ -540,8 +553,11 @@
     if (comfortOn) {
       banner.classList.remove("p5-show");
       slash.classList.remove("p5-cut");
+      calendar.classList.remove("p5-tick");
+      steal.classList.remove("p5-show");
       nameplateText.classList.remove("p5-pop");
-      getTypingTarget().classList.remove("p5-typing");
+      const typingTarget = getTypingTarget();
+      if (typingTarget) typingTarget.classList.remove("p5-typing");
     }
     refreshRansom();
     if (showNote) notify(`Comfort mode ${comfortOn ? "ON" : "OFF"}`);
@@ -693,6 +709,9 @@
       '<span class="p5-moon-label"></span>' +
     "</span>";
   calendar.addEventListener("click", cycleWallpaper);
+  calendar.addEventListener("animationend", (event) => {
+    if (event.target === calendar.querySelector(".p5-cal-time")) calendar.classList.remove("p5-tick");
+  });
 
   function mountCalendar() {
     const right = document.querySelector(".main-globalNav-contentRight");
@@ -707,6 +726,8 @@
     }
   }
 
+  let lastCalendarMinute = null;
+
   function updateCalendar() {
     const now = new Date();
     const phase = moonPhase(now);
@@ -714,6 +735,13 @@
     const part = timeOfDay(hour);
     const day = DAYS[now.getDay()];
     const month = MONTHS[now.getMonth()];
+
+    // A small snap on the time label when the minute rolls over.
+    const minute = now.getMinutes();
+    if (lastCalendarMinute !== null && lastCalendarMinute !== minute && !reduceMotion && !comfortOn) {
+      restartAnimation(calendar, "p5-tick");
+    }
+    lastCalendarMinute = minute;
 
     calendar.querySelector(".p5-cal-date b").textContent = String(now.getDate()).padStart(2, "0");
     calendar.querySelector(".p5-cal-date small").textContent = month;
@@ -845,6 +873,83 @@
     '<div class="p5-easter-word">FULL MOON</div>';
   body.appendChild(easter);
 
+  /* ---------- Click sparks: a tiny star + slash where the pointer lands ---------- */
+  let lastSparkAt = 0;
+
+  function spawnSpark(x, y) {
+    if (reduceMotion || comfortOn || document.hidden) return;
+    const now = Date.now();
+    if (now - lastSparkAt < 78) return;
+    lastSparkAt = now;
+    const spark = document.createElement("span");
+    spark.className = "p5-spark";
+    spark.setAttribute("aria-hidden", "true");
+    spark.style.left = `${Math.round(x)}px`;
+    spark.style.top = `${Math.round(y)}px`;
+    spark.addEventListener("animationend", (event) => {
+      if (event.target === spark) spark.remove();
+    });
+    body.appendChild(spark);
+    setTimeout(() => spark.remove(), 700);
+  }
+
+  document.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    spawnSpark(event.clientX, event.clientY);
+  }, { capture: true, passive: true });
+
+  /* ---------- Secret "TIME TO STEAL" cut-in (type p5 outside text fields) ---------- */
+  const steal = document.createElement("div");
+  steal.id = "p5-steal";
+  steal.setAttribute("aria-hidden", "true");
+  steal.innerHTML =
+    '<div class="p5-steal-band">' +
+      '<span class="p5-steal-kicker">TIME TO STEAL</span>' +
+      '<strong class="p5-steal-word">TAKE YOUR HEART</strong>' +
+    "</div>";
+  body.appendChild(steal);
+
+  let stealTimer = 0;
+  let keyBuffer = "";
+
+  function triggerSteal() {
+    if (reduceMotion || comfortOn || document.hidden) return false;
+    restartAnimation(steal, "p5-show");
+    playSlash();
+    clearTimeout(stealTimer);
+    stealTimer = setTimeout(() => steal.classList.remove("p5-show"), 2300);
+    return true;
+  }
+
+  window.addEventListener("keydown", (event) => {
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+    const target = event.target;
+    if (target && (target.isContentEditable || /^(input|textarea|select)$/i.test(target.tagName || ""))) {
+      keyBuffer = "";
+      return;
+    }
+    if (typeof event.key !== "string" || event.key.length !== 1) return;
+    keyBuffer = (keyBuffer + event.key.toLowerCase()).slice(-8);
+    if (keyBuffer.endsWith("p5")) {
+      keyBuffer = "";
+      triggerSteal();
+    }
+  });
+
+  /* ---------- Play/pause also fires the guide-line slash ---------- */
+  const PLAY_TOGGLE_SELECTOR = [
+    '[data-testid="control-button-playpause"]',
+    '[data-testid="play-button"]',
+    ".main-playButton-PlayButton button",
+    "button.main-playButton-PlayButton",
+    ".main-playPauseButton-button",
+  ].join(", ");
+
+  document.addEventListener("click", (event) => {
+    const target = event.target instanceof Element ? event.target.closest(PLAY_TOGGLE_SELECTOR) : null;
+    if (target) playSlash();
+  }, true);
+
   /* ---------- Wiring ---------- */
   setupMenu();
   setWallpaper(wall, false, bgOn);
@@ -878,8 +983,11 @@
     if (reduceMotion) {
       banner.classList.remove("p5-show");
       slash.classList.remove("p5-cut");
+      calendar.classList.remove("p5-tick");
+      steal.classList.remove("p5-show");
       nameplateText.classList.remove("p5-pop");
-      getTypingTarget().classList.remove("p5-typing");
+      const typingTarget = getTypingTarget();
+      if (typingTarget) typingTarget.classList.remove("p5-typing");
     }
     refreshRansom();
   };

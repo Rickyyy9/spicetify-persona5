@@ -15,7 +15,7 @@
    09. Entity header, home & now playing view
    10. Player bar (nameplate, calling card art, typewriter title)
    11. Menus, notifications & What's new dialog
-   12. Song-change banner, guide-line slash & full-moon easter egg
+   12. Song-change banner, guide-line slash, gimmicks & full-moon easter egg
    13. Angular-frame toggle, Comfort mode & reduced motion
    ========================================================================== */
 
@@ -309,6 +309,11 @@ body.p5-bg .main-home-filterChipsSection {
   color: rgba(11, 10, 12, 0.74);
 }
 
+/* Minute rollover: the time-of-day label snaps into place (theme.js). */
+#p5-calendar.p5-tick .p5-cal-time {
+  animation: p5-time-tick 0.45s var(--p5-ease) both;
+}
+
 .p5-cal-moon {
   display: flex;
   flex-direction: column;
@@ -574,6 +579,8 @@ body.p5-moon-midnight .p5-moon-glyph {
   line-height: inherit;
   transform: translateY(var(--p5-rl-y, 0em)) rotate(var(--p5-rl-r, 0deg)) scale(var(--p5-rl-s, 1));
   transform-origin: 50% 62%;
+  animation: p5-rl-in 0.34s var(--p5-ease) both;
+  animation-delay: calc(var(--p5-rl-i, 0) * 16ms);
 }
 
 .p5-ransom .p5-rl-box {
@@ -699,6 +706,37 @@ body.p5-moon-midnight .p5-moon-glyph {
 
 .main-card-card:hover .main-cardImage-image {
   transform: scale(1.04);
+}
+
+/* Hover glint: a fast paper/crimson reflection sweeps across the cover art. */
+.main-cardImage-imageWrapper {
+  position: relative;
+}
+
+.main-cardImage-imageWrapper::after {
+  content: "";
+  position: absolute;
+  inset: -25% -70%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 42%,
+    rgba(var(--p5-paper-rgb), 0.32) 50%,
+    rgba(var(--p5-accent-rgb), 0.62) 55%,
+    transparent 63%
+  );
+  transform: translateX(-70%) skewX(-10deg);
+  transition: transform 0.55s var(--p5-ease), opacity 0.18s ease;
+}
+
+.main-card-card:hover .main-cardImage-imageWrapper::after,
+.main-card-card:focus-within .main-cardImage-imageWrapper::after,
+.main-card-cardContainer:hover .main-cardImage-imageWrapper::after,
+.main-card-cardContainer:focus-within .main-cardImage-imageWrapper::after {
+  opacity: 1;
+  transform: translateX(70%) skewX(-10deg);
 }
 
 .main-card-cardTitle,
@@ -842,11 +880,15 @@ button.main-playButton-PlayButton:active,
 }
 
 /* Filter chips: squared, condensed, red when selected.
-   Encore paints each chip's fill on an inner <span> pill; reset that layer so
-   the outer square carries the whole tile and no rounded shape shows through. */
+   Encore paints each legacy chip's fill on an inner <span> pill and stacks
+   sub-chips ("Following") under their parent chip with negative margins,
+   extra padding and a gradient. Reset the inner pill, un-stack the sub-chips
+   so every chip is an independent square, and detect the selected chip from
+   ARIA state or selected classes (whichever the current Spotify build uses). */
 [data-encore-id="chip"] {
   color: var(--p5-fg-1) !important;
   background-color: rgba(var(--p5-paper-rgb), 0.06) !important;
+  background-image: none !important;
   font-family: var(--p5-font-condensed) !important;
   font-size: 14px !important;
   font-weight: 700 !important;
@@ -857,19 +899,48 @@ button.main-playButton-PlayButton:active,
   transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.16s var(--p5-ease);
 }
 
-[data-encore-id="chip"] span,
+/* Un-stack secondary / sub-chips: Spotify pulls them left under the selected
+   parent chip with hashed helper classes (wrapper margin + chip margin/padding
+   + gradient) that change every build. Neutralise the effect structurally so
+   "Podcasts" and "Following" stay separate square tiles. */
+div:has(> [data-encore-id="chip"]),
+[data-carousel-item]:has(> [data-encore-id="chip"]) {
+  margin-inline-start: 0 !important;
+  z-index: auto !important;
+}
+
+[data-encore-id="chip"][class*="legacy-chip"] {
+  margin-inline-start: 0 !important;
+  padding: 0 !important;
+  z-index: auto !important;
+}
+
+[data-encore-id="chip"]:not([class*="legacy-chip"]) {
+  margin-inline-start: 0 !important;
+  padding-block: 4px !important;
+  padding-inline: 12px !important;
+}
+
+/* Legacy chip and new chip wrapper/label layers stay transparent so only the
+   outer square paints. Nested spans (e.g. the Pinned count badge) keep their
+   own styling. */
+[data-encore-id="chip"] > span,
 [data-encore-id="chip"] [class*="chip__inner"] {
   color: inherit !important;
   background: transparent !important;
   background-color: transparent !important;
+  background-image: none !important;
   border: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
 }
 
-[data-encore-id="chip"]:hover span,
-[data-encore-id="chip"]:is([aria-checked="true"], [aria-selected="true"], [aria-pressed="true"]) span,
-[data-encore-id="chip"]:has([class*="chip__inner--selected"]) span {
+[data-encore-id="chip"] [class*="legacy-chip__inner--secondary"] {
+  padding-inline-start: var(--encore-spacing-tighter, 12px) !important;
+}
+
+[data-encore-id="chip"]:hover > span,
+[data-encore-id="chip"]:hover [class*="chip__inner"] {
   background: transparent !important;
   background-color: transparent !important;
   border-radius: 0 !important;
@@ -878,23 +949,43 @@ button.main-playButton-PlayButton:active,
 
 [data-encore-id="chip"]:hover {
   background-color: rgba(var(--p5-paper-rgb), 0.11) !important;
+  background-image: none !important;
   border-color: var(--p5-accent) !important;
   transform: translateY(-1px);
 }
 
-[data-encore-id="chip"]:is([aria-checked="true"], [aria-selected="true"], [aria-pressed="true"]),
+[data-encore-id="chip"]:is(
+  [aria-checked="true"],
+  [aria-selected="true"],
+  [aria-pressed="true"],
+  [class*="chip--selected"],
+  [data-selected="true"]
+),
 [data-encore-id="chip"]:has([class*="chip__inner--selected"]),
-.main-home-filterChipsSectionActive {
+[data-encore-id="chip"].main-home-filterChipsSectionActive {
   color: var(--p5-on-accent) !important;
   background: var(--p5-accent) !important;
+  background-image: none !important;
   border-color: var(--p5-ink) !important;
   box-shadow: 2px 2px 0 var(--p5-paper) !important;
 }
 
-[data-encore-id="chip"]:is([aria-checked="true"], [aria-selected="true"], [aria-pressed="true"]) *,
-[data-encore-id="chip"]:has([class*="chip__inner--selected"]) * {
+[data-encore-id="chip"]:is(
+  [aria-checked="true"],
+  [aria-selected="true"],
+  [aria-pressed="true"],
+  [class*="chip--selected"],
+  [data-selected="true"]
+) *,
+[data-encore-id="chip"]:has([class*="chip__inner--selected"]) *,
+[data-encore-id="chip"].main-home-filterChipsSectionActive * {
   color: var(--p5-on-accent) !important;
   fill: var(--p5-on-accent) !important;
+}
+
+/* Nested spans such as the Pinned count badge stay square too. */
+[data-encore-id="chip"] [class*="chip__inner"] > span {
+  border-radius: 0 !important;
 }
 
 /* Progress & volume bars. */
@@ -1864,7 +1955,7 @@ button.main-playButton-PlayButton:active,
 }
 
 /* ==========================================================================
-   12. Song-change banner, guide-line slash & full-moon easter egg
+   12. Song-change banner, guide-line slash, gimmicks & full-moon easter egg
    ========================================================================== */
 
 /* White guide-line slash (theme.js): sweeps once per view change.
@@ -2202,6 +2293,139 @@ body:not(.p5-angular) .main-nowPlayingBar-container::after {
   to { transform: rotate(360deg); }
 }
 
+@keyframes p5-rl-in {
+  from { opacity: 0; translate: 0 0.42em; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes p5-time-tick {
+  0% { opacity: 0.35; transform: translateY(-5px) skewX(-8deg); }
+  100% { opacity: 1; transform: translateY(0) skewX(0deg); }
+}
+
+/* ==========================================================================
+   Click spark + secret "TIME TO STEAL" cut-in (injected by theme.js)
+   ========================================================================== */
+
+.p5-spark {
+  position: fixed;
+  z-index: 2147483600;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  pointer-events: none;
+  animation: p5-spark 0.5s var(--p5-ease) both;
+}
+
+.p5-spark::before,
+.p5-spark::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.p5-spark::before {
+  inset: 5px;
+  background: var(--p5-accent);
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  filter: drop-shadow(2px 2px 0 var(--p5-paper));
+}
+
+.p5-spark::after {
+  top: 50%;
+  left: 50%;
+  width: 74px;
+  height: 3px;
+  margin: -1.5px 0 0 -37px;
+  background: var(--p5-paper);
+  transform: rotate(-32deg);
+  box-shadow: 0 -6px 0 -1px var(--p5-accent);
+}
+
+@keyframes p5-spark {
+  0% { opacity: 0; transform: scale(0.35) rotate(-45deg); }
+  25% { opacity: 1; transform: scale(1.12) rotate(-10deg); }
+  70% { opacity: 1; transform: scale(0.96) rotate(18deg); }
+  100% { opacity: 0; transform: scale(1.45) rotate(42deg); }
+}
+
+#p5-steal {
+  position: fixed;
+  inset: 0;
+  z-index: 2147482700;
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+}
+
+#p5-steal.p5-show {
+  visibility: visible;
+  animation: p5-steal-fade 2.2s linear both;
+}
+
+.p5-steal-band {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 150vw;
+  padding: 26px 0 22px;
+  color: var(--p5-on-accent);
+  background:
+    radial-gradient(rgba(11, 10, 12, 0.28) 1.5px, transparent 1.8px) 0 0 / 12px 12px,
+    var(--p5-accent);
+  border-top: 8px solid var(--p5-ink);
+  border-bottom: 8px solid var(--p5-ink);
+  box-shadow: 0 12px 0 var(--p5-paper), 0 -12px 0 var(--p5-paper);
+  transform: rotate(-5deg) translateX(-140vw);
+}
+
+#p5-steal.p5-show .p5-steal-band {
+  animation: p5-steal-band 2.2s var(--p5-ease-cut) both;
+}
+
+.p5-steal-kicker {
+  font-family: var(--p5-font-condensed);
+  font-size: clamp(14px, 2.2vw, 24px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+}
+
+.p5-steal-word {
+  font-family: var(--p5-font-display);
+  font-size: clamp(52px, 11vw, 150px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-shadow: 5px 5px 0 var(--p5-paper);
+}
+
+@keyframes p5-steal-fade {
+  0% { opacity: 0; }
+  6% { opacity: 1; }
+  84% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes p5-steal-band {
+  0% { transform: rotate(-5deg) translateX(-140vw); }
+  14% { transform: rotate(-5deg) translateX(2vw); }
+  18% { transform: rotate(-5deg) translateX(0); }
+  82% { transform: rotate(-5deg) translateX(0); }
+  100% { transform: rotate(-5deg) translateX(140vw); }
+}
+
 /* ==========================================================================
    Responsive tweaks
    ========================================================================== */
@@ -2345,8 +2569,15 @@ body.p5-comfort :is(
 body.p5-comfort .p5-typing,
 body.p5-comfort #p5-nameplate .p5-np-text.p5-pop,
 body.p5-comfort .p5-moon-glyph,
-body.p5-comfort .p5-easter-star {
+body.p5-comfort .p5-easter-star,
+body.p5-comfort #p5-calendar.p5-tick .p5-cal-time,
+body.p5-comfort .p5-spark,
+body.p5-comfort .p5-steal-band {
   animation: none !important;
+}
+
+body.p5-comfort .main-cardImage-imageWrapper::after {
+  display: none !important;
 }
 
 body.p5-comfort .main-nowPlayingBar-center button::after {
@@ -2354,7 +2585,8 @@ body.p5-comfort .main-nowPlayingBar-center button::after {
 }
 
 body.p5-comfort #p5-transition,
-body.p5-comfort #p5-guide-line {
+body.p5-comfort #p5-guide-line,
+body.p5-comfort #p5-steal {
   display: none !important;
 }
 
@@ -2450,7 +2682,20 @@ body.p5-comfort #p5-guide-line {
   }
 
   .p5-ransom .p5-rl {
+    animation: none !important;
+    opacity: 1 !important;
+    translate: none !important;
     transform: none !important;
+  }
+
+  .main-cardImage-imageWrapper::after,
+  .p5-spark,
+  #p5-steal {
+    display: none !important;
+  }
+
+  #p5-calendar.p5-tick .p5-cal-time {
+    animation: none !important;
   }
 
   #p5-transition.p5-show {
