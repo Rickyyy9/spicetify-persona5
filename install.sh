@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Persona 5 theme for Spicetify - Linux / macOS installer.
+# Persona 5 Royal theme for Spicetify - Linux / macOS installer.
 #
 # Usage (from this folder):
 #   ./install.sh            copy, configure and apply
@@ -21,7 +21,7 @@ fi
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SRC="$SCRIPT_DIR/Persona5"
 
-for file in color.ini user.css theme.js assets/p5-bg-shibuya.svg assets/p5-bg-velvet.svg assets/p5-bg-heist.svg; do
+for file in color.ini user.css theme.js assets/p5-bg-shibuya.svg assets/p5-bg-velvet.svg assets/p5-bg-heist.svg assets/p5-deal.svg; do
   if [ ! -f "$SRC/$file" ]; then
     echo "Theme files are incomplete: missing Persona5/$file" >&2
     exit 1
@@ -62,12 +62,12 @@ else
     echo "First apply failed, trying 'spicetify backup apply'..."
     spicetify backup apply
   fi
-  echo "Done. Persona 5 is active."
+  echo "Done. Persona 5 Royal is active."
 fi
 
 echo
 echo "Tip: click the Phantom Calendar in Spotify's top bar to cycle wallpapers,"
-echo "or open your profile menu > Persona 5 for all options."
+echo "or open your profile menu > Persona 5 Royal for all options."
 if [ -n "$PREV_THEME" ] && [ "$PREV_THEME" != "Persona5" ]; then
   echo "To return to your previous theme: spicetify config current_theme $PREV_THEME${PREV_SCHEME:+ color_scheme $PREV_SCHEME}; spicetify apply"
 fi

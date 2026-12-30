@@ -1,21 +1,19 @@
 /* ==========================================================================
-   Persona 5 — Spicetify theme script
+   Persona 5 Royal — Spicetify theme script
    Original implementation inspired in spirit by mfayaadh/spicetify-persona.
    No code or assets from that project are copied; see README.md.
 
    Features:
    - P5 palette fallback (works even if the Spicetify colour scheme fails)
-   - Profile menu > Persona 5: wallpapers, Background off, transition,
+   - Profile menu > Persona 5 Royal: wallpapers, Background off, Baton Pass,
      angular frame, album colours, Comfort mode, What's new
    - Top-bar Phantom Calendar (date, weekday, time of day, moon phase)
    - Clicking the calendar cycles the original SVG wallpapers
-   - Ransom-note shelf titles: one boxed, inverted letter per word
-   - White guide-line slash on view changes, wallpaper switches and banners
-   - Artist nameplate + typewriter title in the player bar
-   - "TAKE YOUR HEART / NOW PLAYING" calling-card banner on song change
-   - Click sparks, ransom-letter cascade, card hover glint, calendar tick
+   - Cut-paper shelf titles: one strip per word, one accent strip
+   - Playlist entrance, Baton Pass and paired Now Playing credits
+   - Calendar changes on the day or time period, not each minute
    - Secret "TIME TO STEAL" cut-in when typing p5 (outside text fields)
-   - Full-moon-at-midnight easter egg, reduced-motion support
+   - Calendar-local full moon detail, reduced-motion support
    ========================================================================== */
 
 (function persona5(paletteApplied = false) {
@@ -93,7 +91,8 @@
 
   /* ---------- Small helpers ---------- */
   const body = document.body;
-  const VERSION = "1.3.0";
+  const VERSION = "1.4.0";
+  const THEME_NAME = "Persona 5 Royal";
   const LS = {
     wallpaper: "persona5:wallpaper",
     bg: "persona5:bg",
@@ -102,7 +101,6 @@
     album: "persona5:album-colors",
     comfort: "persona5:comfort",
     seen: "persona5:seen-version",
-    moon: "persona5:moon-seen",
   };
   const MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
@@ -135,19 +133,10 @@
       calTitle: (part, phase) => `Click to change wallpaper · ${phase} · ${part}`,
       calAria: (date, month, weekday, part, phase) => `Date ${date} ${month}, ${weekday}, ${part}, moon phase ${phase}. Click to change wallpaper.`,
       changelog: [
-        "Filter chips are square again: sub-chips such as Following no longer tuck under their parent chip, the inner rounded pill layer stays transparent, and selected chips are detected from ARIA state or selected classes.",
-        "New gimmicks: click sparks burst into a star and slash, cover cards flash a crimson glint on hover, ransom-note letters pop in one by one, and the calendar time ticks on every minute.",
-        "Secret heist cut-in: type p5 anywhere outside a text field to slam a TIME TO STEAL / TAKE YOUR HEART band across the screen (play/pause also fires the guide-line slash).",
-        "Player controls fixed for real Spotify: the play/pause tile is square again without the white inner circle, previous/next stay paper, shuffle/repeat remain readable with a red tick when on, and secondary buttons use square hover tiles.",
-        "Official Style Guide crimson (#E52823) across the palette, cards, wallpapers, and cursor. Small accent text now uses a brighter hover red (#FF2B3A) and crimson blocks use black text to clear WCAG AA.",
-        "Ransom-note titles: short shelf and page headings get one boxed, inverted letter per word plus cut-paper tilts. Long titles stay clean, and screen readers hear the original text.",
-        "A white guide-line slash now sweeps across view changes, wallpaper switches, and calling-card banners.",
-        "Comfort mode in the Persona 5 menu: stops the slash, banner, typewriter, click sparks, card glint, and tilted decorations, and brightens secondary text.",
-        "Phantom Calendar in the top bar: date, weekday, time of day, and moon phase. Click the calendar to cycle wallpapers.",
-        "Three original offline SVG wallpapers: Shibuya Scramble, Velvet Blue, and Calling Card.",
-        "Profile menu > Persona 5: wallpapers, Background off, Calling card transition, Angular frame, Album colors, Comfort mode, and What's new.",
-        "TAKE YOUR HEART banner on song changes, typewriter title, and the FULL MOON midnight easter egg.",
-        "Respects prefers-reduced-motion (including live changes): banner, slash, typewriter, click sparks, the secret cut-in, and large animations switch off.",
+        "Baton Pass: a paper slash runs along the player when the song changes. The dock has a layered ivory edge even at rest, and a marker lands on the playing row when visible. Toggle the animation in the profile menu.",
+        "Playlist and album headers become comic panels with original calling-card art. The playlist slash clears wrapped titles, album covers stay intact, and supported Home shelves get paper captions. Comfort mode keeps the simpler layout.",
+        "Showtime: two linked artists share the spotlight in Now Playing. The player keeps one byline, without a song banner or click sparks.",
+        "Filter chips stay square and separate. Comfort mode and reduced motion still turn off the decorative motion and restore plain headings.",
       ],
     },
     id: {
@@ -155,19 +144,10 @@
       calTitle: (part, phase) => `Klik untuk ganti wallpaper · ${phase} · ${part}`,
       calAria: (date, month, weekday, part, phase) => `Tanggal ${date} ${month}, hari ${weekday}, ${part}, fase bulan ${phase}. Klik untuk mengganti wallpaper.`,
       changelog: [
-        "Chip filter kembali kotak: sub-chip seperti Following tidak lagi terselip di bawah chip induknya, lapisan pill bulat di dalam tombol tetap transparan, dan chip terpilih dikenali dari status ARIA atau kelas selected.",
-        "Gimik baru: klik memicu percikan bintang dan tebasan, kartu sampul berkilat crimson saat hover, huruf judul surat tebusan muncul satu per satu, dan waktu di kalender berganti dengan sentakan kecil tiap menit.",
-        "Cut-in rahasia: ketik p5 di luar kolom teks untuk menampilkan pita TIME TO STEAL / TAKE YOUR HEART melintasi layar (tombol play/pause juga memicu garis pemandu).",
-        "Kontrol pemutar diperbaiki untuk Spotify asli: ubin play/pause kembali kotak tanpa lingkaran putih di dalamnya, sebelumnya/berikutnya tetap berwarna kertas, shuffle/repeat tetap terbaca dengan garis merah saat aktif, dan tombol sekunder memakai latar hover kotak.",
-        "Merah panduan gaya resmi (#E52823) dipakai di palet, kartu, wallpaper, dan kursor. Teks aksen kecil kini memakai merah hover lebih terang (#FF2B3A) dan teks di blok merah menjadi hitam agar lolos WCAG AA.",
-        "Judul surat tebusan: judul rak dan halaman yang pendek mendapat satu huruf terbalik dalam kotak per kata plus kemiringan potongan kertas. Judul panjang tetap polos, dan pembaca layar tetap mendengar teks aslinya.",
-        "Garis pemandu putih melintas saat tampilan berganti, wallpaper diganti, dan banner calling card muncul.",
-        "Mode Nyaman di menu Persona 5: menghentikan garis tebas, banner, efek ketik, percikan klik, kilau kartu, dan hiasan miring, serta mencerahkan teks sekunder.",
-        "Kalender Phantom di top bar: tanggal, hari, waktu, dan fase bulan. Klik kalender untuk mengganti wallpaper.",
-        "Tiga wallpaper SVG orisinal yang berfungsi offline: Shibuya Scramble, Velvet Blue, dan Calling Card.",
-        "Menu profil > Persona 5: wallpaper, Background off, Calling card transition, Angular frame, Album colors, Comfort mode, dan What's new.",
-        "Banner TAKE YOUR HEART tiap ganti lagu, efek ketik pada judul, dan easter egg FULL MOON saat tengah malam.",
-        "Menghormati prefers-reduced-motion (termasuk perubahan langsung): banner, garis tebas, efek ketik, percikan klik, cut-in rahasia, dan animasi besar dimatikan otomatis.",
+        "Baton Pass: garis kertas menyapu tepi pemutar saat lagu berganti. Bingkai putih gading tetap terlihat berlapis saat pemutar diam, dan penanda pindah ke baris lagu jika terlihat. Atur animasinya lewat menu profil.",
+        "Daftar putar dan album tampil seperti panel komik dengan ilustrasi kartu tantangan orisinal. Garis berada di bawah judul daftar putar meski judulnya panjang, sampul album tetap utuh, dan judul kartu di rak Beranda yang didukung tampil di atas potongan kertas. Comfort mode memakai tata letak yang lebih tenang.",
+        "Showtime: dua tautan artis tampil berdampingan di Now Playing. Nama artis di pemutar tidak lagi berulang. Banner lagu dan percikan klik dihapus.",
+        "Chip filter tetap kotak dan terpisah. Comfort mode dan pengurangan gerak tetap menghentikan animasi dekoratif dan mengembalikan judul polos.",
       ],
     },
   };
@@ -309,7 +289,7 @@
   /* ---------- What's new ---------- */
   const CHANGELOG = [{
     version: VERSION,
-    date: "2026-12-26",
+    date: "2026-12-27",
     changes: COPY.changelog,
   }];
 
@@ -326,7 +306,7 @@
     dialog.innerHTML =
       '<header class="p5-news-head">' +
         '<span class="p5-news-kicker">PHANTOM THIEVES // UPDATE LOG</span>' +
-        '<h2 id="p5-whats-new-title"></h2>' +
+        '<h2 id="p5-whats-new-title"><span></span> <span class="p5-news-version"></span></h2>' +
       "</header>" +
       '<div class="p5-news-body">' +
         '<p class="p5-news-date"></p>' +
@@ -337,7 +317,8 @@
         '<button type="button" class="p5-news-close">GOT IT</button>' +
       "</footer>";
 
-    dialog.querySelector("h2").textContent = `PERSONA 5 — v${VERSION}`;
+    dialog.querySelector("h2 > span").textContent = THEME_NAME.toUpperCase();
+    dialog.querySelector(".p5-news-version").textContent = `— v${VERSION}`;
     dialog.querySelector(".p5-news-date").textContent = `${COPY.released} ${CHANGELOG[0].date}`;
     const list = dialog.querySelector(".p5-news-list");
     for (const change of CHANGELOG[0].changes) {
@@ -370,7 +351,6 @@
     });
 
     document.body.appendChild(dialog);
-    playSlash();
     if (typeof dialog.showModal === "function") {
       try { dialog.showModal(); } catch (_) { dialog.setAttribute("open", ""); }
     } else {
@@ -382,43 +362,76 @@
     dialog.scrollTop = 0;
   }
 
-  /* ---------- White guide-line slash (view changes, wallpaper switches, banners) ---------- */
-  const slash = document.createElement("div");
-  slash.id = "p5-guide-line";
-  slash.setAttribute("aria-hidden", "true");
-  body.appendChild(slash);
-  slash.addEventListener("animationend", (event) => {
-    if (event.target === slash) slash.classList.remove("p5-cut");
-  });
-  let lastSlashAt = 0;
-
-  function playSlash() {
-    if (reduceMotion || comfortOn || document.hidden) return;
-    const now = Date.now();
-    if (now - lastSlashAt < 220) return;
-    lastSlashAt = now;
-    restartAnimation(slash, "p5-cut");
+  /* ---------- Playlist entrance: wait for the new heading, not just a click ---------- */
+  const historyApi = Spicetify.Platform?.History;
+  const headerSelector = ".Root__main-view .main-entityHeader-container";
+  const playlistSelector = '[data-testid="playlist-page"]';
+  let styledHeader = null;
+  let styledAlbum = null;
+  function routePath(location) {
+    const path = location?.pathname || historyApi?.location?.pathname || window.location.pathname;
+    return path.replace(/\/+$/, "");
   }
 
-  function handleRouteChange() {
-    playSlash();
+  let currentPath = routePath();
+  let previousHeader = document.querySelector(headerSelector);
+  let previousTitle = previousHeader?.querySelector(".main-entityHeader-title")?.textContent;
+  let pendingEntrance = 0;
+
+  function updateEntrance() {
+    const header = document.querySelector(headerSelector);
+    const title = header?.querySelector(".main-entityHeader-title")?.textContent;
+    const page = header?.closest(playlistSelector);
+    const album = header?.closest('[data-testid="album-page"]');
+    const plainTitle = !!title?.trim() && (title.length > 24 || !/^[A-Za-z0-9 .&'!?-]+$/.test(title));
+    const albumHeader = album ? header : null;
+    if (styledAlbum !== albumHeader) styledAlbum?.classList.remove("p5-album-plain-title");
+    styledAlbum = albumHeader;
+    styledAlbum?.classList.toggle("p5-album-plain-title", plainTitle);
+
+    const playlist = header && !album && (page || /\/playlist\/[^/]+$/.test(currentPath));
+    if (styledHeader !== header || !playlist) {
+      styledHeader?.classList.remove("p5-playlist", "p5-plain-title", "p5-arrive");
+      styledHeader = playlist ? header : null;
+    }
+    if (!header || !title?.trim()) return;
+    if (playlist) {
+      header.classList.add("p5-playlist");
+      header.classList.toggle("p5-plain-title", plainTitle);
+    }
+    const pageUri = page?.dataset.testUri;
+    if (!playlist || (pageUri && pageUri !== `spotify:playlist:${currentPath.split("/").pop()}`)) {
+      if (!playlist) { previousHeader = header; previousTitle = title; }
+      return;
+    }
+    if (pendingEntrance > performance.now() && (pageUri || header !== previousHeader || title !== previousTitle)) {
+      pendingEntrance = 0;
+      if (canMove()) {
+        restartAnimation(header, "p5-arrive");
+        header.addEventListener("animationend", (event) => {
+          if (event.animationName === "p5-arrival") header.classList.remove("p5-arrive");
+        }, { once: true });
+      }
+    }
+    previousHeader = header;
+    previousTitle = title;
+  }
+
+  function handleRouteChange(event) {
+    const path = routePath(event?.location || event);
+    if (path === currentPath) return;
+    currentPath = path;
+    styledHeader?.classList.remove("p5-arrive");
+    pendingEntrance = /(?:^|\/)playlist\/[^/]+$/.test(path) && canMove() ? performance.now() + 1600 : 0;
+    updateEntrance();
     scheduleRansom(80);
   }
 
-  /* ---------- Ransom-note headings: one boxed, inverted letter per word ---------- */
-  const RANSOM_SELECTOR = ".main-shelf-title, .main-entityHeader-title, .main-entityHeader-title h1";
+  /* ---------- Cut-paper headings: one strip per word ---------- */
+  const RANSOM_SELECTOR = ".main-shelf-title";
   const RANSOM_MAX_LENGTH = 28;
   const RANSOM_MAX_WORDS = 4;
   let ransomTimer = 0;
-
-  function hashText(text) {
-    let hash = 2166136261;
-    for (let i = 0; i < text.length; i++) {
-      hash ^= text.charCodeAt(i);
-      hash = Math.imul(hash, 16777619);
-    }
-    return hash >>> 0;
-  }
 
   function ransomText(el) {
     return String(el.textContent || "").replace(/\s+/g, " ").trim();
@@ -432,7 +445,7 @@
   function canRansom(el) {
     if (!el || el.getAttribute("data-p5-ransom") !== null) return false;
     // Only touch plain text leaves: links, buttons and React-owned wrappers stay intact.
-    if (el.children.length > 0) return false;
+    if (el.children.length > 0 || el.hasAttribute("aria-label") || el.hasAttribute("aria-labelledby")) return false;
     const raw = ransomText(el);
     if (!raw || raw.length > RANSOM_MAX_LENGTH) return false;
     if (raw.split(" ").length > RANSOM_MAX_WORDS) return false;
@@ -449,46 +462,12 @@
     wrap.className = "p5-ransom";
     wrap.setAttribute("aria-hidden", "true");
 
-    let charIndex = 0;
     words.forEach((word, wordIndex) => {
       if (wordIndex > 0) wrap.appendChild(document.createTextNode(" "));
       const wordEl = document.createElement("span");
-      wordEl.className = "p5-rw";
-      const chars = Array.from(word);
-      const alpha = [];
-      chars.forEach((ch, i) => { if (/[A-Za-z0-9]/.test(ch)) alpha.push(i); });
-
-      const wordHash = hashText(`${word}:${wordIndex}`);
-      const boxIndex = alpha.length >= 2 ? alpha[1 + (wordHash % (alpha.length - 1))] : -1;
-      let serifIndex = -1;
-      if (alpha.length >= 4) {
-        serifIndex = alpha[1 + ((wordHash >>> 7) % (alpha.length - 2))];
-        if (serifIndex === boxIndex) serifIndex = alpha[1 + (((wordHash >>> 7) + 1) % (alpha.length - 2))];
-        if (serifIndex === boxIndex) serifIndex = -1;
-      }
-
-      chars.forEach((ch, i) => {
-        const span = document.createElement("span");
-        span.className = "p5-rl";
-        span.textContent = ch;
-        // Stagger the cut-out letters when a heading is first enhanced.
-        span.style.setProperty("--p5-rl-i", String(Math.min(charIndex, 18)));
-        charIndex++;
-        if (/[A-Za-z0-9]/.test(ch)) {
-          const h = hashText(`${word}:${i}:${ch}`);
-          const rot = (((h % 7) - 3) * 0.85).toFixed(2);
-          const y = ((((h >>> 3) % 5) - 2) * 0.018).toFixed(3);
-          const scale = (0.95 + ((h >>> 6) % 5) * 0.03).toFixed(2);
-          span.style.setProperty("--p5-rl-r", `${rot}deg`);
-          span.style.setProperty("--p5-rl-y", `${y}em`);
-          span.style.setProperty("--p5-rl-s", scale);
-          if (i === boxIndex) span.classList.add("p5-rl-box");
-          if (i === serifIndex) span.classList.add("p5-rl-serif");
-        } else {
-          span.classList.add("p5-rl-plain");
-        }
-        wordEl.appendChild(span);
-      });
+      wordEl.className = wordIndex === words.length - 1 ? "p5-rw p5-rw-red" : "p5-rw";
+      wordEl.textContent = word;
+      wordEl.style.setProperty("--p5-rw-i", String(wordIndex));
       wrap.appendChild(wordEl);
     });
 
@@ -505,7 +484,7 @@
     if (scope.nodeType === 1 && scope.matches && scope.matches(RANSOM_SELECTOR)) nodes.push(scope);
     if (scope.querySelectorAll) scope.querySelectorAll(RANSOM_SELECTOR).forEach((node) => nodes.push(node));
     for (const el of nodes) {
-      if (el.closest("#p5-transition, [contenteditable='true']")) continue;
+      if (el.closest("[contenteditable='true']")) continue;
       if (el.querySelector(RANSOM_SELECTOR)) continue;
       // React can replace a heading's children while keeping the element and
       // our data attribute. Only treat a heading as done if its wrapper is
@@ -551,15 +530,10 @@
     writeLocal(LS.comfort, comfortOn ? "on" : "off");
     if (menuItems.comfort) menuItems.comfort.setState(comfortOn);
     if (comfortOn) {
-      banner.classList.remove("p5-show");
-      slash.classList.remove("p5-cut");
-      calendar.classList.remove("p5-tick");
-      steal.classList.remove("p5-show");
-      nameplateText.classList.remove("p5-pop");
-      const typingTarget = getTypingTarget();
-      if (typingTarget) typingTarget.classList.remove("p5-typing");
+      stopMotion();
     }
     refreshRansom();
+    scheduleCredits();
     if (showNote) notify(`Comfort mode ${comfortOn ? "ON" : "OFF"}`);
   }
 
@@ -584,7 +558,6 @@
     writeLocal(LS.bg, bgOn ? "on" : "off");
     refreshMenu();
     if (showNote) {
-      playSlash();
       const label = WALLPAPERS.find((w) => w.key === key).label;
       notify(enabled ? `Background — ${label}` : "Background OFF");
     }
@@ -625,11 +598,12 @@
 
       menuItems.off = new Spicetify.Menu.Item("Background off", false, setBackgroundOff);
 
-      menuItems.transition = new Spicetify.Menu.Item("Calling card transition", trOn, () => {
+      menuItems.transition = new Spicetify.Menu.Item("Baton Pass", trOn, () => {
         trOn = !trOn;
         writeLocal(LS.transition, trOn ? "on" : "off");
         menuItems.transition.setState(trOn);
-        notify(`Calling card transition ${trOn ? "ON" : "OFF"}`);
+        if (!trOn) cancelHandoff();
+        notify(`Baton Pass ${trOn ? "ON" : "OFF"}`);
       });
 
       menuItems.angular = new Spicetify.Menu.Item("Angular frame", angularOn, () => {
@@ -655,7 +629,7 @@
       menuItems.news = new Spicetify.Menu.Item("What's new", false, () => showChangelog(false));
 
       items.push(menuItems.off, menuItems.transition, menuItems.angular, menuItems.album, menuItems.comfort, menuItems.news);
-      new Spicetify.Menu.SubMenu("Persona 5", items).register();
+      new Spicetify.Menu.SubMenu(THEME_NAME, items).register();
       refreshMenu();
     } catch (error) {
       console.warn("[Persona 5] Could not register the profile menu:", error);
@@ -726,7 +700,7 @@
     }
   }
 
-  let lastCalendarMinute = null;
+  let lastCalendarPeriod = null;
 
   function updateCalendar() {
     const now = new Date();
@@ -736,12 +710,11 @@
     const day = DAYS[now.getDay()];
     const month = MONTHS[now.getMonth()];
 
-    // A small snap on the time label when the minute rolls over.
-    const minute = now.getMinutes();
-    if (lastCalendarMinute !== null && lastCalendarMinute !== minute && !reduceMotion && !comfortOn) {
+    const period = `${now.toDateString()} ${part}`;
+    if (lastCalendarPeriod !== null && lastCalendarPeriod !== period && canMove()) {
       restartAnimation(calendar, "p5-tick");
     }
-    lastCalendarMinute = minute;
+    lastCalendarPeriod = period;
 
     calendar.querySelector(".p5-cal-date b").textContent = String(now.getDate()).padStart(2, "0");
     calendar.querySelector(".p5-cal-date small").textContent = month;
@@ -753,16 +726,7 @@
     calendar.title = COPY.calTitle(part, phase.name);
     calendar.setAttribute("aria-label", COPY.calAria(now.getDate(), month, day, part, phase.name));
 
-    // Easter egg: a full moon at midnight lets the Phantom Thieves' star shine.
-    const fullMoonMidnight = phase.index === 4 && hour === 0;
-    body.classList.toggle("p5-moon-midnight", fullMoonMidnight);
-    if (fullMoonMidnight) {
-      const nightKey = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
-      if (readLocal(LS.moon) !== nightKey) {
-        writeLocal(LS.moon, nightKey);
-        notify("FULL MOON TONIGHT — TAKE YOUR HEART");
-      }
-    }
+    calendar.classList.toggle("p5-moon-midnight", phase.index === 4 && hour === 0);
 
     mountCalendar();
   }
@@ -777,14 +741,9 @@
       if (!image && item.album && Array.isArray(item.album.images) && item.album.images[0]) image = item.album.images[0].url || "";
       if (typeof image === "string" && image.startsWith("spotify:image:")) image = `https://i.scdn.co/image/${image.slice(14)}`;
 
-      let artist = meta.artist_name || meta.album_artist_name || "";
-      if (!artist && Array.isArray(item.artists)) artist = item.artists.map((a) => a && a.name).filter(Boolean).join(", ");
-
       return {
         uri: item.uri || meta.uri || "",
         albumUri: meta.album_uri || (item.album && item.album.uri) || "",
-        title: meta.title || item.name || "",
-        artist,
         image,
       };
     } catch (_) {
@@ -792,111 +751,142 @@
     }
   }
 
-  /* ---------- Player bar: artist nameplate + typing title ---------- */
-  const nameplate = document.createElement("div");
-  nameplate.id = "p5-nameplate";
-  nameplate.setAttribute("aria-hidden", "true");
-  const nameplateText = document.createElement("span");
-  nameplateText.className = "p5-np-text";
-  nameplate.appendChild(nameplateText);
+  /* ---------- Baton Pass: do not confuse selection with playback ---------- */
+  const rowSelector = ".main-trackList-trackListRow";
+  const playingSelector = `${rowSelector}:has(.main-trackList-rowMarker img[src*="equaliser-"], .main-trackList-playingIcon)`;
+  const dockSelector = ".main-nowPlayingBar-container";
+  let lastRow = null;
+  let handoffTimer = 0;
+  let handoffAnimation = null;
+  let handoffTarget = null;
+  let dockPassTarget = null;
+  let dockPassTimer = 0;
 
-  function mountNameplate() {
-    const bar = document.querySelector(".main-nowPlayingBar-container");
-    if (bar && nameplate.parentElement !== bar) bar.appendChild(nameplate);
+  function canMove() {
+    return !comfortOn && !reduceMotion && !document.hidden;
   }
 
-  function getTypingTarget() {
-    // Current Spotify builds expose .main-nowPlayingWidget-trackInfo directly;
-    // older snapshots wrapped it in .main-nowPlayingWidget-nowPlaying.
-    const info = document.querySelector(".main-nowPlayingWidget-trackInfo");
-    if (info) return info;
-    const scope = document.querySelector(".main-nowPlayingWidget-nowPlaying");
-    if (!scope) return null;
-    return scope.querySelector(":scope > div:nth-child(2)");
+  function visibleRow(row) {
+    if (!row?.isConnected || !row.getClientRects().length) return false;
+    const rect = row.getBoundingClientRect();
+    const view = row.closest(".Root__main-view")?.getBoundingClientRect();
+    return rect.height > 0 && rect.width > 0 && rect.top >= (view?.top ?? 0) &&
+      rect.bottom <= (view?.bottom ?? window.innerHeight) && rect.bottom <= window.innerHeight &&
+      getComputedStyle(row).visibility === "visible";
   }
 
-  function updateDialog(animate) {
-    mountNameplate();
-    const track = getTrack();
-    if (!track) {
-      nameplate.style.display = "none";
-      return;
+  function playingRow(uri) {
+    // A client may expose the exact track URI on the row instead of an equaliser.
+    const matches = [...document.querySelectorAll(`${rowSelector}[data-uri]`)].filter(row => row.dataset.uri === uri);
+    const rows = document.querySelectorAll(playingSelector);
+    if (matches.length === 1) return matches[0];
+    if (rows.length !== 1 || rows[0].dataset.uri || matches.length) return null;
+    return rows[0];
+  }
+
+  function clearRowPass() {
+    clearTimeout(handoffTimer);
+    handoffAnimation?.cancel();
+    handoffAnimation = null;
+    handoffTarget?.classList.remove("p5-handoff");
+    handoffTarget = null;
+  }
+
+  function clearDockPass() {
+    clearTimeout(dockPassTimer);
+    dockPassTarget?.classList.remove("p5-dock-pass");
+    dockPassTarget = null;
+  }
+
+  function cancelHandoff() {
+    clearRowPass();
+    clearDockPass();
+  }
+
+  function stopMotion() {
+    cancelHandoff();
+    pendingEntrance = 0;
+    document.querySelector(".p5-arrive")?.classList.remove("p5-arrive");
+    calendar.classList.remove("p5-tick");
+    steal.classList.remove("p5-show");
+  }
+
+  function passBaton(uri) {
+    cancelHandoff();
+    const from = lastRow;
+    if (!trOn || !canMove()) return;
+    const dock = document.querySelector(dockSelector) || document.querySelector(".Root__now-playing-bar");
+    if (dock) {
+      dockPassTarget = dock;
+      restartAnimation(dock, "p5-dock-pass");
+      dockPassTimer = setTimeout(clearDockPass, 440);
     }
-    nameplate.style.display = track.artist ? "" : "none";
-    nameplateText.textContent = track.artist || "UNKNOWN ARTIST";
+    // Spotify sometimes commits the new row a frame after the player event.
+    const started = performance.now();
+    const settle = () => {
+      if (!trOn || !canMove() || getTrack()?.uri !== uri) return;
+      const to = playingRow(uri);
+      if (to === from && to && !to.dataset.uri && performance.now() - started < 150) {
+        handoffTimer = setTimeout(settle, 36);
+        return;
+      }
+      lastRow = to;
+      const target = visibleRow(to) && (from !== to || to.dataset.uri === uri) ? to : document.querySelector(dockSelector);
+      if (!target) return;
+      handoffTarget = target;
+      target.classList.add("p5-handoff");
+      if (target === to && visibleRow(from) && from.closest(".main-trackList-trackList") === to.closest(".main-trackList-trackList")) {
+        const delta = from.getBoundingClientRect().top - to.getBoundingClientRect().top;
+        if (delta && Math.abs(delta) < 440) {
+          handoffAnimation = target.animate([
+            { transform: `translateY(${delta}px) scaleY(.55)`, opacity: 0.4 },
+            { transform: "translateY(0) scaleY(1)", opacity: 1 },
+          ], { pseudoElement: "::before", duration: 260, easing: "cubic-bezier(.18,.9,.22,1)" });
+        }
+      }
+      handoffTimer = setTimeout(clearRowPass, 320);
+    };
+    handoffTimer = setTimeout(settle, 40);
+  }
 
-    if (animate && !reduceMotion && !comfortOn) {
-      restartAnimation(nameplateText, "p5-pop");
-      restartAnimation(getTypingTarget(), "p5-typing");
+  /* ---------- Showtime: measure the actual credit links, never split names ---------- */
+  const creditSelector = ".Root__right-sidebar :is(.main-nowPlayingView-artistName, .main-nowPlayingView-contextItemInfo .main-trackInfo-artists, [data-testid='now-playing-artist'])";
+  const creditResize = new ResizeObserver(() => scheduleCredits());
+  let creditFrame = 0;
+  let creditBox = null;
+  let creditKey = "";
+  const measure = document.createElement("canvas").getContext("2d");
+
+  function scheduleCredits() {
+    if (!creditFrame) creditFrame = requestAnimationFrame(updateCredits);
+  }
+
+  function updateCredits() {
+    creditFrame = 0;
+    const box = document.querySelector(creditSelector);
+    if (box !== creditBox) {
+      creditBox?.classList.remove("p5-showtime");
+      creditResize.disconnect();
+      creditBox = box;
+      creditKey = "";
+      if (box) creditResize.observe(box);
     }
-  }
-
-  /* ---------- Song-change calling-card banner ---------- */
-  const banner = document.createElement("div");
-  banner.id = "p5-transition";
-  banner.setAttribute("role", "status");
-  banner.setAttribute("aria-live", "polite");
-  banner.innerHTML =
-    '<div class="p5-tr-kicker">TAKE YOUR HEART</div>' +
-    '<div class="p5-tr-main">' +
-      '<span class="p5-tr-label">NOW PLAYING</span>' +
-      '<strong class="p5-tr-title"></strong>' +
-      '<span class="p5-tr-artist"></span>' +
-    "</div>";
-  body.appendChild(banner);
-
-  const bannerTitle = banner.querySelector(".p5-tr-title");
-  const bannerArtist = banner.querySelector(".p5-tr-artist");
-  banner.addEventListener("animationend", (event) => {
-    if (event.target === banner) banner.classList.remove("p5-show");
-  });
-
-  function showBanner(track) {
-    if (!trOn || reduceMotion || comfortOn || document.hidden || !track) return;
-    bannerTitle.textContent = track.title || "UNKNOWN TRACK";
-    bannerArtist.textContent = track.artist || "";
-    restartAnimation(banner, "p5-show");
-    playSlash();
-  }
-
-  /* ---------- Full-moon easter egg overlay ---------- */
-  const easter = document.createElement("div");
-  easter.id = "p5-easter";
-  easter.setAttribute("aria-hidden", "true");
-  easter.innerHTML =
-    '<div class="p5-easter-star">' +
-      '<svg viewBox="0 0 200 200" focusable="false">' +
-        '<polygon points="100,4 124,68 190,48 138,100 190,152 124,132 100,196 76,132 10,152 62,100 10,48 76,68"></polygon>' +
-        '<circle cx="100" cy="100" r="16"></circle>' +
-      "</svg>" +
-    "</div>" +
-    '<div class="p5-easter-word">FULL MOON</div>';
-  body.appendChild(easter);
-
-  /* ---------- Click sparks: a tiny star + slash where the pointer lands ---------- */
-  let lastSparkAt = 0;
-
-  function spawnSpark(x, y) {
-    if (reduceMotion || comfortOn || document.hidden) return;
-    const now = Date.now();
-    if (now - lastSparkAt < 78) return;
-    lastSparkAt = now;
-    const spark = document.createElement("span");
-    spark.className = "p5-spark";
-    spark.setAttribute("aria-hidden", "true");
-    spark.style.left = `${Math.round(x)}px`;
-    spark.style.top = `${Math.round(y)}px`;
-    spark.addEventListener("animationend", (event) => {
-      if (event.target === spark) spark.remove();
+    if (!box) return;
+    const links = [...box.querySelectorAll("a")];
+    const width = box.clientWidth;
+    const key = `${width}:${comfortOn}:${box.textContent}:${links.map(a => a.getAttribute("href")).join("|")}:${box.querySelector("button, img, svg")?.tagName}`;
+    if (key === creditKey) return;
+    creditKey = key;
+    const pair = links.length === 2 && links.every(a => /(?:^|\/)artist\/[^/]+/.test(a.getAttribute("href")) && a.textContent.trim()) &&
+      links[0].href !== links[1].href && !box.querySelector("button, img, svg") &&
+      box.textContent.trim() === links.map(a => a.textContent.trim()).join(", ");
+    if (measure) measure.font = `800 15px ${getComputedStyle(box).getPropertyValue("--p5-font-condensed")}`;
+    const fits = pair && measure && !comfortOn && width >= 180 && links.every(a => {
+      const name = a.textContent.trim().toUpperCase();
+      return measure.measureText(name).width + name.length * 0.6 + 32 <= width / 2;
     });
-    body.appendChild(spark);
-    setTimeout(() => spark.remove(), 700);
+    box.classList.toggle("p5-showtime", !!fits);
   }
-
-  document.addEventListener("pointerdown", (event) => {
-    if (event.pointerType === "mouse" && event.button !== 0) return;
-    spawnSpark(event.clientX, event.clientY);
-  }, { capture: true, passive: true });
 
   /* ---------- Secret "TIME TO STEAL" cut-in (type p5 outside text fields) ---------- */
   const steal = document.createElement("div");
@@ -911,44 +901,32 @@
 
   let stealTimer = 0;
   let keyBuffer = "";
+  let lastKeyAt = 0;
 
   function triggerSteal() {
     if (reduceMotion || comfortOn || document.hidden) return false;
     restartAnimation(steal, "p5-show");
-    playSlash();
     clearTimeout(stealTimer);
     stealTimer = setTimeout(() => steal.classList.remove("p5-show"), 2300);
     return true;
   }
 
   window.addEventListener("keydown", (event) => {
-    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.repeat || event.isComposing || performance.now() - lastKeyAt > 800) keyBuffer = "";
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.repeat || event.isComposing) return;
+    lastKeyAt = performance.now();
     const target = event.target;
     if (target && (target.isContentEditable || /^(input|textarea|select)$/i.test(target.tagName || ""))) {
       keyBuffer = "";
       return;
     }
-    if (typeof event.key !== "string" || event.key.length !== 1) return;
+    if (typeof event.key !== "string" || event.key.length !== 1) { keyBuffer = ""; return; }
     keyBuffer = (keyBuffer + event.key.toLowerCase()).slice(-8);
     if (keyBuffer.endsWith("p5")) {
       keyBuffer = "";
       triggerSteal();
     }
   });
-
-  /* ---------- Play/pause also fires the guide-line slash ---------- */
-  const PLAY_TOGGLE_SELECTOR = [
-    '[data-testid="control-button-playpause"]',
-    '[data-testid="play-button"]',
-    ".main-playButton-PlayButton button",
-    "button.main-playButton-PlayButton",
-    ".main-playPauseButton-button",
-  ].join(", ");
-
-  document.addEventListener("click", (event) => {
-    const target = event.target instanceof Element ? event.target.closest(PLAY_TOGGLE_SELECTOR) : null;
-    if (target) playSlash();
-  }, true);
 
   /* ---------- Wiring ---------- */
   setupMenu();
@@ -963,16 +941,32 @@
   // ransom treatment only on the main view so player-bar ticks stay cheap.
   const mainView = document.querySelector(".Root__main-view") || body;
   const ransomObserver = new MutationObserver((mutations) => {
-    if (mutations.some((mutation) => mutation.type === "characterData" || mutation.addedNodes.length > 0)) {
+    if (mutations.some((mutation) => mutation.type === "characterData" || mutation.type === "attributes" || mutation.addedNodes.length > 0)) {
       scheduleRansom();
+      updateEntrance();
     }
   });
-  ransomObserver.observe(mainView, { childList: true, subtree: true, characterData: true });
+  ransomObserver.observe(mainView, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["data-test-uri"] });
+  updateEntrance();
 
-  // White guide-line on navigation (Spicetify's History API, plus browser fallbacks).
+  // Watch credit changes and remounts without rewriting native links.
+  const creditObserver = new MutationObserver(scheduleCredits);
+  let rightPanel;
+  function watchCredits() {
+    const panel = document.querySelector(".Root__right-sidebar");
+    if (panel === rightPanel) return;
+    rightPanel = panel;
+    creditObserver.disconnect();
+    if (panel) creditObserver.observe(panel, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["href"] });
+    scheduleCredits();
+  }
+  watchCredits();
+  scheduleCredits();
+  document.fonts?.ready.then(() => { creditKey = ""; scheduleCredits(); });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) stopMotion(); });
+
   try {
-    const historyApi = Spicetify.Platform && Spicetify.Platform.History;
-    if (historyApi && typeof historyApi.listen === "function") historyApi.listen(() => handleRouteChange());
+    if (historyApi && typeof historyApi.listen === "function") historyApi.listen(handleRouteChange);
   } catch (_) {}
   window.addEventListener("hashchange", handleRouteChange);
   window.addEventListener("popstate", handleRouteChange);
@@ -981,72 +975,59 @@
   const onMotionPreferenceChange = (event) => {
     reduceMotion = !!event.matches;
     if (reduceMotion) {
-      banner.classList.remove("p5-show");
-      slash.classList.remove("p5-cut");
-      calendar.classList.remove("p5-tick");
-      steal.classList.remove("p5-show");
-      nameplateText.classList.remove("p5-pop");
-      const typingTarget = getTypingTarget();
-      if (typingTarget) typingTarget.classList.remove("p5-typing");
+      stopMotion();
     }
     refreshRansom();
   };
   if (typeof motionQuery.addEventListener === "function") motionQuery.addEventListener("change", onMotionPreferenceChange);
   else if (typeof motionQuery.addListener === "function") motionQuery.addListener(onMotionPreferenceChange);
 
-  let lastUri = null;
-  let songChangePending = false;
+  let lastUri = getTrack()?.uri || null;
+  let retryTimer = 0;
+  let retryUntil = 0;
+  lastRow = playingRow(lastUri);
+  if (albumColorsOn && lastUri) updateAlbumAccent(getTrack(), false);
 
-  function applySongChange(track, animate) {
-    if (!track) return false;
-    if (track.uri === lastUri) return false;
-    lastUri = track.uri;
-    updateDialog(animate);
-    if (Date.now() - startedAt > 4000) showBanner(track);
+  function syncTrack() {
+    const track = getTrack();
+    const uri = track?.uri || null;
+    // Some skips pass through an empty player state. Keep the last confirmed
+    // URI so even a slow handoff still compares two actual tracks.
+    if (!uri || uri === lastUri) return false;
+    const previous = lastUri;
+    lastUri = uri;
+    if (albumColorsOn) updateAlbumAccent(track, canMove());
+    if (previous) passBaton(uri);
+    else cancelHandoff();
     return true;
   }
 
-  const startedAt = Date.now();
-  const initial = getTrack();
-  lastUri = (initial && initial.uri) || null;
-  updateDialog(false);
-  if (albumColorsOn && initial) updateAlbumAccent(initial, false);
-
   Spicetify.Player.addEventListener("songchange", () => {
-    accentRequest++;
-    const track = getTrack();
-    if (albumColorsOn) updateAlbumAccent(track, true);
-
-    // Player.data is normally updated before "songchange" fires, so the
-    // banner and typing can start right away.
-    if (applySongChange(track, true)) return;
-
-    // If the metadata lags behind the event (or matches the previous URI
-    // briefly), retry once. The polling fallback below pauses meanwhile so
-    // it cannot consume the change before the banner gets its cue.
-    songChangePending = true;
-    setTimeout(() => {
-      songChangePending = false;
-      const next = getTrack();
-      if (albumColorsOn) updateAlbumAccent(next, true);
-      applySongChange(next, true);
-    }, 160);
+    clearTimeout(retryTimer);
+    retryUntil = performance.now() + 480;
+    const retry = () => {
+      if (syncTrack() || performance.now() >= retryUntil) {
+        retryUntil = 0;
+        return;
+      }
+      retryTimer = setTimeout(retry, 80);
+    };
+    retry();
+    scheduleCredits();
   });
 
-  // React may re-render the player bar or top bar at any time, so keep our
-  // injected pieces attached and fill in metadata once it becomes available.
+  // Progress and the slow reconciliation loop back up songchange without
+  // treating clicks, pause/resume or progress resets as a track change.
+  Spicetify.Player.addEventListener("onprogress", () => {
+    if (!retryUntil) syncTrack();
+  });
+
   setInterval(() => {
-    mountCalendar();
-    mountNameplate();
-
-    const track = getTrack();
-    const uri = (track && track.uri) || null;
-    if (albumColorsOn && uri && uri !== requestedAccentUri) updateAlbumAccent(track, false);
-
-    if (!songChangePending && track && (uri !== lastUri || !nameplateText.textContent)) {
-      lastUri = uri;
-      updateDialog(false);
-    }
+    if (!retryUntil) syncTrack();
+    if (!handoffTarget && !retryUntil) lastRow = playingRow(lastUri);
+    watchCredits();
+    if (!creditBox?.isConnected) scheduleCredits();
+    if (!styledHeader?.isConnected && document.querySelector(headerSelector)) updateEntrance();
   }, 1000);
 
   // First run (or a new version): show the release notes once, shortly after

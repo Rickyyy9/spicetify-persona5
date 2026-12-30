@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-labelledby="title">
+  <title id="title">Velvet Blue Hours — a midnight lounge in blue and silver</title>
+  <path fill="#122657" d="M0 0h400v400H0z"/>
+  <g fill="none" stroke="#5b8ddd" stroke-width="1.5">
+    <path d="M22 305V133a111 111 0 0 1 222 0v172M37 305V133a96 96 0 0 1 192 0v172M52 305V133a81 81 0 0 1 162 0v172M67 305V133a66 66 0 0 1 132 0v172"/>
+    <path d="M27 223h347M27 230h347M27 237h347M27 244h347"/>
+  </g>
+  <path fill="#0c152f" d="m69 224 331-50v226H0V322z"/>
+  <path fill="#4077ce" d="m0 319 400-145v19L0 354z"/>
+  <circle cx="282" cy="119" r="70" fill="#e0e8e8"/>
+  <path fill="#122657" d="M299 52a68 68 0 0 0 45 105 70 70 0 1 1-45-105z"/>
+  <path fill="#e52823" d="m340 48 2 9 9 2-9 2-2 9-2-9-9-2 9-2z"/>
+  <g fill="#e0e8e8" font-family="Georgia, serif" font-style="italic">
+    <text x="28" y="290" font-size="61">Velvet</text><text x="42" y="338" font-size="55">Blue Hours</text>
+  </g>
+  <path stroke="#5b8ddd" d="M28 353h344"/>
+  <g fill="#afc9f0" font-family="monospace" font-size="11" letter-spacing="1.5">
+    <text x="28" y="375">PHANTOM LOUNGE</text><text x="310" y="375">PL—002</text>
+  </g>
+</svg>

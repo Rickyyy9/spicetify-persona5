@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-labelledby="title">
+  <title id="title">Take Your Heart — torn paper heart on a scarlet gig poster</title>
+  <defs><pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#100e11"/></pattern></defs>
+  <path fill="#e52823" d="M0 0h400v400H0z"/>
+  <path fill="#100e11" d="M0 258 400 179v221H0zM305 0h95v142z"/>
+  <path fill="url(#dots)" d="m0 109 244-96-73 232L0 277z"/>
+  <g transform="rotate(-12 199 160)">
+    <path fill="#100e11" d="m199 257-87-78-23-58 21-43 54-10 42 37 37-36 54 5 27 44-13 57z" transform="translate(9 10)"/>
+    <path fill="#f5efe2" d="m199 257-87-78-23-58 21-43 54-10 42 37 37-36 54 5 27 44-13 57z"/>
+    <path fill="#e52823" d="m221 101-38 57 29-1-29 80 67-102-36 3 37-64z"/>
+    <path fill="#100e11" d="m122 124 34-28-32 7-11 23 16 26z"/>
+  </g>
+  <g transform="rotate(-7 25 310)" font-family="Impact, Arial Black, sans-serif" font-weight="900">
+    <text x="25" y="306" fill="#e52823" font-size="31" letter-spacing="4">TAKE YOUR</text>
+    <text x="21" y="377" fill="#f5efe2" font-size="87" textLength="303" lengthAdjust="spacingAndGlyphs">HEART</text>
+  </g>
+  <g fill="#f5efe2" font-family="monospace" font-size="11" font-weight="bold" letter-spacing="2">
+    <text x="18" y="26">AFTER HOURS PRESS</text><text x="348" y="26">A/01</text>
+    <text x="347" y="379">45</text>
+  </g>
+</svg>

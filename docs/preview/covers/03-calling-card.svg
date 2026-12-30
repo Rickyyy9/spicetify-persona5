@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-labelledby="title">
+  <title id="title">Calling Card Collage — an anonymous note in a torn envelope</title>
+  <defs><pattern id="lines" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0h6" stroke="#a89987" stroke-width="1"/></pattern></defs>
+  <path fill="#e8d8bf" d="M0 0h400v400H0z"/><path fill="url(#lines)" d="M280 0h120v400H75z"/>
+  <path fill="#e52823" d="M0 0h309L0 244zM400 296v104H253z"/>
+  <path fill="#100e11" d="m0 283 151-121 164 31 85 90v117H0z"/>
+  <g transform="rotate(-11 192 204)">
+    <path fill="#f5efe2" d="m30 109 341-9-5 201-24-9-14 10-35-9-35 8-35-7-22 9-52-8-37 10-31-9-22 10-29-4z"/>
+    <path fill="#100e11" d="m45 132 307-2v65l-307 7z"/>
+    <text x="62" y="184" textLength="270" lengthAdjust="spacingAndGlyphs" fill="#f5efe2" font-family="Impact, Arial Black, sans-serif" font-size="48">CALLING CARD</text>
+    <text x="50" y="251" fill="#100e11" font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="49">Collage</text>
+    <path fill="#e52823" d="m280 217 62-12 11 54-60 14z"/><path fill="#100e11" d="m310 219 8 13 16-2-11 12 5 15-14-7-12 10 3-16-13-8 16-2z"/>
+  </g>
+  <path fill="none" stroke="#e8d8bf" stroke-width="2" d="m0 306 156 75m244-75-111 48"/>
+  <text x="22" y="379" fill="#f5efe2" font-family="monospace" font-weight="bold" font-size="12" letter-spacing="2">RETURN TO SENDER / 003</text>
+</svg>

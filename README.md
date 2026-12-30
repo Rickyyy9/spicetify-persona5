@@ -1,40 +1,47 @@
-# Persona 5 — Spicetify Theme
+# Persona 5 Royal — Spicetify Theme
 
 **English** · [Bahasa Indonesia](README.id.md)
 
-An original **Spicetify** theme in the style of *Persona 5* for Spotify desktop: crimson red, ink black, and ivory paper with slanted edges, calling-card art, a Phantom Calendar, and a **TAKE YOUR HEART** banner.
+An original **Spicetify** fan theme inspired by *Persona 5 Royal*: crimson, ink black, ivory, and a touch of warm gold, with cut-paper shapes, a Phantom Calendar, and a playback marker that moves between songs.
 
 > This theme is an original implementation written from scratch. It was inspired in spirit by [mfayaadh/spicetify-persona](https://github.com/mfayaadh/spicetify-persona) (a Persona 4 Golden theme), but **no code or assets from that repository were copied**. That repository has no license file, so everything here was rewritten and all wallpapers were drawn from scratch. See [Credits & license](#credits--license).
 
-![Persona 5 theme preview](preview.png)
+![Persona 5 Royal theme preview](preview.png)
 
-*The preview above is a local mock render using sample data, not a screenshot of a real Spotify account.*
+*These are mock renders with fictional playlists and albums and original landscape covers, not screenshots of Spotify. The theme does not replace your album art.*
+
+## What's new in v1.4.0
+
+- **Comic-panel playlist and album headers:** oversized titles, torn crimson fields and an original illustration of a hand offering a calling card. Albums put the original cover in a larger frame without cropping, recoloring or replacing it. The illustration hides when the pane is too narrow.
+- **Royal-inspired accents and a cleaner library:** gold marks the calendar, update log, and library controls. The library title and actions share a steady layout on an ink header; the search bar and player frame stay ivory. The wallpapers keep their broad diagonal shapes.
+- **Cleaner typography:** short headings use whole-word paper strips with one crimson accent. Track rows use black on crimson for the active state and flip to ivory on hover.
+- **Baton Pass and Showtime:** the playback marker moves between tracks, and two linked artists share the Now Playing panel. No song banner, duplicate byline, or click sparks.
 
 ## Features
 
 - **Phantom Calendar in the top bar** — date, weekday, time of day (LATE NIGHT through EVENING), and moon phase. Click the calendar to cycle wallpapers. Labels shrink automatically in narrow windows; below 860 px the calendar is hidden so the top bar does not overflow.
 - **Three original SVG wallpapers** that work offline:
-  - **Shibuya Scramble** (`p5-bg-shibuya.svg`) — red/black city with halftone and stars.
+  - **Shibuya Scramble** (`p5-bg-shibuya.svg`) — a red-and-ink skyline cut by ivory crosswalk stripes.
   - **Velvet Blue** (`p5-bg-velvet.svg`) — deep blue, black, and crimson.
   - **Calling Card** (`p5-bg-heist.svg`) — a collage of paper, red, and black.
-- **Profile menu → Persona 5** — pick a wallpaper, toggle **Background off**, **Calling card transition**, **Angular frame**, **Album colors**, and **Comfort mode**, and open **What's new**. Every choice is saved.
-- **Ransom-note titles** — short shelf and page headings (up to four words and 28 characters) get one boxed, inverted letter per word, with small cut-paper tilts and a mix of grotesk and serif cuts. When a heading first appears, its letters drop in one after another with a short 16 ms stagger. Long headings stay clean, screen readers hear the original text, and Comfort mode or reduced motion restores plain, fully visible titles.
-- **White guide-line slash** — a quick 240 ms diagonal white line with a small crimson accent block sweeps across view changes, wallpaper switches, calling-card banners, and play/pause presses. It uses only `transform`/`opacity` and never blocks clicks; it is skipped in Comfort mode and under reduced motion.
-- **Dialogue-box player bar** — the artist name sits on a slanted nameplate along the top edge, the track title is typed out like dialogue, album art becomes a slightly tilted calling card, and control buttons are angular tiles.
-- **TAKE YOUR HEART / NOW PLAYING banner** on every song change, with the title and artist.
-- **Gimmicks and micro-animations** — every left click or tap pops a small crimson star with a white slash; hovering a cover card sweeps a diagonal paper/crimson glint across the art; the calendar's time-of-day label gives a small angular snap when the minute rolls over. All of these are skipped in Comfort mode and under reduced motion.
-- **Secret heist cut-in** — type `p5` anywhere outside a text field (and without Ctrl/Alt/Meta) to slam a slanted **TIME TO STEAL / TAKE YOUR HEART** band across the screen, paired with the guide-line slash. Typing inside search boxes, inputs, textareas, selects, or editable fields never triggers it, and it stays off in Comfort mode and under reduced motion.
+- **Profile menu → Persona 5 Royal** — pick a wallpaper, toggle **Background off**, **Baton Pass**, **Angular frame**, **Album colors**, and **Comfort mode**, and open **What's new**. Every choice is saved.
+- **Cut-paper titles** — short shelf headings (up to four words and 28 characters) use angled whole-word strips. Words enter with a 42 ms stagger. Long headings stay plain, the original accessible title stays intact, and Comfort mode or reduced motion restores unstyled, fully visible titles.
+- **From library to playlist** - an ivory notch marks the selected item. When a new playlist opens, a short white line settles beneath its title in 240 ms. The cover cuts into a broad red field. Long titles and non-Latin scripts keep their original text and use an upright, wrapping layout. Speed lines frame the action bar, and paper captions sit beneath covers on supported Home shelves.
+- **Baton Pass** - when Spotify confirms a different track URI, a paper slash sweeps along the player's top edge for 440 ms, even if the track list isn't visible. The ivory marker also moves to the playing row when it can be located. Selecting a row, pausing, or pressing Play without a track change does not trigger it. Controls and rows stay put; Comfort mode and reduced motion suppress the animation.
+- **Showtime** - in the expanded Now Playing panel, two distinct artist links get equally wide, opposing paper strips. The native links and keyboard focus stay intact. Other credits, ambiguous links and names that do not fit keep the regular layout.
+- **Player and calendar** - the dock keeps one title and byline, a framed cover and square controls. Its ivory edge projects over a crimson layer, so the depth is visible even when nothing is moving. A card glint appears on hover. The calendar ticks only when the date or time period changes.
+- **Secret heist cut-in** — type `p5` anywhere outside a text field (and without Ctrl/Alt/Meta) to slam a slanted **TIME TO STEAL / TAKE YOUR HEART** band across the screen. Typing inside search boxes, inputs, textareas, selects, or editable fields never triggers it, and it stays off in Comfort mode and under reduced motion.
 - **Album colors (optional)** — the accent color follows the current album art via `Spicetify.colorExtractor` (with a GraphQL fallback). Colors that are too dark or too gray are lightened or ignored so icons stay readable; lightened accents also feed small accent text through a brighter hover tone, and if extraction fails the accent returns to crimson.
-- **Style Guide palette and contrast** — the base crimson is `#E52823` from the 2016 *Persona 5* Style Guide, synced across `color.ini`, `theme.js`, `user.css`, the wallpapers, and the star cursor. Small accent text on dark surfaces uses the brighter `#FF2B3A` (at least 4.5:1), text on crimson blocks uses black, red text on paper uses deep crimson `#A81A18` (6.49:1), and the active track title stays paper with a crimson spine and a hot-red playing icon instead of red text.
-- **P5 details across the UI** — album cards with clipped corners and crimson stripes, squared filter chips, track rows that turn paper-ivory on hover, sidebar rows with a crimson block and star cursor on hover, context menus that open instantly without an entrance animation, notifications, angular play buttons, progress bars, entity headers, and the Now Playing panel. **Player controls** are tuned for real Spotify markup: the play/pause tile stays a square crimson block (no white inner circle), previous/next stay paper, shuffle/repeat stay readable when off and turn hot red with a small tick when on, extra controls share one readable tone, and secondary buttons use square hover tiles with a press-down feel instead of Spotify's circular icon backgrounds. **Filter chips** are square for the same reason: Spotify paints each chip's fill on an inner rounded pill and tucks secondary chips (such as **Following** under **Podcasts**) under their parent with a negative margin plus a gradient mask. The inner pill is cleared, the tuck/gradient overlap is removed, and the selected state is read from ARIA or selected classes, so parent and sub-chips sit side by side as independent square tiles with no merged slab or half-tinted gradient.
-- **Full-moon easter egg** — when a full moon falls during the 00:xx hour, a giant star overlay and **FULL MOON** text appear.
-- **Respects `prefers-reduced-motion`** — the banner, guide-line slash, typing effect, click sparks, card glint, calendar tick, secret cut-in, ransom-note cascade, and large animations switch off automatically, including live OS preference changes while Spotify is open.
+- **Style Guide palette and contrast** — the base crimson is `#E52823` from the 2016 *Persona 5* Style Guide, synced across `color.ini`, `theme.js`, `user.css`, the wallpapers, and the star cursor. Small accent text on dark surfaces uses the brighter `#FF2B3A` (at least 4.5:1), text on crimson blocks uses black, red text on paper uses deep crimson `#A81A18` (6.49:1), and the active track title and playing icon use black on crimson.
+- **P5 details across the UI** — album cards with clipped corners and crimson stripes, squared filter chips, track rows that turn paper-ivory on hover, sidebar rows with an ivory hover strip and star cursor, context menus that open instantly without an entrance animation, notifications, angular play buttons, progress bars, entity headers, and the Now Playing panel. **Player controls** are tuned for real Spotify markup: the play/pause tile stays a square crimson block (no white inner circle), previous/next stay paper, shuffle/repeat stay readable when off and turn hot red with a small tick when on, extra controls share one readable tone, and secondary buttons use square hover tiles with a press-down feel instead of Spotify's circular icon backgrounds. **Filter chips** are square for the same reason: Spotify paints each chip's fill on an inner rounded pill and tucks secondary chips (such as **Following** under **Podcasts**) under their parent with a negative margin plus a gradient mask. The inner pill is cleared, the tuck/gradient overlap is removed, and the selected state is read from ARIA or selected classes, so parent and sub-chips sit side by side as independent square tiles with no merged slab or half-tinted gradient.
+- **Full moon** - during the midnight hour on a full moon, the calendar turns gold instead of covering the screen.
+- **Reduced motion** - live changes to `prefers-reduced-motion` turn off decorative animations, including the guide line, Baton Pass, glint, calendar tick and cut-in. Static markers stay visible.
 - **English and Indonesian copy** — the calendar tooltip/ARIA label and release notes follow Spotify's UI language (`en` or `id`); the menu labels themselves stay in English.
 - **Fallback palette in `theme.js`** — colors stay correct even if the Spicetify color scheme fails to load; the fallback is kept in sync with `color.ini` and the tokens in `user.css`.
 
 ## Design research
 
-The palette, typography roles, ransom-note titles, guide-line slash, and Comfort mode are grounded in a sourced research report (in Indonesian): [Tata bahasa visual UI Persona 5 dan penerapannya pada tema Spicetify](docs/research/persona5-ui-research.id.md). It records evidence labels, contrast calculations, and the pre-implementation audit; the theme implements its P0 and P1 items plus a small Comfort mode.
+See the [visual research](docs/research/persona5-ui-research.id.md) and [Royal interaction study](docs/research/royal-interaksi.id.md) (Indonesian). Baton Pass and Showtime are original interpretations, not game assets. Gold `#FFC761` is a theme accent.
 
 ## Screenshots
 
@@ -42,13 +49,15 @@ The palette, typography roles, ransom-note titles, guide-line slash, and Comfort
 | --- | --- |
 | ![Velvet Blue wallpaper](docs/screenshots/velvet-blue.png) | ![Calling Card wallpaper](docs/screenshots/calling-card.png) |
 
-| TAKE YOUR HEART banner | What's new dialog |
+| Secret cut-in | What's new dialog |
 | --- | --- |
-| ![TAKE YOUR HEART banner](docs/screenshots/take-your-heart.png) | ![What's new dialog](docs/screenshots/whats-new.png) |
+| ![Secret cut-in](docs/screenshots/secret-cut-in.png) | ![What's new dialog](docs/screenshots/whats-new.png) |
 
 | Comfort mode |
 | --- |
 | ![Comfort mode with upright titles and brighter secondary text](docs/screenshots/comfort-mode.png) |
+
+[Home mock](docs/screenshots/home.png) | [Album mock](docs/screenshots/album.png) | [880 x 700 window](docs/screenshots/compact.png) | [720 x 450 window](docs/screenshots/tiny.png)
 
 ## Requirements
 
@@ -122,13 +131,13 @@ The script uses `spicetify -c` to find your config folder, since it can vary bet
 
 - **Click the Phantom Calendar** in the top right to cycle wallpapers: Shibuya → Velvet → Calling Card. If the background is currently off, clicking the calendar turns it back on with the last wallpaper.
 - **Type `p5`** anywhere outside a text field to trigger the secret **TIME TO STEAL / TAKE YOUR HEART** cut-in. Inputs, search boxes, textareas, selects, and editable fields are ignored so normal typing is never interrupted.
-- **Profile menu (avatar) → Persona 5**:
+- **Profile menu (avatar) → Persona 5 Royal**:
   - `Shibuya Scramble`, `Velvet Blue`, `Calling Card` — choose a wallpaper.
   - `Background off` — hide the wallpaper; panels return to plain dark.
-  - `Calling card transition` — turn the song-change banner on or off.
+  - `Baton Pass` - toggle the playback handoff animation. The saved `persona5:transition` setting carries over.
   - `Angular frame` — toggle slanted edges, clipped cards, and the slanted calendar.
   - `Album colors` — the accent follows the current album art.
-  - `Comfort mode` — a calmer reading mode: stops the banner, guide-line slash, typewriter, click sparks, card glint, calendar tick, secret cut-in, ransom-note cascade and tilted decorations, and brightens secondary text. The crimson/ink/paper palette stays the same.
+  - `Comfort mode` - quieter playlist and album headers without the calling-card illustration, upright headings, brighter secondary text, regular artist credits and no decorative motion.
   - `What's new` — reopen the release notes.
 
 ### Storage keys
@@ -144,7 +153,6 @@ Your choices are stored in Spotify's `localStorage`:
 | `persona5:album-colors` | `on` or `off` |
 | `persona5:comfort` | `on` or `off` |
 | `persona5:seen-version` | theme version whose release notes have been dismissed |
-| `persona5:moon-seen` | date of the last full-moon notification |
 
 ## Customization
 
@@ -166,9 +174,10 @@ All color, font, and opacity tokens live at the top of `Persona5/user.css`:
 ```
 
 - **Color scheme** is defined in `Persona5/color.ini` under `[phantom]`. Values like `button`, `button-active`, `notification`, etc. also drive CSS accents. Keep the base crimson `E52823` in sync across `color.ini`, `PALETTE`/`hexToRgb` in `theme.js`, and the tokens at the top of `user.css`; `theme.js` overrides `--spice-*` with the fallback palette on load. For contrast, use `--p5-accent-text` (`#FF2B3A`, or the lightened `button-active` when Album colors is on) only on dark surfaces, `--p5-red-deep` for red text on paper, and `--p5-on-accent` for small text on crimson blocks.
-- **Motion and typography tokens** — `--p5-snap` (hover/selection), `--p5-slash` (view wipe), and `--p5-ambient` (slow background rotation) control timing; the gimmick keyframes (ransom cascade, card glint, calendar tick, click spark, secret cut-in) live in section `12` of `user.css`. `--p5-font-display`, `--p5-font-condensed`, and `--p5-font-body` separate decorative headings, labels, and values/body copy.
+- **Royal gold** (`--p5-royal-gold`, `#FFC761`) is a fixed accent for labels and details. It is an original design choice, not a sampled game color, and does not change with Album colors.
+- **Motion and typography** - `--p5-snap` controls hover timing and `--p5-arrival` sets the playlist entrance. `--p5-font-display`, `--p5-font-condensed`, and `--p5-font-body` control headings, labels and body text.
 - **Adding a wallpaper**: put a new SVG in `Persona5/assets/`, add `body.p5-wall-newname { --p5-bg-image: url("p5-bg-newname.svg"); }` to `user.css`, then register `{ key: "newname", label: "New Name" }` in the `WALLPAPERS` array in `theme.js`. The icon and `p5-wall-newname` class follow automatically.
-- **Moving the nameplate** or resizing the player dock: look at section `10. Player bar` in `user.css` (`#p5-nameplate`, `.Root__now-playing-bar`, `.main-nowPlayingBar-container`).
+- **Player size** - see `.Root__now-playing-bar` and `.main-nowPlayingBar-container` in `user.css`.
 
 ## Troubleshooting
 
@@ -177,7 +186,7 @@ All color, font, and opacity tokens live at the top of `Persona5/user.css`:
 - **Nothing changes after `spicetify apply`.** Quit Spotify completely, make sure you are using the spotify.com build, then run `spicetify backup apply`. After a Spotify update, run `spicetify backup apply` again.
 - **`spicetify apply` fails on Windows.** Make sure Spotify is not running, then retry `spicetify backup apply` from a regular PowerShell window (not Administrator).
 - **`apply` fails on Linux due to permissions.** Grant write access to the Spotify install folder, for example `sudo chmod a+wr /opt/spotify && sudo chmod a+wr -R /opt/spotify/Apps`.
-- **The Persona 5 menu does not show up in the profile menu.** Confirm `theme.js` is loaded (`inject_theme_js = 1`), then restart Spotify.
+- **The Persona 5 Royal menu does not show up in the profile menu.** Confirm `theme.js` is loaded (`inject_theme_js = 1`), then restart Spotify.
 - **Ransom-note titles do not show up on some headings.** Only short, plain-text headings (up to four words and 28 characters) are enhanced; long titles, version numbers, and headings with nested links or buttons stay plain. Comfort mode and reduced motion also restore plain titles.
 - **Reset theme settings to defaults.** Toggle the options off in the profile menu, or clear the `persona5:*` keys via Spotify DevTools (`Ctrl+Shift+I`, Application tab → Local Storage).
 
@@ -198,13 +207,15 @@ spicetify-persona5/
 ├── Persona5/                 # theme folder copied into Spicetify
 │   ├── color.ini             # [phantom] color scheme
 │   ├── user.css              # all styling
-│   ├── theme.js              # calendar, menu, ransom titles, slash, banner, gimmicks, album colors, comfort mode
+│   ├── theme.js              # calendar, menu, playlist, Baton Pass, Showtime, album colors, Comfort mode
 │   └── assets/
 │       ├── p5-bg-shibuya.svg
 │       ├── p5-bg-velvet.svg
-│       └── p5-bg-heist.svg
+│       ├── p5-bg-heist.svg
+│       └── p5-deal.svg        # original calling-card illustration
 ├── docs/
 │   ├── screenshots/          # preview renders
+│   ├── preview/covers/       # additional artwork for mock renders only
 │   └── research/persona5-ui-research.id.md  # design research report (Indonesian)
 ├── install.ps1               # Windows installer
 ├── install.sh                # Linux / macOS installer
@@ -218,16 +229,17 @@ spicetify-persona5/
 
 Verified during development:
 
-- `node --check Persona5/theme.js`, XML validation of all three SVGs, and brace-balance check of `user.css`.
-- DOM harness with a mock `Spicetify` in headless Chromium (72 checks): official `#E52823` fallback palette, calendar/nameplate/banner/slash injection, calendar click, every menu toggle (including Comfort mode), ransom-note titles (one box per word, ARIA label, long/version-title skip, React text replacement, per-letter stagger animation, and fallback under Comfort/reduced motion), guide-line slash on history/hash changes, wallpaper switches, banners, play/pause, and the changelog, gimmicks (click spark creation/cleanup, card hover glint, calendar minute tick, secret `p5` cut-in that ignores inputs, and blocking under Comfort/reduced motion), album colors and its reset, song change, player controls (square play tile with neutralized Encore inner spans, readable off/on shuffle and repeat states, skip/extra icon colors, hover/press/disabled states), filter chips (neutralized inner pill, removed sub-chip overlap/gradient for parent and Following rows, square selected/unselected tiles, ARIA and inner-selected fallbacks, hover tile), sidebar and track-row hover states, live `prefers-reduced-motion` changes, and English/Indonesian copy including the first-run dialog.
+- `node --check Persona5/theme.js`, XML validation of the wallpapers, calling-card illustration and preview covers, and static installer syntax checks.
+- Headless Chromium with mock Spicetify: 93 regression checks and 69 focused checks passed. Coverage includes square sub-chips and ARIA, library focus at 300/210/64 px, compact search and dock focus, live reduced motion, EN/ID release notes, decoration clear of wrapped titles, delayed playback, rapid skips, and one-, two- and three-artist credits.
+- Album mock: 39 additional checks passed for pane sizing, full-length titles, native cover and artist controls, Comfort mode, and route isolation.
 - Both installers (`install.ps1` and `install.sh`) were tested with a mock `spicetify` and a temporary config folder (`-NoApply` / `--no-apply`), including config backup.
-- Visual previews were rendered from a mock Spotify layout at 1440×900 plus compact and Comfort-mode renders, not the real Spotify app.
+- Visual previews were rendered from a mock Spotify layout at 1440×900, 880×700, and 720×450, plus Comfort-mode renders, not the real Spotify app.
 
 **Not yet verified:** how it looks inside the running Spotify app with a real Spotify account, including exact Spotify markup behavior after future updates. If something looks off in your version, the selectors in `user.css` can be adjusted; report your Spotify and Spicetify versions so it is easy to track down.
 
 ## Credits & license
 
 - **Inspiration**: [mfayaadh/spicetify-persona](https://github.com/mfayaadh/spicetify-persona) by `mfayaadh` — a Persona 4 Golden theme that demonstrated the calendar, dialogue-style player bar, album cards, and profile menu ideas. That project ships no license file, so this project copies none of its code, CSS, or assets; the structure, text, artwork, and implementation were written and drawn from scratch.
-- **Persona 5** is the work of ATLUS / SEGA. This theme is a fan work not affiliated with ATLUS, SEGA, or Spotify, and it contains no official characters, logos, or artwork from the game.
+- **Persona 5 / Persona 5 Royal** are works of ATLUS / SEGA. This theme is a fan work not affiliated with ATLUS, SEGA, or Spotify, and it contains no official characters, logos, or artwork from the games.
 - **Fonts**: Anton, Barlow Condensed, and Space Grotesk from Google Fonts, each under the SIL Open Font License.
 - **Theme code and SVG assets**: © 2026 spicetify-persona5 contributors, released under the [MIT License](LICENSE).

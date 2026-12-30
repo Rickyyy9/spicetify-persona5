@@ -1,4 +1,4 @@
-# Persona 5 theme for Spicetify - Windows installer.
+# Persona 5 Royal theme for Spicetify - Windows installer.
 #
 # Usage (from this folder):
 #   powershell -ExecutionPolicy Bypass -File .\install.ps1
@@ -32,7 +32,7 @@ if (-not $spicetify) {
 }
 
 $src = Join-Path $PSScriptRoot "Persona5"
-$required = @("color.ini", "user.css", "theme.js", "assets\p5-bg-shibuya.svg", "assets\p5-bg-velvet.svg", "assets\p5-bg-heist.svg")
+$required = @("color.ini", "user.css", "theme.js", "assets\p5-bg-shibuya.svg", "assets\p5-bg-velvet.svg", "assets\p5-bg-heist.svg", "assets\p5-deal.svg")
 foreach ($file in $required) {
     if (-not (Test-Path (Join-Path $src $file))) {
         Write-Host "Theme files are incomplete: missing Persona5\$file" -ForegroundColor Red
@@ -92,12 +92,12 @@ if ($NoApply) {
         exit 1
     }
     Write-Host ""
-    Write-Host "Done. Persona 5 is active." -ForegroundColor Green
+    Write-Host "Done. Persona 5 Royal is active." -ForegroundColor Green
 }
 
 Write-Host ""
 Write-Host "Tip: click the Phantom Calendar in Spotify's top bar to cycle wallpapers,"
-Write-Host "or open your profile menu > Persona 5 for all options."
+Write-Host "or open your profile menu > Persona 5 Royal for all options."
 if ($previousTheme -and $previousTheme -ne "Persona5") {
     $restore = "spicetify config current_theme $previousTheme"
     if ($previousScheme -and $previousScheme -notmatch "^\s*$") { $restore += " color_scheme $previousScheme" }
